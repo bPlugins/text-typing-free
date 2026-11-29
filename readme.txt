@@ -255,6 +255,9 @@ As the external service functionality is handled by bpl-tools as a third-party l
 
 == Changelog ==
 
+= 2.2.5 - Unreleased =
+- **Fix**: The Black Friday offer link no longer shows on the Pro plugin's row on the Plugins screen. Pro owners already paid.
+
 = 2.2.4 - 17 November 2026 =
 - **Tweak**: Admin notice styling enhancements and UI polish.
 - **Tweak**: Maintenance update and compatibility verification with the latest WordPress releases.
