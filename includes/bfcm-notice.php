@@ -126,6 +126,10 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 			} else {
 				$dir    = dirname( $plugin_file );
 				$my_dir = $my_file ? dirname( $my_file ) : '';
+				// Pro owners already paid: never put the discount on the Pro row.
+				if ( '-pro' === substr( $dir, -4 ) ) {
+					return $links;
+				}
 				if (
 					( $my_dir && $dir === $my_dir ) ||
 					false !== strpos( $dir, $this->config['plugin_slug'] ) ||
