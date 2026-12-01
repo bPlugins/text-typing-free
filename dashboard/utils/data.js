@@ -197,7 +197,21 @@ export const welcomeInfo = (adminUrl = "") => ({
   // Release notes — Changelog renders a colored badge from `type`.
   changelogs: [
     {
-      version: "2.2.3 - 12 November 2026",
+      version: "2.2.5",
+      type: "fix",
+      list: [
+        "<strong>Fix:</strong> Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.",
+      ],
+    },
+    {
+      version: "2.2.4",
+      type: "update",
+      list: [
+        "<strong>Update:</strong> Freemius SDK updated to the latest version.",
+      ],
+    },
+    {
+      version: "2.2.3",
       type: "fix",
       list: [
         "<strong>Fix:</strong> HTML such as line breaks and bold in the prefix and suffix text works again, and no extra space is added in front of the typing text when the prefix is empty.",
@@ -206,21 +220,21 @@ export const welcomeInfo = (adminUrl = "") => ({
       ],
     },
     {
-      version: "2.2.2 - 26 October 2026",
+      version: "2.2.2",
       type: "fix",
       list: [
         "<strong>Security:</strong> Fixed stored XSS through block settings (prefix and suffix text, terminal header text, cursor character and typing contents) and hardened how block settings are passed to the page."
       ],
     },
     {
-      version: "2.2.1 - 25 October 2026",
+      version: "2.2.1",
       type: "fix",
       list: [
         "<strong>Fix:</strong> Fixed the typing contents sanitization issue."
       ],
     },
     {
-      version: "2.2.0 - 13 Oct 26",
+      version: "2.2.0",
       type: "new",
       list: [
         "<strong>Update:</strong> Freemius SDK updated to 2.13.5.",
@@ -230,14 +244,14 @@ export const welcomeInfo = (adminUrl = "") => ({
       ],
     },
     {
-      version: "2.1.0 - 14 July 26",
+      version: "2.1.0",
       type: "update",
       list: [
         "<strong>Update:</strong> The Terminal, Star Flower, Neon Grid, Aurora Glow, and Cyber Wave themes are now free for everyone. Together with Default, the free edition now includes six built-in themes.",
       ],
     },
     {
-      version: "2.0.6 - 28 Feb 26",
+      version: "2.0.6",
       type: "update",
       list: [
         "<strong>Update:</strong> Redesigned dashboard and renamed the admin menu item.",
@@ -248,7 +262,7 @@ export const welcomeInfo = (adminUrl = "") => ({
       ],
     },
     {
-      version: "2.0.5 – 15 Feb 26",
+      version: "2.0.5",
       type: "update",
       list: [
         "<strong>Add:</strong> Instantly switch between predefined themes to change the typing text appearance.",
@@ -256,12 +270,12 @@ export const welcomeInfo = (adminUrl = "") => ({
       ],
     },
     {
-      version: "2.0.4 – 17 Jan 26",
+      version: "2.0.4",
       type: "update",
       list: ["<strong>Update:</strong> Dashboard info updated."],
     },
     {
-      version: "2.0.3 – 16 Nov 25",
+      version: "2.0.3",
       type: "update",
       list: [
         "<strong>Update:</strong> Freemius SDK updated to the latest version.",

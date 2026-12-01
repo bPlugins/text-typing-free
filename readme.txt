@@ -2,7 +2,7 @@
 Contributors: abuhayat, bplugins, himur98, freemius
 Tags: block, typing text, typing effect, text animation, animated headline
 Tested up to: 7.1
-Stable tag: 2.2.4
+Stable tag: 2.2.5
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -255,29 +255,32 @@ As the external service functionality is handled by bpl-tools as a third-party l
 
 == Changelog ==
 
-= 2.2.4 - 17 November 2026 =
+= 2.2.5 =
+- **Fix**: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.
+
+= 2.2.4 =
 - **Tweak**: Admin notice styling enhancements and UI polish.
 - **Tweak**: Maintenance update and compatibility verification with the latest WordPress releases.
 
-= 2.2.3 - 12 November 2026 =
+= 2.2.3 =
 - **Fix**: HTML such as line breaks and bold in the prefix and suffix text works again, and no extra space is added in front of the typing text when the prefix is empty.
 - **Fix**: Star Flower theme: line breaks and simple formatting (such as `<br>` and `<b>`) in the typing text now work, like in the other themes.
 - **New**: A small, dismissible "Enjoying Text Typing?" review request for admins after a week of use, with Leave a review, Maybe later and Don't show again buttons.
 
-= 2.2.2 - 26 October 2026 =
+= 2.2.2 =
 - **Security**: Fixed stored XSS through block settings (prefix and suffix text, terminal header text, cursor character and typing contents) and hardened how block settings are passed to the page.
 
-= 2.2.1 - 25 October 2026 =
+= 2.2.1 =
 - **Fix**: Fixed the typing contents sanitization issue.
 
-= 2.2.0 - 13 October 2026 =
+= 2.2.0 =
 - **Update**: Freemius SDK updated to 2.13.5.
 - **Fix**: After activating the plugin, the page no longer says you are not allowed to access it. The Freemius opt-in now opens first, then the first page of the plugin.
 - **New — six ready-made sections.** The block used to arrive from the inserter as a single typing line on an empty page, which is a long way from the hero or launch screen most people came here to build. Six patterns now ship under **Typing Text & Headlines** in the inserter: Agency hero with rotating services, Developer terminal hero, SaaS hero with gradient headline, Coming soon screen, Section heading with rotating focus, and a Call-to-action band.
 - Each one arrives finished — heading, typing line, supporting copy and buttons, sized and coloured — rather than as a default block to build out by hand. Every built-in theme is used by at least one of them, so the six themes are discoverable by inserting a section instead of by reading the settings panel.
 - The patterns switch the decorative icon **off**. It is on by default and points at an image on a third-party host, so a pattern that left it alone would have put an outbound request on the page before you had chosen anything.
 
-= 2.1.0 - 14 July 2026 =
+= 2.1.0 =
 - **Update**: The Terminal, Star Flower, Neon Grid, Aurora Glow, and Cyber Wave themes are now free for everyone. Together with Default, the free edition now includes six built-in themes.
 
 **New — Text Typing Pro block collection:**
@@ -289,46 +292,46 @@ As the external service functionality is handled by bpl-tools as a third-party l
 - **Security**: Hardened shortcode output escaping and input sanitization.
 - **Update**: Documented the build process and bundled third-party libraries in the readme; animations honor the visitor's `prefers-reduced-motion` setting.
 
-= 2.0.8 - 30 March 26 =
+= 2.0.8 =
 - **Fixed**: Dashboard license activation issue fixed.
 - **Update**: Freemius sdk latest version added.
 
-= 2.0.7 - 15 March 26 =
+= 2.0.7 =
 - **Fixed**: dataset console error issue fixed.
 - **Update**: applied latest wordpress version.
 
-= 2.0.6 - 28 Feb 26 =
+= 2.0.6 =
 - **Update**: Lates dashboard implement and rename menu item about shortCode.
 - **Update**: Update Pro modal about unlock features added.
 
-= 2.0.5 - 15 Feb 26 =
+= 2.0.5 =
 - **Fixed**: Pro features available on frontend without licenses.
 - **Update**: Pro modal premium quality designed.
 - **New**: Instantly switch between predefined themes to change the typing text appearance.
 
-= 2.0.4 - 17 Jan 26 =
+= 2.0.4 =
 * Dashboard info updated.
 
-= 2.0.3 - 16 Nov 25 =
+= 2.0.3 =
 * freemius latest sdk version updated and demo page created.
 * Demo page created for this plugin.
 
-= 2.0.2 - 5 Nov 25 =
+= 2.0.2 =
 * freemius_lite sdk version updated
 
-= 2.0.1 - 04 Oct 25 =
+= 2.0.1 =
 * Added a modern dashboard
 * Fix the text alignment
 * Add theme options on the align toolbar
 
-= 2.0.0 - 29 Sep 25 =
+= 2.0.0 =
 * Added pro Features
 * Added ShortCode
 
-= 1.0.6 - 13 Aug 25 =
+= 1.0.6 =
 * Increase Performance
 
-= 1.0.5 - 24 Apr 24 =
+= 1.0.5 =
 * Fix issue
 
 = 1.0.4 =
