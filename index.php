@@ -32,6 +32,7 @@ define( 'TTB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 // Freemius Lite SDK bootstrap — defines the ttb_fs() helper.
 require_once TTB_DIR_PATH . 'includes/fs-lite.php';
 require_once __DIR__ . '/includes/plugin-links.php';
+require_once __DIR__ . '/includes/block-category.php';
 
 // Ready-made sections for the inserter.
 require_once TTB_DIR_PATH . 'includes/patterns.php';

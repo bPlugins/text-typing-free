@@ -4,7 +4,7 @@
   "name": "ttb/text-typing",
   "title": "Text Typing",
   "description": "Add animated typing effects to your headings and text in the Gutenberg block editor.",
-  "category": "widgets",
+  "category": "texttyping",
   "keywords": ["typing text", "typing effect", "typed js", "text animation", "typewriter", "animated text", "typing animation", "headline", "rotating text"],
   "textdomain": "text-typing",
   "attributes": {
