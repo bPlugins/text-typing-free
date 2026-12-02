@@ -2,7 +2,7 @@
 Contributors: abuhayat, bplugins, himur98, freemius
 Tags: block, typing text, typing effect, text animation, animated headline
 Tested up to: 7.1
-Stable tag: 2.2.5
+Stable tag: 2.2.6
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -254,6 +254,9 @@ As the external service functionality is handled by bpl-tools as a third-party l
 * **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
 
 == Changelog ==
+
+= 2.2.6 =
+- **Tweak**: Added an offers page to the plugin menu.
 
 = 2.2.5 =
 - **Fix**: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.

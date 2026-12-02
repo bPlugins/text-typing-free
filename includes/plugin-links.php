@@ -1,0 +1,40 @@
+<?php
+/**
+ * Plugins screen links, the same as the Video Player Block row.
+ * Action links: a bold orange "Dashboard!" last.
+ * Row meta: Docs, Support, Rate. Only links that point to a live page are added.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+add_filter( 'plugin_action_links_' . plugin_basename( dirname( __DIR__ ) . '/index.php' ), function ( $links ) {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return $links;
+	}
+
+	$links['ttb-dashboard'] = sprintf(
+		'<a href="%s" target="_blank" rel="noopener" style="font-weight:700;color:#f18500;">%s</a>',
+		esc_url( admin_url( 'edit.php?post_type=text-typing&page=ttb_demo_page' ) ),
+		esc_html__( 'Dashboard!', 'text-typing' )
+	);
+
+	return $links;
+}, 30 );
+
+add_filter( 'plugin_row_meta', function ( $meta, $file ) {
+	if ( plugin_basename( dirname( __DIR__ ) . '/index.php' ) !== $file ) {
+		return $meta;
+	}
+
+	$link = function ( $url, $label ) {
+		return sprintf( '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>', esc_url( $url ), esc_html( $label ) );
+	};
+
+	$meta[] = $link( 'https://bplugins.com/docs/typing-text-block/', __( 'Docs', 'text-typing' ) );
+	$meta[] = $link( 'https://wordpress.org/support/plugin/text-typing/', __( 'Support', 'text-typing' ) );
+	$meta[] = $link( 'https://wordpress.org/support/plugin/text-typing/reviews/#new-post', __( 'Rate ★★★★★', 'text-typing' ) );
+
+	return $meta;
+}, 10, 2 );

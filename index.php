@@ -1,15 +1,17 @@
 <?php
 /**
  * Plugin Name: Text Typing - Block
+ * Plugin URI: https://bplugins.com/
  * Description: Make your text in amazing typing effect.
- * Version: 2.2.5
- * Requires PHP: 7.4
+ * Version: 2.2.6
  * Requires at least: 6.5
+ * Requires PHP: 7.4
  * Author: bPlugins
- * Author URI: https://bplugins.com
+ * Author URI: https://bplugins.com/
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: text-typing
+ *
  * @fs_premium_only /freemius
  * @fs_free_only, /freemius-lite
  */
@@ -23,18 +25,22 @@ if(function_exists('ttb_fs')){
 	ttb_fs()->set_basename(false, __FILE__);
 }else{
 // Constant
-define( 'TTB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '2.2.5' );
+define( 'TTB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '2.2.6' );
 define( 'TTB_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'TTB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
 // Freemius Lite SDK bootstrap — defines the ttb_fs() helper.
 require_once TTB_DIR_PATH . 'includes/fs-lite.php';
+require_once __DIR__ . '/includes/plugin-links.php';
 
 // Ready-made sections for the inserter.
 require_once TTB_DIR_PATH . 'includes/patterns.php';
 
 // One polite, dismissible review request (admins only, after a week).
 require_once TTB_DIR_PATH . 'includes/review-notice.php';
+
+// Black Friday sale: its facts, its submenu page, and its page container.
+require_once TTB_DIR_PATH . 'includes/Deal.php';
 
 // BFCM promotional banner and action link.
 require_once TTB_DIR_PATH . 'includes/bfcm-notice.php';
@@ -329,10 +335,11 @@ if( !class_exists( 'TTBPlugin' ) ) {
 				}
 
 
-				if (isset($screen->base) && $screen->base === 'text-typing_page_ttb_demo_page') {
+				// The dashboard page and the sale page under it (its slug starts with the dashboard slug)
+				if (isset($screen->base) && false !== strpos($screen->base, 'text-typing_page_ttb_demo_page')) {
 					wp_enqueue_script('ttb-dashboard-help', TTB_DIR_URL . 'build/dashboard.js', ['wp-element', 'wp-components', 'wp-api', 'wp-util'], TTB_PLUGIN_VERSION, true);
 					wp_enqueue_style( 'ttb-dashboard-style', TTB_DIR_URL . 'build/dashboard.css', ['wp-components','wp-edit-blocks','wp-block-editor'], TTB_PLUGIN_VERSION );
-					wp_set_script_translations('ttb-admin-help', 'text-typing', TTB_DIR_PATH . 'languages');
+					wp_set_script_translations('ttb-dashboard-help', 'text-typing', TTB_DIR_PATH . 'languages');
 				}
 			}
 
