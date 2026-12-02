@@ -1,3 +1,4 @@
+import { __, sprintf } from "@wordpress/i18n";
 import { allBlocks } from "./blocks";
 import { textTypingBanner } from "../assets/banner";
 
@@ -196,6 +197,13 @@ export const welcomeInfo = (adminUrl = "") => ({
 
   // Release notes — Changelog renders a colored badge from `type`.
   changelogs: [
+    {
+      version: "2.2.6",
+      type: "update",
+      list: [
+        "<strong>Tweak:</strong> Added an offers page to the plugin menu.",
+      ],
+    },
     {
       version: "2.2.5",
       type: "fix",
@@ -478,4 +486,64 @@ export const pricingInfo = {
   featured: {
     selected: 3, // choose from licenses item
   },
+};
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (TTB\\Deal).
+export const dealPageInfo = (info) => {
+  const {
+    version,
+    endTime = 0,
+    discount = 0,
+    upTo = 0,
+    coupon = "",
+    dashboardUrl = "",
+  } = info;
+  const { media, freemius } = dashboardInfo({ version });
+  const utm = "utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026";
+
+  const endDate = new Date(endTime).toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+
+  return {
+    name: "Typing Text",
+    version,
+    media,
+    freemius,
+    deal: {
+      endTime,
+      discount,
+      upTo,
+      coupon,
+      label: __("Black Friday · Cyber Monday", "text-typing"),
+      licenses: [1, 3, null],
+      featured: 3,
+      hero: {
+        description: __("You are on the free version. Upgrade at our lowest price of the year and unlock animated headlines, counters, gradient and neon text, premium typing themes and more.", "text-typing"),
+      },
+      spotlight: {
+        licenses: 1,
+        cycle: "lifetime",
+        items: [
+          { title: __("Animated Headline Block", "text-typing"), description: __("Headlines that rotate and catch the eye", "text-typing") },
+          { title: __("Split Text & Rotating Words Blocks", "text-typing"), description: __("Animate your text word by word", "text-typing") },
+          { title: __("Number Counter Block (Count-Up)", "text-typing"), description: __("Numbers that count up as people scroll", "text-typing") },
+          { title: __("Gradient, Rainbow, Neon & Shine Text Blocks", "text-typing"), description: __("Colorful text effects for your headings", "text-typing") },
+          { title: __("Premium Typing Themes", "text-typing"), description: __("Ready-made looks for the typing effect", "text-typing") },
+          { title: __("Custom Cursor Styling", "text-typing"), description: __("Choose the cursor style, size and color", "text-typing") },
+        ],
+      },
+      pricingUrl: `https://bplugins.com/products/text-typing/pricing/?${utm}`,
+      supportUrl: "https://bplugins.com/support/",
+      dashboardUrl,
+      terms: sprintf(
+        /* translators: %s: Last day of the sale. */
+        __("Sale ends %s. Prices are in USD.", "text-typing"),
+        endDate,
+      ),
+    },
+  };
 };

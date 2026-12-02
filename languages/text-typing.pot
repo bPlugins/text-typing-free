@@ -2,21 +2,27 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Text Typing - Block 2.0.8\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/text-typing-pro\n"
+"Project-Id-Version: Text Typing - Block 2.2.6\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/text-typing-free\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-03-30T03:56:49+00:00\n"
+"POT-Creation-Date: 2026-12-02T05:38:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: text-typing\n"
 
 #. Plugin Name of the plugin
 #: index.php
 msgid "Text Typing - Block"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: index.php
+msgid "https://bplugins.com/"
 msgstr ""
 
 #. Description of the plugin
@@ -29,32 +35,639 @@ msgstr ""
 msgid "bPlugins"
 msgstr ""
 
-#. Author URI of the plugin
-#: index.php
-msgid "https://bplugins.com"
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: includes/bfcm-notice.php:579
+msgid "Biggest Black Friday Sale – Flat %s OFF!"
 msgstr ""
 
-#: build/block.json
+#. translators: %s: Pro plugin name
+#: includes/bfcm-notice.php:591
+msgid "Make your headlines unforgettable with animated text effects. Upgrade to %s to unlock the full library of animated headline blocks, multi-style typing presets, custom cursor controls, and premium themes during this limited-time sale!"
+msgstr ""
+
+#: includes/bfcm-notice.php:612
+msgid "Unlock PRO Features →"
+msgstr ""
+
+#: includes/bfcm-notice.php:614
+msgid "Dismiss notice"
+msgstr ""
+
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: includes/bfcm-notice.php:677
+#: includes/bfcm-notice.php:723
+msgid "Black Friday: %s OFF"
+msgstr ""
+
+#. translators: 1: Coupon code, 2: Last day of the sale, e.g. "December 7th".
+#: includes/bfcm-notice.php:733
+msgid "Use coupon code %1$s (Ends %2$s)."
+msgstr ""
+
+#: includes/bfcm-notice.php:740
+msgid "Claim Discount →"
+msgstr ""
+
+#: includes/bfcm-notice.php:743
+msgid "Dismiss"
+msgstr ""
+
+#. translators: %d: Lifetime discount percentage.
+#: includes/Deal.php:94
+msgid "up to %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: includes/Deal.php:96
+msgid "%d%%"
+msgstr ""
+
+#. translators: %d: Lifetime discount percentage.
+#: includes/Deal.php:123
+msgid "UP TO %d%%"
+msgstr ""
+
+#. translators: %d: Discount percentage.
+#: includes/Deal.php:125
+msgid "%d%% OFF"
+msgstr ""
+
+#: includes/Deal.php:129
+msgid "Black Friday Deal"
+msgstr ""
+
+#: includes/Deal.php:130
+msgid "Black Friday"
+msgstr ""
+
+#: includes/patterns.php:141
+msgid "Typing Text & Headlines"
+msgstr ""
+
+#: includes/patterns.php:148
+msgid "Agency hero with rotating services"
+msgstr ""
+
+#: includes/patterns.php:149
+msgid "A centred hero whose headline cycles through the services you offer, with a short line of copy and two buttons."
+msgstr ""
+
+#: includes/patterns.php:152
+msgid "Digital products, built properly."
+msgstr ""
+
+#: includes/patterns.php:156
+msgid "We build "
+msgstr ""
+
+#: includes/patterns.php:159
+msgid "WordPress plugins"
+msgstr ""
+
+#: includes/patterns.php:163
+msgid "design systems"
+msgstr ""
+
+#: includes/patterns.php:167
+msgid "Shopify storefronts"
+msgstr ""
+
+#: includes/patterns.php:171
+msgid "brand identities"
+msgstr ""
+
+#: includes/patterns.php:186
+msgid "A small team that ships. Twelve years of it, mostly for people who had been let down once already."
+msgstr ""
+
+#: includes/patterns.php:188
+msgid "See our work"
+msgstr ""
+
+#: includes/patterns.php:188
+msgid "Start a project"
+msgstr ""
+
+#: includes/patterns.php:195
+msgid "Developer terminal hero"
+msgstr ""
+
+#: includes/patterns.php:196
+msgid "A portfolio opener in the Terminal theme, typing out what you are working on as if into a shell."
+msgstr ""
+
+#: includes/patterns.php:199
+msgid "Sarah Jenkins — full-stack developer"
+msgstr ""
+
+#: includes/patterns.php:200
+msgid "Berlin. Mostly PHP and TypeScript. Occasionally Rust, when nobody is looking."
+msgstr ""
+
+#: includes/patterns.php:209
+msgid "building accessible interfaces"
+msgstr ""
+
+#: includes/patterns.php:213
+msgid "reviewing pull requests"
+msgstr ""
+
+#: includes/patterns.php:217
+msgid "shipping on Fridays anyway"
+msgstr ""
+
+#: includes/patterns.php:236
+msgid "SaaS hero with gradient headline"
+msgstr ""
+
+#: includes/patterns.php:237
+msgid "A product hero in the Aurora Glow theme, rotating through what the product replaces, with a single call to action."
+msgstr ""
+
+#: includes/patterns.php:240
+msgid "Now in open beta"
+msgstr ""
+
+#: includes/patterns.php:241
+msgid "Stop stitching five tools together."
+msgstr ""
+
+#: includes/patterns.php:246
+msgid "One place for "
+msgstr ""
+
+#: includes/patterns.php:249
+msgid "your roadmap"
+msgstr ""
+
+#: includes/patterns.php:253
+msgid "your changelog"
+msgstr ""
+
+#: includes/patterns.php:257
+msgid "your whole team"
+msgstr ""
+
+#: includes/patterns.php:269
+msgid "Start free trial"
+msgstr ""
+
+#: includes/patterns.php:270
+msgid "No card. Cancel whenever."
+msgstr ""
+
+#: includes/patterns.php:277
+msgid "Coming soon screen"
+msgstr ""
+
+#: includes/patterns.php:278
+msgid "A full-width launch screen in the Neon Grid theme, for a site that is not ready yet but wants to collect interest."
+msgstr ""
+
+#: includes/patterns.php:281
+msgid "Coming soon"
+msgstr ""
+
+#: includes/patterns.php:289
+msgid "Something is being built here."
+msgstr ""
+
+#: includes/patterns.php:293
+msgid "It goes live this autumn."
+msgstr ""
+
+#: includes/patterns.php:297
+msgid "Leave your email and we will say when."
+msgstr ""
+
+#: includes/patterns.php:310
+msgid "Join the waitlist"
+msgstr ""
+
+#: includes/patterns.php:317
+msgid "Section heading with rotating focus"
+msgstr ""
+
+#: includes/patterns.php:318
+msgid "A smaller typing headline for the middle of a page, where a full hero would be too much."
+msgstr ""
+
+#: includes/patterns.php:324
+msgid "Specialists in "
+msgstr ""
+
+#: includes/patterns.php:327
+msgid "accessibility"
+msgstr ""
+
+#: includes/patterns.php:331
+msgid "performance"
+msgstr ""
+
+#: includes/patterns.php:335
+msgid "WordPress at scale"
+msgstr ""
+
+#: includes/patterns.php:350
+msgid "Three of us, all senior, all hands on. Nothing gets handed to a junior the week after you sign."
+msgstr ""
+
+#: includes/patterns.php:356
+msgid "Call-to-action band"
+msgstr ""
+
+#: includes/patterns.php:357
+msgid "A full-width band in the Cyber Wave theme to close a landing page, with one button."
+msgstr ""
+
+#: includes/patterns.php:363
+msgid "Ready to "
+msgstr ""
+
+#: includes/patterns.php:366
+msgid "see it running?"
+msgstr ""
+
+#: includes/patterns.php:370
+msgid "talk it through?"
+msgstr ""
+
+#: includes/patterns.php:374
+msgid "get started?"
+msgstr ""
+
+#: includes/patterns.php:390
+msgid "Book a demo"
+msgstr ""
+
+#: includes/patterns.php:402
+msgid "typing"
+msgstr ""
+
+#: includes/patterns.php:403
+msgid "typing text"
+msgstr ""
+
+#: includes/patterns.php:404
+msgid "text typing"
+msgstr ""
+
+#: includes/patterns.php:405
+msgid "headlines"
+msgstr ""
+
+#: includes/patterns.php:406
+msgid "animated text"
+msgstr ""
+
+#: includes/plugin-links.php:20
+msgid "Dashboard!"
+msgstr ""
+
+#: includes/plugin-links.php:35
+msgid "Docs"
+msgstr ""
+
+#: includes/plugin-links.php:36
+msgid "Support"
+msgstr ""
+
+#: includes/plugin-links.php:37
+msgid "Rate ★★★★★"
+msgstr ""
+
+#: includes/Pricing.php:26
+#: includes/Pricing.php:27
+msgid "Upgrade"
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/review-notice.php:166
+msgid "Enjoying %s?"
+msgstr ""
+
+#: includes/review-notice.php:171
+msgid "A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute."
+msgstr ""
+
+#: includes/review-notice.php:174
+msgid "Leave a review"
+msgstr ""
+
+#: includes/review-notice.php:175
+msgid "Maybe later"
+msgstr ""
+
+#: includes/review-notice.php:176
+msgid "I already did / don't show again"
+msgstr ""
+
+#: index.php:232
+#: index.php:252
+msgid "Invalid security token."
+msgstr ""
+
+#: index.php:236
+#: index.php:256
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: index.php:244
+msgid "Setting saved successfully."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Black Friday · Cyber Monday"
+msgstr ""
+
+#: build/dashboard.js
+msgid "You are on the free version. Upgrade at our lowest price of the year and unlock animated headlines, counters, gradient and neon text, premium typing themes and more."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Animated Headline Block"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Headlines that rotate and catch the eye"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Split Text & Rotating Words Blocks"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Animate your text word by word"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Number Counter Block (Count-Up)"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Numbers that count up as people scroll"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Gradient, Rainbow, Neon & Shine Text Blocks"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Colorful text effects for your headings"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Premium Typing Themes"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Ready-made looks for the typing effect"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Custom Cursor Styling"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Choose the cursor style, size and color"
+msgstr ""
+
+#. translators: %s: Last day of the sale.
+#: build/dashboard.js
+msgid "Sale ends %s. Prices are in USD."
+msgstr ""
+
+#: build/index.js
+msgid "Copied Successfully!"
+msgstr ""
+
+#: build/index.js
+msgid "Copy To Clipboard"
+msgstr ""
+
+#: build/index.js
+msgid "Copy the shortcode and use it anywhere."
+msgstr ""
+
+#: build/index.js
+msgid "Theme"
+msgstr ""
+
+#: build/index.js
+msgid "Choose Themes"
+msgstr ""
+
+#: build/index.js
+msgid "Texts"
+msgstr ""
+
+#: build/index.js
+msgid "Terminal Heading Text:"
+msgstr ""
+
+#: build/index.js
+msgid "Enable Icon"
+msgstr ""
+
+#: build/index.js
+msgid "Upload Image URL"
+msgstr ""
+
+#: build/index.js
+msgid "Prefix Text:"
+msgstr ""
+
+#: build/index.js
+msgid "Enable typing Glitch color"
+msgstr ""
+
+#: build/index.js
+msgid "Typing Contents:"
+msgstr ""
+
+#: build/index.js
+msgid "Remove this text"
+msgstr ""
+
+#: build/index.js
+msgid "Add Typing Content"
+msgstr ""
+
+#: build/index.js
+msgid "Enable Random Color"
+msgstr ""
+
+#: build/index.js
+msgid "Suffix Text:"
+msgstr ""
+
+#: build/index.js
+msgid "Typed Settings"
+msgstr ""
+
+#: build/index.js
+msgid "Type Speed:"
+msgstr ""
+
+#: build/index.js
+msgid "Start Delay:"
+msgstr ""
+
+#: build/index.js
+msgid "Back Delay:"
+msgstr ""
+
+#: build/index.js
+msgid "Back Speed:"
+msgstr ""
+
+#: build/index.js
+msgid "Enable Shuffle"
+msgstr ""
+
+#: build/index.js
+msgid "Enable Fade Out Effect"
+msgstr ""
+
+#: build/index.js
+msgid "Fade Out Delay:"
+msgstr ""
+
+#: build/index.js
+msgid "Enable Loop"
+msgstr ""
+
+#: build/index.js
+msgid "Loop Count:"
+msgstr ""
+
+#: build/index.js
+msgid "Enable Cursor"
+msgstr ""
+
+#: build/index.js
+msgid "Cursor Character:"
+msgstr ""
+
+#: build/index.js
+msgid "Text Typing"
+msgstr ""
+
+#: build/index.js
+msgid "Heading BG:"
+msgstr ""
+
+#: build/index.js
+msgid "Header Contents Typography:"
+msgstr ""
+
+#: build/index.js
+msgid "Background:"
+msgstr ""
+
+#: build/index.js
+msgid "Use Custom Background"
+msgstr ""
+
+#: build/index.js
+msgid "Width:"
+msgstr ""
+
+#: build/index.js
+msgid "Max Height:"
+msgstr ""
+
+#: build/index.js
+msgid "Padding:"
+msgstr ""
+
+#: build/index.js
+msgid "Icon Size:"
+msgstr ""
+
+#: build/index.js
+msgid "Text"
+msgstr ""
+
+#: build/index.js
+msgid "Prefix Typography:"
+msgstr ""
+
+#: build/index.js
+msgid "Prefix Color:"
+msgstr ""
+
+#: build/index.js
+msgid "Typing Contents Typography:"
+msgstr ""
+
+#: build/index.js
+msgid "Suffix Typography:"
+msgstr ""
+
+#: build/index.js
+msgid "Suffix Color:"
+msgstr ""
+
+#: build/index.js
+msgid "General"
+msgstr ""
+
+#: build/index.js
+msgid "Style"
+msgstr ""
+
+#: src/block.json
 msgctxt "block title"
 msgid "Text Typing"
 msgstr ""
 
-#: build/block.json
+#: src/block.json
 msgctxt "block description"
-msgid "Make your text in amazing typing effect."
+msgid "Add animated typing effects to your headings and text in the Gutenberg block editor."
 msgstr ""
 
-#: build/block.json
+#: src/block.json
 msgctxt "block keyword"
 msgid "typing text"
 msgstr ""
 
-#: build/block.json
+#: src/block.json
 msgctxt "block keyword"
 msgid "typing effect"
 msgstr ""
 
-#: build/block.json
+#: src/block.json
 msgctxt "block keyword"
 msgid "typed js"
+msgstr ""
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "text animation"
+msgstr ""
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "typewriter"
+msgstr ""
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "animated text"
+msgstr ""
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "typing animation"
+msgstr ""
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "headline"
+msgstr ""
+
+#: src/block.json
+msgctxt "block keyword"
+msgid "rotating text"
 msgstr ""
