@@ -15,6 +15,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Older versions kept the full Freemius SDK in freemius-lite, and it listed itself
+ * in the fs_active_plugins option. The lite SDK in its place has no fs_dynamic_init(),
+ * so another Freemius plugin that still picks this path as the newest SDK stops with
+ * a fatal error. Remove that old entry so it loads its own SDK again.
+ */
+function ttb_forget_old_freemius_sdk() {
+	global $fs_active_plugins;
+	$path = plugin_basename( TTB_DIR_PATH . 'freemius-lite' );
+	$fs   = is_object( $fs_active_plugins ) ? $fs_active_plugins : get_option( 'fs_active_plugins' );
+	if ( ! is_object( $fs ) || ! isset( $fs->plugins[ $path ] ) ) {
+		return;
+	}
+	unset( $fs->plugins[ $path ] );
+	if ( isset( $fs->newest->sdk_path ) && $path === $fs->newest->sdk_path ) {
+		unset( $fs->newest );
+	}
+	update_option( 'fs_active_plugins', $fs );
+}
+ttb_forget_old_freemius_sdk();
+
 if ( ! function_exists( 'ttb_fs' ) ) {
 	// Create a helper function for easy SDK access.
 	function ttb_fs() {
