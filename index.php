@@ -339,7 +339,8 @@ if( !class_exists( 'TTBPlugin' ) ) {
 				// The dashboard page and the sale page under it (its slug starts with the dashboard slug)
 				if (isset($screen->base) && false !== strpos($screen->base, 'text-typing_page_ttb_demo_page')) {
 					wp_enqueue_script('ttb-dashboard-help', TTB_DIR_URL . 'build/dashboard.js', ['wp-element', 'wp-components', 'wp-api', 'wp-util'], TTB_PLUGIN_VERSION, true);
-					wp_enqueue_style( 'ttb-dashboard-style', TTB_DIR_URL . 'build/dashboard.css', ['wp-components','wp-edit-blocks','wp-block-editor'], TTB_PLUGIN_VERSION );
+					wp_register_style( 'ttb-admin-fonts', TTB_DIR_URL . 'public/admin-fonts.css', [], TTB_PLUGIN_VERSION );
+					wp_enqueue_style( 'ttb-dashboard-style', TTB_DIR_URL . 'build/dashboard.css', ['ttb-admin-fonts','wp-components','wp-edit-blocks','wp-block-editor'], TTB_PLUGIN_VERSION );
 					wp_set_script_translations('ttb-dashboard-help', 'text-typing', TTB_DIR_PATH . 'languages');
 				}
 			}

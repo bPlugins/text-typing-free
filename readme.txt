@@ -222,12 +222,23 @@ To build the plugin from source:
 
 Build Tools Used: Webpack, Babel, PostCSS.
 
+== External Services ==
+
+Nothing is sent anywhere when you install or activate the plugin. The admin fonts and the typing scripts ship with the plugin.
+
+= Google Fonts =
+* (`https://fonts.googleapis.com`): only if you pick a Google font in the block's typography settings. The visitor's browser loads the font from Google, which receives the visitor's IP address and browser details.
+* Terms: [Google Fonts Terms](https://developers.google.com/fonts/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
+
+The bPlugins and WordPress.org APIs the dashboard uses are listed under Third-Party Libraries below.
+
 == Third-Party Libraries ==
 
 This plugin uses the following third-party libraries:
 
 * [typed.js](https://github.com/mattboldt/typed.js) - MIT License (bundled at `public/js/typed.min.js`, powers the typing animation)
 * [textillate.js](https://github.com/jschr/textillate) - MIT License (bundled at `public/js/jquery.textillate.min.js`, enqueued as a dependency of the Text Typing block)
+* [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens)
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
