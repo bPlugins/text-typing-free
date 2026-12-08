@@ -31,7 +31,7 @@ import {
   BorderControl,
   SpaceControl,
 } from "../../../../../bpl-tools/Components/Deprecated";
-import { AdvertiseCard } from "../../../../../bpl-tools/ProControls";
+import AdvertiseCard from "../../../../../bpl-tools/ProControls/AdvertiseCard";
 import {
   tabController,
   updateData,
