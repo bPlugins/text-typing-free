@@ -215,13 +215,6 @@ export const welcomeInfo = (adminUrl = "") => ({
       ],
     },
     {
-      version: "2.2.4",
-      type: "update",
-      list: [
-        "<strong>Update:</strong> Freemius SDK updated to the latest version.",
-      ],
-    },
-    {
       version: "2.2.3",
       type: "fix",
       list: [
@@ -248,8 +241,6 @@ export const welcomeInfo = (adminUrl = "") => ({
       version: "2.2.0",
       type: "new",
       list: [
-        "<strong>Update:</strong> Freemius SDK updated to 2.13.5.",
-        "<strong>Fix:</strong> After activating the plugin, the page no longer says you are not allowed to access it. The Freemius opt-in now opens first, then the first page of the plugin.",
         "<strong>New:</strong> Six ready-made sections under Typing Text and Headlines in the inserter. Each one comes finished with heading, typing line, copy and buttons.",
         "<strong>Update:</strong> The ready-made sections switch the decorative icon off, so they add no outbound request to the page.",
       ],
@@ -289,7 +280,6 @@ export const welcomeInfo = (adminUrl = "") => ({
       version: "2.0.3",
       type: "update",
       list: [
-        "<strong>Update:</strong> Freemius SDK updated to the latest version.",
         "<strong>Add:</strong> Demo page created for this plugin.",
       ],
     },
