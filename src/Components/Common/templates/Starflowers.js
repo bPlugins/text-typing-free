@@ -1,4 +1,3 @@
-import { gsap } from "gsap";
 import { sanitizeTypedHtml } from '../../../utils/sanitizeTypedHtml';
 import { useEffect, useRef, useState } from "react";
 import { prefix } from "../../../utils/data";
@@ -159,24 +158,29 @@ const Starflower = ({ attributes }) => {
 
   const animateLetterIn = (letter) => {
     const yOffset = (0.5 + Math.random() * 0.5) * 50;
-    gsap.fromTo(letter,
-      { scale: 0, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 0.4, ease: "back.out" }
+    const rotation = -50 + Math.random() * 100;
+    const inOut = "cubic-bezier(0.65, 0, 0.35, 1)";
+
+    letter.animate(
+      [{ scale: 0, opacity: 0 }, { scale: 1, opacity: 1 }],
+      { duration: 400, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)", fill: "backwards" }
     );
-    gsap.to(letter, {
-      y: -yOffset,
-      duration: 0.2,
-      ease: "power3.inOut",
-      yoyo: true,
-      repeat: 1
-    });
-    gsap.to(letter, {
-      rotation: -50 + Math.random() * 100,
-      duration: 0.2,
-      ease: "power3.inOut",
-      yoyo: true,
-      repeat: 1
-    });
+    letter.animate(
+      [
+        { translate: "0 0", easing: inOut },
+        { translate: `0 ${-yOffset}px`, easing: inOut },
+        { translate: "0 0" }
+      ],
+      { duration: 400 }
+    );
+    letter.animate(
+      [
+        { rotate: "0deg", easing: inOut },
+        { rotate: `${rotation}deg`, easing: inOut },
+        { rotate: "0deg" }
+      ],
+      { duration: 400 }
+    );
 
     generateConfetti(letter);
   };
@@ -208,15 +212,14 @@ const Starflower = ({ attributes }) => {
       const xDirection = (Math.random() - 0.5) * 200;
       const yDirection = (Math.random() - 0.5) * 200;
 
-      gsap.to(confetti, {
-        x: xDirection,
-        y: yDirection,
-        opacity: 0,
-        scale: 0.5,
-        duration: 1,
-        ease: "power2.out",
-        onComplete: () => confetti.remove(),
-      });
+      const animation = confetti.animate(
+        [
+          { transform: "translate(0, 0) scale(1)", opacity: 1 },
+          { transform: `translate(${xDirection}px, ${yDirection}px) scale(0.5)`, opacity: 0 }
+        ],
+        { duration: 1000, easing: "cubic-bezier(0.5, 1, 0.89, 1)", fill: "forwards" }
+      );
+      animation.onfinish = () => confetti.remove();
     }
   };
 
