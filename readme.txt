@@ -215,10 +215,13 @@ Please report security bugs found in the source code of the Typing Text plugin t
 
 This plugin uses a build process to generate the production assets (JS/CSS) located in the `build/` directory. The human-readable source code (the `src/` and `dashboard/` directories) is published in the public GitHub repository linked below.
 
+The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 2.0.2). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
+
 To build the plugin from source:
-1. Clone the repository: https://github.com/bPlugins/text-typing-free
-2. Install dependencies: `npm install`
-3. Run the build command: `npm run build`
+1. Clone the plugin repository: https://github.com/bPlugins/text-typing-free
+2. Clone bpl-tools next to it and run `npm install` in the `bpl-tools` folder
+3. In the plugin folder, install dependencies: `npm install`
+4. Run the build command: `npm run build`
 
 Build Tools Used: Webpack, Babel, PostCSS.
 
