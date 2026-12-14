@@ -114,7 +114,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 2,
             title: "Copy the Shortcode",
-            body: 'From the <strong>ShortCode Generator</strong> list, copy the <code>[text-typing id="…"]</code> shortcode.',
+            body: 'From the <strong>ShortCode Generator</strong> list, copy the <code>[bpttb_text_typing id="…"]</code> shortcode.',
             link: {
               url: `${adminUrl}edit.php?post_type=text-typing`,
               label: "ShortCode Generator",
@@ -158,7 +158,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 4,
             title: "Paste Shortcode",
-            body: 'Paste your shortcode (e.g. <code>[text-typing id="…"]</code>) into the widget input field and save your changes.',
+            body: 'Paste your shortcode (e.g. <code>[bpttb_text_typing id="…"]</code>) into the widget input field and save your changes.',
           },
         ],
       },
@@ -178,7 +178,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 2,
             title: "Copy PHP Function",
-            body: "Use the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[text-typing id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
+            body: "Use the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[bpttb_text_typing id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
           },
           {
             num: 3,

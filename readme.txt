@@ -81,7 +81,7 @@ The free plugin is fully functional on its own. A separate **Text Typing Pro** u
 4. Adjust speed, delays, loop, cursor, typography, colors, and layout from the block sidebar.
 5. Preview on different devices, then publish.
 
-**Reuse with the Shortcode Generator:** Go to **Text Typing → ShortCode Generator** in the WordPress admin, create a saved typing text, and paste the generated `[text-typing id="123"]` shortcode anywhere on your site.
+**Reuse with the Shortcode Generator:** Go to **Text Typing → ShortCode Generator** in the WordPress admin, create a saved typing text, and paste the generated `[bpttb_text_typing id="123"]` shortcode anywhere on your site.
 
 [**Demo**](https://bplugins.com/products/text-typing/#demos) | [**Get Text Typing Pro**](https://bplugins.com/products/text-typing/pricing/)
 
@@ -147,7 +147,7 @@ Yes. Open the plugin dashboard and use the Blocks page to enable or disable indi
 
 = Can I reuse a typing text with a shortcode? =
 
-Yes. Go to **Text Typing → ShortCode Generator** in the admin, create a saved typing text, and paste the generated `[text-typing id="123"]` shortcode anywhere on your site.
+Yes. Go to **Text Typing → ShortCode Generator** in the admin, create a saved typing text, and paste the generated `[bpttb_text_typing id="123"]` shortcode anywhere on your site.
 
 = Will the typing animation slow down my website? =
 
