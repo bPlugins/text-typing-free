@@ -8,8 +8,11 @@ export const dashboardInfo = (info) => {
   const {
     version,
     adminUrl,
+    logo = "",
     uninstallNonce,
     deleteDataOnUninstall,
+    googleFonts,
+    googleFontsNonce,
     disabledBlocks = [],
     disabledBlocksNonce,
   } = info;
@@ -25,6 +28,8 @@ export const dashboardInfo = (info) => {
     adminUrl,
     uninstallNonce,
     deleteDataOnUninstall,
+    googleFonts,
+    googleFontsNonce,
     disabledBlocks,
     disabledBlocksNonce,
     displayOurPlugins: false,
@@ -35,10 +40,8 @@ export const dashboardInfo = (info) => {
       public_key: "pk_b0a805a4574f7a1db93e8859282de",
     },
     media: {
-      banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
+      logo,
       thumbnail: textTypingBanner,
-      // Previous remote banner: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`
-      // proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
       // video: 'https://youtu.be/n3B4SpbDS30',
       // isYoutube: true
     },
@@ -201,6 +204,7 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "update",
       list: [
         "<strong>Tweak:</strong> Added an offers page to the plugin menu.",
+        "<strong>Tweak:</strong> Removed the bundled Freemius SDK, so there is no opt-in screen.",
       ],
     },
     {
@@ -475,7 +479,6 @@ export const demoInfo = {
 };
 
 export const pricingInfo = {
-  logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
   pluginId: 20170,
   planId: 33453,
   licenses: [1, 3, null],
@@ -491,13 +494,14 @@ export const pricingInfo = {
 export const dealPageInfo = (info) => {
   const {
     version,
+    logo = "",
     endTime = 0,
     discount = 0,
     upTo = 0,
     coupon = "",
     dashboardUrl = "",
   } = info;
-  const { media, freemius } = dashboardInfo({ version });
+  const { media, freemius } = dashboardInfo({ version, logo });
   const utm = "utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026";
 
   const endDate = new Date(endTime).toLocaleDateString(undefined, {

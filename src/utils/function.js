@@ -1,4 +1,5 @@
 import { produce } from "immer";
+import { treeIcon, rocketIcon, chartIcon } from "./defaultIcons";
 
 export const themeSwitch = (theme = "default", attributes) =>
   produce(attributes, (draft) => {
@@ -144,8 +145,7 @@ export const themeSwitch = (theme = "default", attributes) =>
           mobile: "18",
         };
         draft["prefixTypo"]["fontWeight"] = 600;
-        draft["iconList"]["uploadIconUrl"] =
-          "https://i.ibb.co.com/Y4DRLrNL/deciduous-tree-1f333.png";
+        draft["iconList"]["uploadIconUrl"] = treeIcon;
         draft["border"] = {
           radius: "10px",
           width: "0px",
@@ -184,8 +184,7 @@ export const themeSwitch = (theme = "default", attributes) =>
           mobile: "18",
         };
         draft["prefixTypo"]["fontWeight"] = 600;
-        draft["iconList"]["uploadIconUrl"] =
-          "https://i.ibb.co.com/ycTQZsXH/1f680.png";
+        draft["iconList"]["uploadIconUrl"] = rocketIcon;
         draft["border"] = {
           radius: "20px",
           width: "0px",
@@ -224,8 +223,7 @@ export const themeSwitch = (theme = "default", attributes) =>
           mobile: "18",
         };
         draft["prefixTypo"]["fontWeight"] = 600;
-        draft["iconList"]["uploadIconUrl"] =
-          "https://i.ibb.co.com/b5g7bpgk/Adobe-Express-file.png";
+        draft["iconList"]["uploadIconUrl"] = chartIcon;
         draft["border"] = {
           radius: "20px",
           width: "0px",

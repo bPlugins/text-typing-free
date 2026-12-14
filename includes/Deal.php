@@ -1,5 +1,5 @@
 <?php
-namespace TTB;
+namespace BPTTB;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Deal {
 	/**
-	 * Admin page slug. Starts with the dashboard's slug, because TTBPlugin::adminEnqueueScripts()
+	 * Admin page slug. Starts with the dashboard's slug, because BPTTB_Plugin::adminEnqueueScripts()
 	 * loads the admin script on any page whose hook contains it.
 	 */
 	const SLUG = 'ttb_demo_page_deal';
@@ -67,11 +67,8 @@ class Deal {
 	 * @return bool
 	 */
 	public static function isActive() {
-		if ( time() > self::endTime() ) {
-			return false;
-		}
-
-		return ! ( function_exists( 'ttb_fs' ) && ttb_fs()->can_use_premium_code() );
+		// This Free plugin does not load while Pro is active, so only the date matters.
+		return time() <= self::endTime();
 	}
 
 	/**
@@ -141,7 +138,8 @@ class Deal {
 	 */
 	public function renderPage() {
 		$info = [
-			'version'      => TTB_PLUGIN_VERSION,
+			'version'      => BPTTB_PLUGIN_VERSION,
+			'logo'         => BPTTB_DIR_URL . 'public/icon.svg',
 			'endTime'      => self::endTime() * 1000,
 			'discount'     => self::DISCOUNT,
 			'upTo'         => self::isUpTo() ? self::UP_TO : 0,

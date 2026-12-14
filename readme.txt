@@ -203,50 +203,37 @@ Build Tools Used: Webpack, Babel, PostCSS.
 
 == External Services ==
 
-Nothing is sent anywhere when you install or activate the plugin. The admin fonts and the typing scripts ship with the plugin.
+Nothing is sent anywhere when you install or activate the plugin. The admin fonts, theme icons and typing scripts ship with the plugin.
 
 = Google Fonts =
-* (`https://fonts.googleapis.com`): only if you pick a Google font in the block's typography settings. The visitor's browser loads the font from Google, which receives the visitor's IP address and browser details.
-* Terms: [Google Fonts Terms](https://developers.google.com/fonts/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
+* (`https://fonts.googleapis.com`, `https://fonts.gstatic.com`): used to display a Google font you pick in the block's typography settings. It is off by default. Nothing is requested from Google until an administrator turns on "Load Google Fonts for typography" on the dashboard Settings page. With it on, the visitor's browser (and the editor, for the author) loads the font from Google when a block that uses one is shown, and Google receives the visitor's IP address and browser details. With it off, the chosen font family falls back to the system fonts.
+* Terms: [Google Terms of Service](https://policies.google.com/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 
-The bPlugins and WordPress.org APIs the dashboard uses are listed under Third-Party Libraries below.
+= Plugin dashboard (Help & Demos) =
+They make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
+* **Live demos** (`https://bblockswp.com`): only on the **Demos** tab, after you click a demo. The demo page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy button on the **Pricing** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
 == Third-Party Libraries ==
 
 This plugin uses the following third-party libraries:
 
-* [typed.js](https://github.com/mattboldt/typed.js) - MIT License (bundled at `public/js/typed.min.js`, powers the typing animation)
-* [textillate.js](https://github.com/jschr/textillate) - MIT License (bundled at `public/js/jquery.textillate.min.js`, enqueued as a dependency of the Text Typing block)
+* [typed.js](https://github.com/mattboldt/typed.js) 2.0.12 - MIT License (bundled at `public/js/typed.min.js`, powers the typing animation)
+* [Bootstrap Icons](https://icons.getbootstrap.com), [Font Awesome Free](https://fontawesome.com/license/free) and [Lucide](https://lucide.dev) icon sets - MIT, CC BY 4.0 and ISC licenses (bundled as `build/bpl-icons-bootstrap.js`, `build/bpl-icons-fontawesome.js` and `build/bpl-icons-lucid.js`, used by the icon picker)
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens)
+* [Twemoji](https://github.com/jdecked/twemoji) graphics - CC-BY 4.0, by Twitter/X and contributors (the tree, rocket and chart icons of the Neon Grid, Aurora Glow and Cyber Wave themes, bundled in `src/utils/defaultIcons.js`)
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
-
-As the external service functionality is handled by bpl-tools as a third-party library, the following services are utilized:
-
-= bPlugins API =
-
-* **Service URL:** [https://api.bplugins.com](https://api.bplugins.com)
-* **Purpose:** The plugin's admin dashboard fetches product comparison data and pricing information to display relevant upgrade options and feature details.
-* **Data Sent:** Only the plugin slug is transmitted; no personal or site data is collected.
-* **Terms of Service:** [https://bplugins.com/terms-of-service/](https://bplugins.com/terms-of-service/)
-* **Privacy Policy:** [https://bplugins.com/privacy-policy/](https://bplugins.com/privacy-policy/)
-
-= WordPress.org Plugins API =
-
-* **Service URL:** [https://api.wordpress.org/plugins/info/1.2/](https://api.wordpress.org/plugins/info/1.2/)
-* **Purpose:** The admin dashboard queries the official WordPress.org Plugins API to retrieve and display a curated list of other plugins by the same author ("Our Plugins" section).
-* **Data Sent:** Plugin slugs and author name; no personal or site data is collected.
-* **Terms of Service:** [https://wordpress.org/about/tos/](https://wordpress.org/about/tos/)
-* **Privacy Policy:** [https://wordpress.org/about/privacy/](https://wordpress.org/about/privacy/)
+* External Services: None. The pages that use the library make no requests of their own; the plans and features on the Pricing pages ship with the plugin.
 
 == Changelog ==
 
 = 2.2.6 =
 - **Tweak**: Added an offers page to the plugin menu.
+- **Tweak**: Removed the bundled Freemius SDK, so there is no opt-in screen.
 
 = 2.2.5 =
 - **Fix**: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.

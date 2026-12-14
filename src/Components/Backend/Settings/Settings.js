@@ -398,6 +398,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                         <small>
                           {__(
                             "Back speed will not work if Fade Out Effect is enabled!",
+                            "text-typing",
                           )}
                         </small>
                         {isFadeOut && (
@@ -435,7 +436,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                             }
                           />
                         </PanelRow>
-                        <small>{__("Loop count 0 to infinity")}</small>
+                        <small>{__("Loop count 0 to infinity", "text-typing")}</small>
                       </>
                     )}
 
@@ -545,7 +546,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
 
                     <BorderControl
                       className="mt10"
-                      label={__("Border:", "svp")}
+                      label={__("Border:", "text-typing")}
                       value={border}
                       onChange={(val) => setAttributes({ border: val })}
                     />
@@ -732,7 +733,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
           themes={themePresets}
           value={theme}
           visibleCount={4}
-          buttonLabel="More Themes"
+          buttonLabel={__("More Themes", "text-typing")}
           onChange={(val) =>
             setAttributes(themeSwitch(val, attributes))
           }></ThemeSwitcher>

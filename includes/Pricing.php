@@ -1,13 +1,12 @@
 <?php
-namespace TTB;
+namespace BPTTB;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
 /**
- * Green "Upgrade" link in the plugin's admin submenu, styled like the Freemius
- * SDK's own. It opens the Pricing tab of the plugin's Help & Demos dashboard, so
+ * Green "Upgrade" link in the plugin's admin submenu. It opens the Pricing tab of the plugin's Help & Demos dashboard, so
  * there is only one pricing page to keep up to date.
  */
 class Pricing {
@@ -30,7 +29,7 @@ class Pricing {
         );
     }
 
-    /** Same yellow-green the Freemius SDK gives its "Upgrade" link. */
+    /** Yellow-green for the "Upgrade" link. */
     function menuStyle() { ?>
         <style>
             #adminmenu .ttb-upgrade-menu { color: greenyellow; }

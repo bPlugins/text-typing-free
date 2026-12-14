@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { prefix } from "../../../utils/data";
 import { sanitizeTypedHtml } from "../../../utils/sanitizeTypedHtml";
+import { iconSrc } from "../../../utils/defaultIcons";
 import "./themeStyles/themeFour.css";
 
 const ThemeFour = ({ attributes }) => {
@@ -88,7 +89,7 @@ const ThemeFour = ({ attributes }) => {
         {
           isIcon && <>
             <div className="auroraGlow-icon">
-              {uploadIconUrl && <img src={uploadIconUrl} alt="icon" />}
+              {uploadIconUrl && <img src={iconSrc(uploadIconUrl)} alt="icon" />}
             </div>
           </>
         }

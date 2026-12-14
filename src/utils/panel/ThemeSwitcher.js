@@ -7,7 +7,7 @@ const ThemeSwitcher = ({
   isTooltip = false,
   visibleCount = 5,
   value = "default",
-  buttonLabel = "More Themes",
+  buttonLabel = __("More Themes", "text-typing"),
   onChange = () => {},
 }) => {
   const [open, setOpen] = useState(false);
@@ -47,7 +47,7 @@ const ThemeSwitcher = ({
             aria-expanded={open}
             onClick={() => setOpen((prev) => !prev)}
             style={{ marginLeft: "1em" }}>
-            {__(buttonLabel, "text-typing")}
+            {buttonLabel}
           </Button>
 
           {open && (

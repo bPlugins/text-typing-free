@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { prefix } from "../../../utils/data";
 import { sanitizeTypedHtml } from "../../../utils/sanitizeTypedHtml";
+import { iconSrc } from "../../../utils/defaultIcons";
 import "./themeStyles/themeFive.css";
 
 const ThemeFive = ({ attributes }) => {
@@ -85,7 +86,7 @@ const ThemeFive = ({ attributes }) => {
       <div className="cyberWave">
         {isIcon && uploadIconUrl && (
           <div className="cyberWave-icon">
-            <img src={uploadIconUrl} alt="icon" />
+            <img src={iconSrc(uploadIconUrl)} alt="icon" />
           </div>
         )}
         {prefixText && (

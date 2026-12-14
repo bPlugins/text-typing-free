@@ -11,14 +11,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
+if ( ! class_exists( 'BPTTB_BFCM_Notice' ) ) {
 
 	/**
-	 * Class TTB_BFCM_Notice
+	 * Class BPTTB_BFCM_Notice
 	 *
 	 * A self-contained, reusable promotional notice class for Text Typing Block.
 	 */
-	class TTB_BFCM_Notice {
+	class BPTTB_BFCM_Notice {
 
 		/**
 		 * Configuration settings.
@@ -42,7 +42,7 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 				'logo_url'            => '',
 				'pricing_url'         => 'https://bplugins.com/products/text-typing/pricing/',
 				'start_date'          => '',
-				'coupon_code'         => \TTB\Deal::COUPON,
+				'coupon_code'         => \BPTTB\Deal::COUPON,
 				'pro_name'            => 'Text Typing Pro',
 				'brand_gradient'      => 'linear-gradient(135deg, #0a192f 0%, #1e3a8a 100%)',
 				'btn_color'           => '#2563eb',
@@ -51,18 +51,16 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 					'Realistic Typing Effects',
 					'Rotating Lines & Themes',
 					'Advanced Heading Blocks',
-					'Use Code: ' . \TTB\Deal::COUPON,
+					'Use Code: ' . \BPTTB\Deal::COUPON,
 				],
 				'action_link_color'   => '#d63638',
 				'show_row_notice'     => false,
-				'post_types'          => [ 'text-typing', 'post', 'page' ],
+				'post_types'          => [ 'text-typing' ],
 				'admin_screens'       => [
 					'edit-text-typing',
 					'text-typing',
 					'text-typing_page_ttb_demo_page',
 					'ttb_demo_page',
-					'edit-post',
-					'edit-page',
 				],
 			];
 
@@ -94,8 +92,8 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 				return $this->config['plugin_file'];
 			}
 
-			if ( defined( 'TTB_DIR_PATH' ) ) {
-				return plugin_basename( TTB_DIR_PATH . 'index.php' );
+			if ( defined( 'BPTTB_DIR_PATH' ) ) {
+				return plugin_basename( BPTTB_DIR_PATH . 'index.php' );
 			}
 
 			return plugin_basename( dirname( __DIR__ ) . '/index.php' );
@@ -171,7 +169,7 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 		 */
 		public function is_campaign_active() {
 			// 1. The sale: not ended, and the site is not on Pro.
-			if ( ! \TTB\Deal::isActive() ) {
+			if ( ! \BPTTB\Deal::isActive() ) {
 				return false;
 			}
 
@@ -209,7 +207,7 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 		 * @return string
 		 */
 		public function get_offer_url( $medium ) {
-			return \TTB\Deal::url();
+			return \BPTTB\Deal::url();
 		}
 
 		/**
@@ -275,14 +273,14 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 			}
 
 			// The sale page is the offer: no banner on top of it.
-			if ( false !== strpos( $screen->id, \TTB\Deal::SLUG ) ) {
+			if ( false !== strpos( $screen->id, \BPTTB\Deal::SLUG ) ) {
 				return;
 			}
 
 			$matched = false;
 
 			// 1. Direct match by screen post_type.
-			$post_types = (array) ( $this->config['post_types'] ?? [ 'text-typing', 'post', 'page' ] );
+			$post_types = (array) ( $this->config['post_types'] ?? [ 'text-typing' ] );
 			if ( ! empty( $screen->post_type ) && in_array( $screen->post_type, $post_types, true ) ) {
 				$matched = true;
 			}
@@ -313,21 +311,19 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 		 * Render Dashboard Banner (Dual-tone asymmetric ribbon with feature badges).
 		 */
 		protected function render_dashboard_banner() {
-			$offer_url    = esc_url( $this->get_offer_url( 'dashboard' ) );
+			$offer_url    = $this->get_offer_url( 'dashboard' );
 			$nonce        = wp_create_nonce( 'bpl_bfcm_nonce_' . $this->config['campaign_id'] );
-			$fallback_url = esc_url(
-				wp_nonce_url(
-					add_query_arg(
-						[
-							'bpl_bfcm_dismiss' => 1,
-							'campaign'         => $this->config['campaign_id'],
-						],
-						function_exists( 'self_admin_url' ) ? self_admin_url() : ''
-					),
-					'bpl_bfcm_dismiss_' . $this->config['campaign_id']
-				)
+			$fallback_url = wp_nonce_url(
+				add_query_arg(
+					[
+						'bpl_bfcm_dismiss' => 1,
+						'campaign'         => $this->config['campaign_id'],
+					],
+					function_exists( 'self_admin_url' ) ? self_admin_url() : ''
+				),
+				'bpl_bfcm_dismiss_' . $this->config['campaign_id']
 			);
-			$ajax_action  = esc_js( $this->get_ajax_action() );
+			$ajax_action  = $this->get_ajax_action();
 			$notice_id    = 'bpl-bfcm-banner-' . esc_attr( $this->config['plugin_slug'] );
 			?>
 			<div id="<?php echo esc_attr( $notice_id ); ?>" class="bpl-bfcm-banner-wrap">
@@ -577,7 +573,7 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 									sprintf(
 										/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
 										__( 'Biggest Black Friday Sale – Flat %s OFF!', 'text-typing' ),
-										\TTB\Deal::offText()
+										\BPTTB\Deal::offText()
 									)
 								); ?>
 							</h3>
@@ -608,10 +604,10 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 					</div>
 
 					<div class="bpl-actions">
-						<a href="<?php echo $offer_url; ?>" class="bpl-btn-cta">
+						<a href="<?php echo esc_url( $offer_url ); ?>" class="bpl-btn-cta">
 							<?php esc_html_e( 'Unlock PRO Features →', 'text-typing' ); ?>
 						</a>
-						<a href="<?php echo $fallback_url; ?>" class="bpl-dismiss-btn" title="<?php esc_attr_e( 'Dismiss notice', 'text-typing' ); ?>" aria-label="<?php esc_attr_e( 'Dismiss notice', 'text-typing' ); ?>">
+						<a href="<?php echo esc_url( $fallback_url ); ?>" class="bpl-dismiss-btn" title="<?php esc_attr_e( 'Dismiss notice', 'text-typing' ); ?>" aria-label="<?php esc_attr_e( 'Dismiss notice', 'text-typing' ); ?>">
 							&times;
 						</a>
 					</div>
@@ -637,7 +633,7 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 						}, 300);
 
 						var formData = new FormData();
-						formData.append('action', '<?php echo $ajax_action; ?>');
+						formData.append('action', '<?php echo esc_js( $ajax_action ); ?>');
 						formData.append('nonce', '<?php echo esc_js( $nonce ); ?>');
 
 						fetch(window.ajaxurl || '<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', {
@@ -675,7 +671,7 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 					sprintf(
 						/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
 						__( 'Black Friday: %s OFF', 'text-typing' ),
-						\TTB\Deal::offText()
+						\BPTTB\Deal::offText()
 					)
 				)
 			);
@@ -695,9 +691,9 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 				return;
 			}
 
-			$offer_url   = esc_url( $this->get_offer_url( 'plugins' ) );
+			$offer_url   = $this->get_offer_url( 'plugins' );
 			$nonce       = wp_create_nonce( 'bpl_bfcm_nonce_' . $this->config['campaign_id'] );
-			$ajax_action = esc_js( $this->get_ajax_action() );
+			$ajax_action = $this->get_ajax_action();
 			$notice_id   = 'bpl-bfcm-row-' . esc_attr( $this->config['plugin_slug'] );
 
 			$wp_list_table = _get_list_table( 'WP_Plugins_List_Table' );
@@ -721,7 +717,7 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 									sprintf(
 										/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
 										__( 'Black Friday: %s OFF', 'text-typing' ),
-										\TTB\Deal::offText()
+										\BPTTB\Deal::offText()
 									)
 								);
 								?>
@@ -732,11 +728,11 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 									/* translators: 1: Coupon code, 2: Last day of the sale, e.g. "December 7th". */
 									esc_html__( 'Use coupon code %1$s (Ends %2$s).', 'text-typing' ),
 									'<code style="font-weight:bold;background:#ffedd5;color:#c2410c;padding:1px 6px;border-radius:3px;">' . esc_html( $this->config['coupon_code'] ) . '</code>',
-									esc_html( gmdate( 'F jS', \TTB\Deal::endTime() ) )
+									esc_html( gmdate( 'F jS', \BPTTB\Deal::endTime() ) )
 								);
 								?>
 							<?php endif; ?>
-							<a href="<?php echo $offer_url; ?>" style="margin-left: 8px; font-weight: 600; color: #d63638; text-decoration: underline;">
+							<a href="<?php echo esc_url( $offer_url ); ?>" style="margin-left: 8px; font-weight: 600; color: #d63638; text-decoration: underline;">
 								<?php esc_html_e( 'Claim Discount →', 'text-typing' ); ?>
 							</a>
 						</div>
@@ -767,7 +763,7 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 						setTimeout(function() { row.remove(); }, 200);
 
 						var formData = new FormData();
-						formData.append('action', '<?php echo $ajax_action; ?>');
+						formData.append('action', '<?php echo esc_js( $ajax_action ); ?>');
 						formData.append('nonce', '<?php echo esc_js( $nonce ); ?>');
 
 						fetch(window.ajaxurl || '<?php echo esc_js( admin_url( 'admin-ajax.php' ) ); ?>', {
@@ -787,18 +783,18 @@ if ( ! class_exists( 'TTB_BFCM_Notice' ) ) {
 /**
  * Initialize BFCM Notice for Text Typing Block.
  */
-function ttb_init_bfcm_notice() {
-	new TTB_BFCM_Notice(
+function bpttb_init_bfcm_notice() {
+	new BPTTB_BFCM_Notice(
 		[
 			'campaign_id'         => 'bfcm2026',
 			'plugin_slug'         => 'text-typing',
 			'plugin_name'         => 'Text Typing - Block',
 			'short_name'          => 'TEXT TYPING',
-			'plugin_file'         => defined( 'TTB_DIR_PATH' ) ? plugin_basename( TTB_DIR_PATH . 'index.php' ) : plugin_basename( dirname( __DIR__ ) . '/index.php' ),
-			'logo_url'            => defined( 'TTB_DIR_URL' ) ? TTB_DIR_URL . 'public/icon.svg' : '',
+			'plugin_file'         => defined( 'BPTTB_DIR_PATH' ) ? plugin_basename( BPTTB_DIR_PATH . 'index.php' ) : plugin_basename( dirname( __DIR__ ) . '/index.php' ),
+			'logo_url'            => defined( 'BPTTB_DIR_URL' ) ? BPTTB_DIR_URL . 'public/icon.svg' : '',
 			'pricing_url'         => 'https://bplugins.com/products/text-typing/pricing/',
 			'start_date'          => '',
-			'coupon_code'         => \TTB\Deal::COUPON,
+			'coupon_code'         => \BPTTB\Deal::COUPON,
 			'pro_name'            => 'Text Typing Pro',
 			'brand_gradient'      => 'linear-gradient(135deg, #0a192f 0%, #1e3a8a 100%)',
 			'btn_color'           => '#2563eb',
@@ -808,23 +804,19 @@ function ttb_init_bfcm_notice() {
 				'Realistic Typing Effects',
 				'Rotating Lines & Themes',
 				'Advanced Heading Blocks',
-				'Use Code: ' . \TTB\Deal::COUPON,
+				'Use Code: ' . \BPTTB\Deal::COUPON,
 			],
 			'post_types'          => [
 				'text-typing',
-				'post',
-				'page',
 			],
 			'admin_screens'       => [
 				'edit-text-typing',
 				'text-typing',
 				'text-typing_page_ttb_demo_page',
 				'ttb_demo_page',
-				'edit-post',
-				'edit-page',
 			],
 		]
 	);
 }
 
-ttb_init_bfcm_notice();
+bpttb_init_bfcm_notice();

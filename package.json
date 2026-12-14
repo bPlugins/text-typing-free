@@ -19,7 +19,7 @@
     "i18n-clean": "node scripts/clean-languages.js",
     "i18n": "npm run i18n-pot",
     "plugin-zip": "wp-scripts plugin-zip",
-    "zip": "zip -r text-typing.zip build includes freemius-lite languages public index.php uninstall.php readme.txt",
+    "zip": "zip -r text-typing.zip build includes languages public index.php uninstall.php readme.txt",
     "bundle": "gulp clean && npm run lint && npm run build && npm run i18n && npm run zip"
   },
   "dependencies": {
