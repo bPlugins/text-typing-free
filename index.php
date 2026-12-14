@@ -77,6 +77,8 @@ if( !class_exists( 'TTBPlugin' ) ) {
 			add_action('init', array($this, 'ttb_text_typing_post_type'));
 
 			// shortcode type function hooks 
+			add_shortcode('bpttb_text_typing', [$this, 'ttb_shortcode_handler']);
+			// Old tag, kept so existing pages keep working.
 			add_shortcode('text-typing', [$this, 'ttb_shortcode_handler']);
 
 			//manage column 
@@ -138,7 +140,7 @@ if( !class_exists( 'TTBPlugin' ) ) {
 		{
 			if ($column_name == 'shortcode') {
 				echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
-			 <input value="[text-typing id=' . esc_attr($post_ID) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_ID) . '\')" readonly>
+			 <input value="[bpttb_text_typing id=' . esc_attr($post_ID) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_ID) . '\')" readonly>
 			 <span class="tooltip">Copy To Clipboard</span>
 		 </div>';
 			}
