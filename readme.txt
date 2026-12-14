@@ -186,30 +186,6 @@ Please report security bugs found in the source code of the Typing Text plugin t
 5. Neon Grid
 6. Aurora Glow
 7. Cyber Wave
-8. Animated Headline (pro)
-9. Split Text (pro)
-10. Rotating Words (pro)
-11. Scramble Text (pro)
-12. Tracking-In Text (pro)
-13. Number Counter (pro)
-14. Gradient Text (pro)
-15. Rainbow Text (pro)
-16. Shine Text (pro)
-17. Neon Text (pro)
-18. Glitch Text (pro)
-19. Outline Text (pro)
-20. Long Shadow Text (pro)
-21. Sticker Text (pro)
-22. Reflection Text (pro)
-23. Text Mask (pro)
-24. Curved Text (pro)
-25. Circular Text (pro)
-26. Vertical Text (pro)
-27. Text Marquee (pro)
-28. Split-Flap Text (pro)
-29. 3D Tilt Text (pro)
-30. Wavy Text (pro)
-31. Animated Highlight (pro)
 
 == Build Process ==
 
