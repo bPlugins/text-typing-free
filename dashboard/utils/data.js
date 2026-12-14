@@ -27,7 +27,7 @@ export const dashboardInfo = (info) => {
     deleteDataOnUninstall,
     disabledBlocks,
     disabledBlocksNonce,
-    displayOurPlugins: true,
+    displayOurPlugins: false,
     showUpgrade: true,
     freemius: {
       product_id: 20170,
@@ -35,7 +35,6 @@ export const dashboardInfo = (info) => {
       public_key: "pk_b0a805a4574f7a1db93e8859282de",
     },
     media: {
-      logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
       banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
       thumbnail: textTypingBanner,
       // Previous remote banner: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`
