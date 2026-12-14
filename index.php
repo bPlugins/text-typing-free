@@ -8,12 +8,9 @@
  * Requires PHP: 7.4
  * Author: bPlugins
  * Author URI: https://bplugins.com/
- * License: GPLv3
+ * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: text-typing
- *
- * @fs_premium_only /freemius
- * @fs_free_only, /freemius-lite
  */
 
 // ABS PATH
@@ -21,43 +18,57 @@ if ( !defined( 'ABSPATH' ) ) {
 	exit; 
 }
 
-if(function_exists('ttb_fs')){
-	ttb_fs()->set_basename(false, __FILE__);
-}else{
-// Constant
-define( 'TTB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '2.2.6' );
-define( 'TTB_DIR_URL', plugin_dir_url( __FILE__ ) );
-define( 'TTB_DIR_PATH', plugin_dir_path( __FILE__ ) );
+// Do nothing while the Pro plugin is active, and switch this one off.
+$bpttb_pro_active = ( static function ( $self ) {
+	$pro    = array_diff( array( 'text-typing-pro/index.php', 'text-typing/index.php' ), array( $self ) );
+	$active = (array) get_option( 'active_plugins', array() );
+	if ( is_multisite() ) {
+		$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+	}
+	return (bool) array_intersect( $pro, $active );
+} )( plugin_basename( __FILE__ ) );
 
-// Freemius Lite SDK bootstrap — defines the ttb_fs() helper.
-require_once TTB_DIR_PATH . 'includes/fs-lite.php';
+if ( $bpttb_pro_active ) {
+	add_action( 'admin_init', static function () {
+		deactivate_plugins( plugin_basename( __FILE__ ) );
+	} );
+	return;
+}
+
+// Constant
+define( 'BPTTB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '2.2.6' );
+define( 'BPTTB_DIR_URL', plugin_dir_url( __FILE__ ) );
+define( 'BPTTB_DIR_PATH', plugin_dir_path( __FILE__ ) );
+
+// Clears this plugin's old entry from the fs_active_plugins option.
+require_once BPTTB_DIR_PATH . 'includes/forget-old-freemius-sdk.php';
 require_once __DIR__ . '/includes/plugin-links.php';
 require_once __DIR__ . '/includes/block-category.php';
 
 // Ready-made sections for the inserter.
-require_once TTB_DIR_PATH . 'includes/patterns.php';
+require_once BPTTB_DIR_PATH . 'includes/patterns.php';
 
 // One polite, dismissible review request (admins only, after a week).
-require_once TTB_DIR_PATH . 'includes/review-notice.php';
+require_once BPTTB_DIR_PATH . 'includes/review-notice.php';
 
 // Black Friday sale: its facts, its submenu page, and its page container.
-require_once TTB_DIR_PATH . 'includes/Deal.php';
+require_once BPTTB_DIR_PATH . 'includes/Deal.php';
 
 // BFCM promotional banner and action link.
-require_once TTB_DIR_PATH . 'includes/bfcm-notice.php';
+require_once BPTTB_DIR_PATH . 'includes/bfcm-notice.php';
 
-// "Upgrade" submenu with the Freemius Plans and Pricing page.
-require_once TTB_DIR_PATH . 'includes/Pricing.php';
-new TTB\Pricing();
+// "Upgrade" submenu with the Plans and Pricing page.
+require_once BPTTB_DIR_PATH . 'includes/Pricing.php';
+new BPTTB\Pricing();
 
-if ( ! function_exists( 'ttb_json_attr' ) ) {
-	function ttb_json_attr( $data ) {
+if ( ! function_exists( 'bpttb_json_attr' ) ) {
+	function bpttb_json_attr( $data ) {
 		return htmlspecialchars( (string) wp_json_encode( $data ), ENT_QUOTES, 'UTF-8', true );
 	}
 }
 
-if( !class_exists( 'TTBPlugin' ) ) {
-	class TTBPlugin {
+if( !class_exists( 'BPTTB_Plugin' ) ) {
+	class BPTTB_Plugin {
 		function __construct(){
 			add_action( 'enqueue_block_assets', [$this, 'enqueueBlockAssets'] );
 			add_action( 'init', [$this, 'onInit'] );
@@ -69,6 +80,11 @@ if( !class_exists( 'TTBPlugin' ) ) {
 
 			// dashboard settings: delete data on uninstall
 			add_action('wp_ajax_ttbSaveUninstallOption', [$this, 'ttbSaveUninstallOption']);
+
+			// dashboard settings: Google Fonts opt-in
+			add_action('wp_ajax_ttbSaveGoogleFonts', [$this, 'ttbSaveGoogleFonts']);
+			add_action('wp_head', [$this, 'ttbGoogleFontsFlag'], 1);
+			add_action('admin_head', [$this, 'ttbGoogleFontsFlag'], 1);
 
 			// dashboard Blocks page: enable/disable individual blocks
 			add_action('wp_ajax_ttbDisabledBlocks', [$this, 'ttbDisabledBlocks']);
@@ -116,12 +132,6 @@ if( !class_exists( 'TTBPlugin' ) ) {
 				return;
 			}
 
-			// The Freemius opt-in screen hides this plugin's menu until it is answered, so the page below
-			// would say "not allowed". Let Freemius show its opt-in first; it opens the first page after.
-			if ( function_exists( 'ttb_fs' ) && ( method_exists( ttb_fs(), 'is_activation_mode' ) ? ttb_fs()->is_activation_mode() : ( ! get_option( 'text-typing-redirect', false ) || ( isset( $_GET['page'] ) && 'text-typing-free-opt-in' === sanitize_text_field( wp_unslash( $_GET['page'] ) ) ) ) ) ) {
-				return;
-			}
-
 			wp_safe_redirect( admin_url( 'edit.php?post_type=text-typing&page=ttb_demo_page' ) );
 			exit;
 		}
@@ -152,34 +162,24 @@ if( !class_exists( 'TTBPlugin' ) ) {
 					return '';
 				}
 				$post = get_post($post_id);
-				if (!$post) {
+				if (!$post || 'text-typing' !== $post->post_type || 'publish' !== $post->post_status || post_password_required($post)) {
 					return '';
 				}
-				if (post_password_required($post)) {
-					return get_the_password_form($post);
-				}
-				switch ($post->post_status) {
-					case 'publish':
-						return $this->displayContent($post);
-					case 'private':
-						if (current_user_can('read_private_posts')) {
-							return $this->displayContent($post);
-						}
-						return '';
-					case 'draft':
-					case 'pending':
-					case 'future':
-						if (current_user_can('edit_post', $post_id)) {
-							return $this->displayContent($post);
-						}
-						return '';
-					default:
-						return '';
-				}
+				return $this->displayContent($post);
 			}
 
 			public function displayContent($post) {
 				$blocks = parse_blocks($post->post_content);
+				$block = null;
+				foreach ($blocks as $item) {
+					if (isset($item['blockName']) && 'ttb/text-typing' === $item['blockName']) {
+						$block = $item;
+						break;
+					}
+				}
+				if (!$block) {
+					return '';
+				}
 
 				// The block's render.php already escapes all dynamic data (esc_attr).
 				// Restrict the returned markup to the wrapper div + the data attribute
@@ -193,7 +193,7 @@ if( !class_exists( 'TTBPlugin' ) ) {
 					),
 				);
 
-				return wp_kses( render_block( $blocks[0] ), $allowed_html );
+				return wp_kses( render_block( $block ), $allowed_html );
 			}
 
 			// Custom Post Type function calls
@@ -223,7 +223,6 @@ if( !class_exists( 'TTBPlugin' ) ) {
 						'show_in_rest' => true,
 						'menu_icon' =>  'data:image/svg+xml;base64,' . base64_encode($menuIcon),
 						'template' => [['ttb/text-typing']],
-						'template_lock' => 'all',
 					)
 				);
 			}
@@ -246,6 +245,30 @@ if( !class_exists( 'TTBPlugin' ) ) {
 					'enabled' => $enabled,
 					'message' => __( 'Setting saved successfully.', 'text-typing' ),
 				] );
+			}
+
+			// Google Fonts stay off until the site owner turns them on in the dashboard Settings page.
+			function ttbSaveGoogleFonts() {
+				$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+				if ( ! wp_verify_nonce( $nonce, 'ttb_google_fonts' ) ) {
+					wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'text-typing' ) ], 403 );
+				}
+
+				if ( ! current_user_can( 'manage_options' ) ) {
+					wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'text-typing' ) ], 403 );
+				}
+
+				$enabled = isset( $_POST['enabled'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
+				update_option( 'ttb_google_fonts', $enabled );
+
+				wp_send_json_success( [ 'enabled' => $enabled ] );
+			}
+
+			// Tells the block scripts (editor and frontend) that Google Fonts may be loaded.
+			function ttbGoogleFontsFlag() {
+				if ( get_option( 'ttb_google_fonts', false ) ) {
+					wp_print_inline_script_tag( 'window.ttbGoogleFonts=true;' );
+				}
 			}
 
 			// Persist the dashboard Blocks page enable/disable toggles.
@@ -273,7 +296,7 @@ if( !class_exists( 'TTBPlugin' ) ) {
 			}
 
 		function enqueueBlockAssets(){
-			wp_register_script( 'typedJS', TTB_DIR_URL . 'public/js/typed.min.js', [], '2.0.12', true );
+			wp_register_script( 'typedJS', BPTTB_DIR_URL . 'public/js/typed.min.js', [], '2.0.12', true );
 		}
 
 		function onInit() {
@@ -315,10 +338,13 @@ if( !class_exists( 'TTBPlugin' ) ) {
 				?>
 				<div id="ttbDashboard"
 						data-info="<?php echo esc_attr(wp_json_encode([
-							'version'=>TTB_PLUGIN_VERSION,
+							'version'=>BPTTB_PLUGIN_VERSION,
 							'adminUrl' => admin_url(),
+							'logo' => BPTTB_DIR_URL . 'public/icon.svg',
 							'uninstallNonce' => wp_create_nonce( 'ttb_uninstall' ),
 							'deleteDataOnUninstall' => (bool) get_option( 'ttb_delete_data_on_uninstall', false ),
+							'googleFonts' => (bool) get_option( 'ttb_google_fonts', false ),
+							'googleFontsNonce' => wp_create_nonce( 'ttb_google_fonts' ),
 							'disabledBlocksNonce' => wp_create_nonce( 'ttb_disabled_blocks' ),
 							'disabledBlocks' => get_option( 'ttbDisabledBlocks', [] )
 						]))?>"
@@ -333,21 +359,20 @@ if( !class_exists( 'TTBPlugin' ) ) {
 
 				if (isset($screen->post_type) && $screen->post_type === 'text-typing') {
 					// dashboard shortcode copy function
-					wp_enqueue_style('dashboard-post-css', TTB_DIR_URL . 'build/dashboard-post-css.css', [], TTB_PLUGIN_VERSION);
-					wp_enqueue_script('dashboard-post-js', TTB_DIR_URL . 'build/dashboard-post-js.js', [], TTB_PLUGIN_VERSION, true);
+					wp_enqueue_style('dashboard-post-css', BPTTB_DIR_URL . 'build/dashboard-post-css.css', [], BPTTB_PLUGIN_VERSION);
+					wp_enqueue_script('dashboard-post-js', BPTTB_DIR_URL . 'build/dashboard-post-js.js', [], BPTTB_PLUGIN_VERSION, true);
 				}
 
 
 				// The dashboard page and the sale page under it (its slug starts with the dashboard slug)
 				if (isset($screen->base) && false !== strpos($screen->base, 'text-typing_page_ttb_demo_page')) {
-					wp_enqueue_script('ttb-dashboard-help', TTB_DIR_URL . 'build/dashboard.js', ['wp-element', 'wp-components', 'wp-api', 'wp-util'], TTB_PLUGIN_VERSION, true);
-					wp_register_style( 'ttb-admin-fonts', TTB_DIR_URL . 'public/admin-fonts.css', [], TTB_PLUGIN_VERSION );
-					wp_enqueue_style( 'ttb-dashboard-style', TTB_DIR_URL . 'build/dashboard.css', ['ttb-admin-fonts','wp-components','wp-edit-blocks','wp-block-editor'], TTB_PLUGIN_VERSION );
-					wp_set_script_translations('ttb-dashboard-help', 'text-typing', TTB_DIR_PATH . 'languages');
+					wp_enqueue_script('ttb-dashboard-help', BPTTB_DIR_URL . 'build/dashboard.js', ['wp-element', 'wp-components', 'wp-api', 'wp-util'], BPTTB_PLUGIN_VERSION, true);
+					wp_register_style( 'ttb-admin-fonts', BPTTB_DIR_URL . 'public/admin-fonts.css', [], BPTTB_PLUGIN_VERSION );
+					wp_enqueue_style( 'ttb-dashboard-style', BPTTB_DIR_URL . 'build/dashboard.css', ['ttb-admin-fonts','wp-components','wp-edit-blocks','wp-block-editor'], BPTTB_PLUGIN_VERSION );
+					wp_set_script_translations('ttb-dashboard-help', 'text-typing', BPTTB_DIR_PATH . 'languages');
 				}
 			}
 
 		}
-		new TTBPlugin();
+		new BPTTB_Plugin();
 	}
-}

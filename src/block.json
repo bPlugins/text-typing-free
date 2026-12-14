@@ -149,7 +149,7 @@
       "type": "object",
       "default": {
         "size": 60,
-        "uploadIconUrl": "https://i.ibb.co.com/Y4DRLrNL/deciduous-tree-1f333.png"
+        "uploadIconUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20fill%3D%22%23662113%22%20d%3D%22M22%2033c0%202.209-1.791%203-4%203s-4-.791-4-3l1-9c0-2.209.791-2%203-2s3-.209%203%202l1%209z%22%2F%3E%3Cpath%20fill%3D%22%235C913B%22%20d%3D%22M34%2017c0%208.837-7.163%2012-16%2012-8.836%200-16-3.163-16-12C2%208.164%2011%200%2018%200s16%208.164%2016%2017z%22%2F%3E%3Cg%20fill%3D%22%233E721D%22%3E%3Cellipse%20cx%3D%226%22%20cy%3D%2221%22%20rx%3D%222%22%20ry%3D%221%22%2F%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2221%22%20rx%3D%222%22%20ry%3D%221%22%2F%3E%3Cellipse%20cx%3D%2210%22%20cy%3D%2225%22%20rx%3D%222%22%20ry%3D%221%22%2F%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%2222%22%20rx%3D%222%22%20ry%3D%221%22%2F%3E%3Cellipse%20cx%3D%2210%22%20cy%3D%2216%22%20rx%3D%222%22%20ry%3D%221%22%2F%3E%3Cellipse%20cx%3D%227%22%20cy%3D%2212%22%20rx%3D%222%22%20ry%3D%221%22%2F%3E%3Cellipse%20cx%3D%2229%22%20cy%3D%2212%22%20rx%3D%222%22%20ry%3D%221%22%2F%3E%3Cellipse%20cx%3D%2214%22%20cy%3D%2210%22%20rx%3D%222%22%20ry%3D%221%22%2F%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%2210%22%20rx%3D%222%22%20ry%3D%221%22%2F%3E%3Cellipse%20cx%3D%2226%22%20cy%3D%2216%22%20rx%3D%222%22%20ry%3D%221%22%2F%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%2217%22%20rx%3D%222%22%20ry%3D%221%22%2F%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%2222%22%20rx%3D%222%22%20ry%3D%221%22%2F%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%2226%22%20rx%3D%222%22%20ry%3D%221%22%2F%3E%3Cellipse%20cx%3D%2226%22%20cy%3D%2225%22%20rx%3D%222%22%20ry%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
       }
     },
     "padding": {
@@ -270,7 +270,6 @@
   "editorScript": [
     "file:./index.js",
     "typedJS",
-    "textillate",
     "wp-api",
     "wp-api-request",
     "wp-block-editor"
@@ -278,5 +277,5 @@
   "editorStyle": "file:./index.css",
   "style": ["file:./view.css", "animate"],
   "render": "file:./render.php",
-  "viewScript": ["file:./view.js", "typedJS", "textillate"]
+  "viewScript": ["file:./view.js", "typedJS"]
 }

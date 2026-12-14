@@ -36,6 +36,7 @@ if ( ! empty( $ttb_post_ids ) ) {
 // 2. Delete plugin options.
 $ttb_options_to_delete = array(
 	'ttb_delete_data_on_uninstall',
+	'ttb_google_fonts',
 	'ttbUtils',
 	'ttb_review_state',
 );

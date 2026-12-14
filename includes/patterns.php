@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array $attrs Block attributes.
  * @return string
  */
-function ttb_pattern_block( $attrs = array() ) {
+function bpttb_pattern_block( $attrs = array() ) {
 	$attrs = array_merge(
 		array(
 			// Default is true, pointing at a remote image. Patterns never do that.
@@ -48,7 +48,7 @@ function ttb_pattern_block( $attrs = array() ) {
  * @param int    $level Heading level.
  * @return string
  */
-function ttb_pattern_heading( $text, $level = 2 ) {
+function bpttb_pattern_heading( $text, $level = 2 ) {
 	$level = (int) $level;
 
 	return '<!-- wp:heading {"textAlign":"center","level":' . $level . '} -->'
@@ -63,7 +63,7 @@ function ttb_pattern_heading( $text, $level = 2 ) {
  * @param string $classes  Extra classes, e.g. has-small-font-size.
  * @return string
  */
-function ttb_pattern_paragraph( $text, $classes = '' ) {
+function bpttb_pattern_paragraph( $text, $classes = '' ) {
 	$class = trim( 'has-text-align-center ' . $classes );
 
 	return '<!-- wp:paragraph {"align":"center"} -->'
@@ -77,7 +77,7 @@ function ttb_pattern_paragraph( $text, $classes = '' ) {
  * @param array $buttons List of button labels.
  * @return string
  */
-function ttb_pattern_buttons( $buttons ) {
+function bpttb_pattern_buttons( $buttons ) {
 	$markup = '';
 	foreach ( $buttons as $i => $label ) {
 		// The second button reads as secondary.
@@ -100,7 +100,7 @@ function ttb_pattern_buttons( $buttons ) {
  * @param int $px Height in pixels.
  * @return string
  */
-function ttb_pattern_spacer( $px = 32 ) {
+function bpttb_pattern_spacer( $px = 32 ) {
 	$px = (int) $px;
 
 	return '<!-- wp:spacer {"height":"' . $px . 'px"} -->'
@@ -115,7 +115,7 @@ function ttb_pattern_spacer( $px = 32 ) {
  * @param string $align full, wide or empty.
  * @return string
  */
-function ttb_pattern_group( $inner, $align = '' ) {
+function bpttb_pattern_group( $inner, $align = '' ) {
 	$attrs   = $align ? '{"align":"' . $align . '","layout":{"type":"constrained"}}' : '{"layout":{"type":"constrained"}}';
 	$classes = $align ? 'wp-block-group align' . $align : 'wp-block-group';
 
@@ -129,7 +129,7 @@ function ttb_pattern_group( $inner, $align = '' ) {
  *
  * @return void
  */
-function ttb_register_patterns() {
+function bpttb_register_patterns() {
 	if ( ! function_exists( 'register_block_pattern' ) ) {
 		return;
 	}
@@ -148,9 +148,9 @@ function ttb_register_patterns() {
 		'title'       => __( 'Agency hero with rotating services', 'text-typing' ),
 		'description' => __( 'A centred hero whose headline cycles through the services you offer, with a short line of copy and two buttons.', 'text-typing' ),
 		'keywords'    => array( 'hero', 'agency', 'headline', 'typing' ),
-		'content'     => ttb_pattern_group(
-			ttb_pattern_heading( __( 'Digital products, built properly.', 'text-typing' ), 1 )
-			. ttb_pattern_block(
+		'content'     => bpttb_pattern_group(
+			bpttb_pattern_heading( __( 'Digital products, built properly.', 'text-typing' ), 1 )
+			. bpttb_pattern_block(
 				array(
 					'themes'             => array( 'theme' => 'default' ),
 					'prefixText'         => __( 'We build ', 'text-typing' ),
@@ -183,9 +183,9 @@ function ttb_register_patterns() {
 					),
 				)
 			)
-			. ttb_pattern_paragraph( __( 'A small team that ships. Twelve years of it, mostly for people who had been let down once already.', 'text-typing' ) )
-			. ttb_pattern_spacer( 24 )
-			. ttb_pattern_buttons( array( __( 'See our work', 'text-typing' ), __( 'Start a project', 'text-typing' ) ) ),
+			. bpttb_pattern_paragraph( __( 'A small team that ships. Twelve years of it, mostly for people who had been let down once already.', 'text-typing' ) )
+			. bpttb_pattern_spacer( 24 )
+			. bpttb_pattern_buttons( array( __( 'See our work', 'text-typing' ), __( 'Start a project', 'text-typing' ) ) ),
 			'wide'
 		),
 	);
@@ -195,11 +195,11 @@ function ttb_register_patterns() {
 		'title'       => __( 'Developer terminal hero', 'text-typing' ),
 		'description' => __( 'A portfolio opener in the Terminal theme, typing out what you are working on as if into a shell.', 'text-typing' ),
 		'keywords'    => array( 'terminal', 'developer', 'portfolio', 'code' ),
-		'content'     => ttb_pattern_group(
-			ttb_pattern_heading( __( 'Sarah Jenkins — full-stack developer', 'text-typing' ), 1 )
-			. ttb_pattern_paragraph( __( 'Berlin. Mostly PHP and TypeScript. Occasionally Rust, when nobody is looking.', 'text-typing' ) )
-			. ttb_pattern_spacer( 24 )
-			. ttb_pattern_block(
+		'content'     => bpttb_pattern_group(
+			bpttb_pattern_heading( __( 'Sarah Jenkins — full-stack developer', 'text-typing' ), 1 )
+			. bpttb_pattern_paragraph( __( 'Berlin. Mostly PHP and TypeScript. Occasionally Rust, when nobody is looking.', 'text-typing' ) )
+			. bpttb_pattern_spacer( 24 )
+			. bpttb_pattern_block(
 				array(
 					'themes'             => array( 'theme' => 'terminal' ),
 					'terminal'           => array( 'headerText' => 'sarah@portfolio: ~' ),
@@ -236,11 +236,11 @@ function ttb_register_patterns() {
 		'title'       => __( 'SaaS hero with gradient headline', 'text-typing' ),
 		'description' => __( 'A product hero in the Aurora Glow theme, rotating through what the product replaces, with a single call to action.', 'text-typing' ),
 		'keywords'    => array( 'saas', 'hero', 'product', 'gradient' ),
-		'content'     => ttb_pattern_group(
-			ttb_pattern_paragraph( __( 'Now in open beta', 'text-typing' ), 'has-small-font-size' )
-			. ttb_pattern_heading( __( 'Stop stitching five tools together.', 'text-typing' ), 1 )
-			. ttb_pattern_spacer( 16 )
-			. ttb_pattern_block(
+		'content'     => bpttb_pattern_group(
+			bpttb_pattern_paragraph( __( 'Now in open beta', 'text-typing' ), 'has-small-font-size' )
+			. bpttb_pattern_heading( __( 'Stop stitching five tools together.', 'text-typing' ), 1 )
+			. bpttb_pattern_spacer( 16 )
+			. bpttb_pattern_block(
 				array(
 					'themes'             => array( 'theme' => 'auroraGlow' ),
 					'prefixText'         => __( 'One place for ', 'text-typing' ),
@@ -265,9 +265,9 @@ function ttb_register_patterns() {
 					),
 				)
 			)
-			. ttb_pattern_spacer( 24 )
-			. ttb_pattern_buttons( array( __( 'Start free trial', 'text-typing' ) ) )
-			. ttb_pattern_paragraph( __( 'No card. Cancel whenever.', 'text-typing' ), 'has-small-font-size' ),
+			. bpttb_pattern_spacer( 24 )
+			. bpttb_pattern_buttons( array( __( 'Start free trial', 'text-typing' ) ) )
+			. bpttb_pattern_paragraph( __( 'No card. Cancel whenever.', 'text-typing' ), 'has-small-font-size' ),
 			'wide'
 		),
 	);
@@ -277,10 +277,10 @@ function ttb_register_patterns() {
 		'title'       => __( 'Coming soon screen', 'text-typing' ),
 		'description' => __( 'A full-width launch screen in the Neon Grid theme, for a site that is not ready yet but wants to collect interest.', 'text-typing' ),
 		'keywords'    => array( 'coming soon', 'launch', 'waitlist', 'neon' ),
-		'content'     => ttb_pattern_group(
-			ttb_pattern_heading( __( 'Coming soon', 'text-typing' ), 1 )
-			. ttb_pattern_spacer( 16 )
-			. ttb_pattern_block(
+		'content'     => bpttb_pattern_group(
+			bpttb_pattern_heading( __( 'Coming soon', 'text-typing' ), 1 )
+			. bpttb_pattern_spacer( 16 )
+			. bpttb_pattern_block(
 				array(
 					'themes'             => array( 'theme' => 'neonGrid' ),
 					'prefixText'         => '',
@@ -306,8 +306,8 @@ function ttb_register_patterns() {
 					'backDelay'          => 1200,
 				)
 			)
-			. ttb_pattern_spacer( 24 )
-			. ttb_pattern_buttons( array( __( 'Join the waitlist', 'text-typing' ) ) ),
+			. bpttb_pattern_spacer( 24 )
+			. bpttb_pattern_buttons( array( __( 'Join the waitlist', 'text-typing' ) ) ),
 			'full'
 		),
 	);
@@ -317,8 +317,8 @@ function ttb_register_patterns() {
 		'title'       => __( 'Section heading with rotating focus', 'text-typing' ),
 		'description' => __( 'A smaller typing headline for the middle of a page, where a full hero would be too much.', 'text-typing' ),
 		'keywords'    => array( 'section', 'heading', 'services', 'about' ),
-		'content'     => ttb_pattern_group(
-			ttb_pattern_block(
+		'content'     => bpttb_pattern_group(
+			bpttb_pattern_block(
 				array(
 					'themes'             => array( 'theme' => 'default' ),
 					'prefixText'         => __( 'Specialists in ', 'text-typing' ),
@@ -347,7 +347,7 @@ function ttb_register_patterns() {
 					),
 				)
 			)
-			. ttb_pattern_paragraph( __( 'Three of us, all senior, all hands on. Nothing gets handed to a junior the week after you sign.', 'text-typing' ) )
+			. bpttb_pattern_paragraph( __( 'Three of us, all senior, all hands on. Nothing gets handed to a junior the week after you sign.', 'text-typing' ) )
 		),
 	);
 
@@ -356,8 +356,8 @@ function ttb_register_patterns() {
 		'title'       => __( 'Call-to-action band', 'text-typing' ),
 		'description' => __( 'A full-width band in the Cyber Wave theme to close a landing page, with one button.', 'text-typing' ),
 		'keywords'    => array( 'cta', 'call to action', 'banner', 'footer' ),
-		'content'     => ttb_pattern_group(
-			ttb_pattern_block(
+		'content'     => bpttb_pattern_group(
+			bpttb_pattern_block(
 				array(
 					'themes'             => array( 'theme' => 'cyberWave' ),
 					'prefixText'         => __( 'Ready to ', 'text-typing' ),
@@ -386,8 +386,8 @@ function ttb_register_patterns() {
 					),
 				)
 			)
-			. ttb_pattern_spacer( 16 )
-			. ttb_pattern_buttons( array( __( 'Book a demo', 'text-typing' ) ) ),
+			. bpttb_pattern_spacer( 16 )
+			. bpttb_pattern_buttons( array( __( 'Book a demo', 'text-typing' ) ) ),
 			'full'
 		),
 	);
@@ -425,4 +425,4 @@ function ttb_register_patterns() {
  * are not registered yet, and the block registers on init at the default
  * priority.
  */
-add_action( 'init', 'ttb_register_patterns', 20 );
+add_action( 'init', 'bpttb_register_patterns', 20 );

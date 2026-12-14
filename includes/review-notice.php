@@ -2,8 +2,8 @@
 /**
  * A polite, one-time review request.
  *
- * - Shown only to administrators, only on the Dashboard, the Plugins page and
- *   this plugin's list screen, and only after a week of use.
+ * - Shown only to administrators, only on the Plugins page and this
+ *   plugin's list screen, and only after a week of use.
  * - Three buttons: leave a review, "maybe later" (30 days), "already did / don't
  *   show again". After three "maybe later" answers it stops by itself.
  * - Shared across bPlugins plugins: only one request is shown at a time, and
@@ -19,14 +19,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! function_exists( 'ttb_review_config' ) ) {
+if ( ! function_exists( 'bpttb_review_config' ) ) {
 
 	/**
 	 * Per-plugin settings. Everything else in this file is generic.
 	 *
 	 * @return array
 	 */
-	function ttb_review_config() {
+	function bpttb_review_config() {
 		return array(
 			'name'    => 'Text Typing',
 			// Optional: name of a function that is true for licensed (paying) sites, which are never asked.
@@ -36,7 +36,7 @@ if ( ! function_exists( 'ttb_review_config' ) ) {
 			'option'  => 'ttb_review_state',
 			'param'   => 'ttb_review',
 			// The plugin's own Help & Demos page hides every admin notice by design.
-			'screens' => array( 'dashboard', 'plugins', 'edit-text-typing' ),
+			'screens' => array( 'plugins', 'edit-text-typing' ),
 			'delay'   => 7 * DAY_IN_SECONDS,
 			'snooze'  => 30 * DAY_IN_SECONDS,
 			'max_later' => 3,
@@ -51,8 +51,8 @@ if ( ! function_exists( 'ttb_review_config' ) ) {
 	 *
 	 * @return array{installed:int,status:string,until:int,later:int}
 	 */
-	function ttb_review_state() {
-		$cfg   = ttb_review_config();
+	function bpttb_review_state() {
+		$cfg   = bpttb_review_config();
 		$state = get_option( $cfg['option'], array() );
 		$state = is_array( $state ) ? $state : array();
 
@@ -67,25 +67,25 @@ if ( ! function_exists( 'ttb_review_config' ) ) {
 	/**
 	 * @param array $state New state.
 	 */
-	function ttb_review_save( $state ) {
-		$cfg = ttb_review_config();
+	function bpttb_review_save( $state ) {
+		$cfg = bpttb_review_config();
 		update_option( $cfg['option'], $state, false );
 	}
 
 	/**
 	 * Start the clock on first sight, and handle the three links.
 	 */
-	function ttb_review_init() {
+	function bpttb_review_init() {
 		if ( ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
 			return;
 		}
 
-		$cfg   = ttb_review_config();
-		$state = ttb_review_state();
+		$cfg   = bpttb_review_config();
+		$state = bpttb_review_state();
 
 		if ( ! $state['installed'] ) {
 			$state['installed'] = time();
-			ttb_review_save( $state );
+			bpttb_review_save( $state );
 		}
 
 		// The links carry a nonce, so this is not a form post.
@@ -111,7 +111,7 @@ if ( ! function_exists( 'ttb_review_config' ) ) {
 		} else {
 			$state['status'] = 'done';
 		}
-		ttb_review_save( $state );
+		bpttb_review_save( $state );
 		update_option( $cfg['cooldown_option'], time() + $cfg['cooldown'], false );
 
 		if ( 'review' === $action ) {
@@ -127,12 +127,12 @@ if ( ! function_exists( 'ttb_review_config' ) ) {
 	/**
 	 * The notice itself.
 	 */
-	function ttb_review_notice() {
+	function bpttb_review_notice() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 
-		$cfg = ttb_review_config();
+		$cfg = bpttb_review_config();
 		if ( ! empty( $cfg['is_premium'] ) && is_callable( $cfg['is_premium'] ) && call_user_func( $cfg['is_premium'] ) ) {
 			return;
 		}
@@ -142,7 +142,7 @@ if ( ! function_exists( 'ttb_review_config' ) ) {
 			return;
 		}
 
-		$state = ttb_review_state();
+		$state = bpttb_review_state();
 		$now   = time();
 		if ( 'done' === $state['status'] || ! $state['installed'] || $now < $state['installed'] + $cfg['delay'] || $now < $state['until'] ) {
 			return;
@@ -179,6 +179,6 @@ if ( ! function_exists( 'ttb_review_config' ) ) {
 		<?php
 	}
 
-	add_action( 'admin_init', 'ttb_review_init' );
-	add_action( 'admin_notices', 'ttb_review_notice' );
+	add_action( 'admin_init', 'bpttb_review_init' );
+	add_action( 'admin_notices', 'bpttb_review_notice' );
 }
