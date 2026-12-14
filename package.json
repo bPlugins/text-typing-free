@@ -23,7 +23,6 @@
     "bundle": "gulp clean && npm run lint && npm run build && npm run i18n && npm run zip"
   },
   "dependencies": {
-    "gsap": "^3.13.0",
     "immer": "^10.1.3",
     "react-hot-toast": "^2.6.0",
     "react-router-dom": "^7.18.7",
