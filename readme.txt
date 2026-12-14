@@ -297,8 +297,6 @@ As the external service functionality is handled by bpl-tools as a third-party l
 = 2.1.0 =
 - **Update**: The Terminal, Star Flower, Neon Grid, Aurora Glow, and Cyber Wave themes are now free for everyone. Together with Default, the free edition now includes six built-in themes.
 
-**New — Text Typing Pro block collection:**
-- Text Typing Pro adds a full library of animated text and heading blocks — Animated Headline, Split Text, Rotating Words, Scramble Text, Tracking-In Text, Number Counter, Gradient Text, Rainbow Text, Shine Text, Neon Text, Glitch Text, Outline Text, Long Shadow Text, Sticker Text, Reflection Text, Text Mask, Curved Text, Circular Text, Vertical Text, Text Marquee, Split-Flap Text, 3D Tilt Text, Wavy Text, and Animated Highlight — all grouped under the "Text Typing" category in the inserter.
 
 **Other changes:**
 - **Update**: Rebuilt as a fully free edition — removed all locked/premium features so the free plugin is completely functional, per WordPress.org directory guidelines.
@@ -316,11 +314,8 @@ As the external service functionality is handled by bpl-tools as a third-party l
 
 = 2.0.6 =
 - **Update**: Lates dashboard implement and rename menu item about shortCode.
-- **Update**: Update Pro modal about unlock features added.
 
 = 2.0.5 =
-- **Fixed**: Pro features available on frontend without licenses.
-- **Update**: Pro modal premium quality designed.
 - **New**: Instantly switch between predefined themes to change the typing text appearance.
 
 = 2.0.4 =
@@ -339,7 +334,6 @@ As the external service functionality is handled by bpl-tools as a third-party l
 * Add theme options on the align toolbar
 
 = 2.0.0 =
-* Added pro Features
 * Added ShortCode
 
 = 1.0.6 =
