@@ -1,4 +1,4 @@
-=== Text Typing – grab attention with animated typing headlines ===
+=== Text Typing - Block ===
 Contributors: abuhayat, bplugins, himur98, freemius
 Tags: block, typing text, typing effect, text animation, animated headline
 Tested up to: 7.2
