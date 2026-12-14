@@ -1,5 +1,5 @@
 === Text Typing - Block ===
-Contributors: abuhayat, bplugins, himur98, freemius
+Contributors: abuhayat, bplugins, himur98
 Tags: block, typing text, typing effect, text animation, animated headline
 Tested up to: 7.2
 Stable tag: 2.2.6
@@ -254,8 +254,6 @@ This plugin uses the following third-party libraries:
 - **Fix**: Fixed the typing contents sanitization issue.
 
 = 2.2.0 =
-- **Update**: Freemius SDK updated to 2.13.5.
-- **Fix**: After activating the plugin, the page no longer says you are not allowed to access it. The Freemius opt-in now opens first, then the first page of the plugin.
 - **New — six ready-made sections.** The block used to arrive from the inserter as a single typing line on an empty page, which is a long way from the hero or launch screen most people came here to build. Six patterns now ship under **Typing Text & Headlines** in the inserter: Agency hero with rotating services, Developer terminal hero, SaaS hero with gradient headline, Coming soon screen, Section heading with rotating focus, and a Call-to-action band.
 - Each one arrives finished — heading, typing line, supporting copy and buttons, sized and coloured — rather than as a default block to build out by hand. Every built-in theme is used by at least one of them, so the six themes are discoverable by inserting a section instead of by reading the settings panel.
 - The patterns switch the decorative icon **off**. It is on by default and points at an image on a third-party host, so a pattern that left it alone would have put an outbound request on the page before you had chosen anything.
@@ -272,7 +270,6 @@ This plugin uses the following third-party libraries:
 
 = 2.0.8 =
 - **Fixed**: Dashboard license activation issue fixed.
-- **Update**: Freemius sdk latest version added.
 
 = 2.0.7 =
 - **Fixed**: dataset console error issue fixed.
@@ -288,11 +285,7 @@ This plugin uses the following third-party libraries:
 * Dashboard info updated.
 
 = 2.0.3 =
-* freemius latest sdk version updated and demo page created.
 * Demo page created for this plugin.
-
-= 2.0.2 =
-* freemius_lite sdk version updated
 
 = 2.0.1 =
 * Added a modern dashboard
