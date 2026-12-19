@@ -15,10 +15,10 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  animation: moveStripes 12s linear infinite;
+  animation: ttbMoveStripes 12s linear infinite;
 }
 
-@keyframes moveStripes {
+@keyframes ttbMoveStripes {
   0% {
     transform: translate(0, 0);
   }
@@ -49,10 +49,10 @@
   background: linear-gradient(90deg, #ff00ff, #00ffff, #00ff6a, #ffae00);
   -webkit-background-clip: text;
   background-clip: text;
-  animation: glowText 3s infinite linear;
+  animation: ttbGlowText 3s infinite linear;
 }
 
-@keyframes glowText {
+@keyframes ttbGlowText {
   0% {
     text-shadow: 0 0 10px #ff00ff, 0 0 20px #00ffff, 0 0 40px #ff00ff;
   }
@@ -75,10 +75,10 @@
 .auroraGlow .typed-cursor {
   font-weight: 100;
   color: #0ff;
-  animation: pulseGlow 1s infinite;
+  animation: ttbPulseGlow 1s infinite;
 }
 
-@keyframes pulseGlow {
+@keyframes ttbPulseGlow {
 
   0%,
   100% {

@@ -101,7 +101,7 @@ const ThemeFour = ({ attributes }) => {
             background: "linear-gradient(90deg, #ff00ff, #00ffff, #00ff6a, #ffae00)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
-            animation: "gradientMove 3s linear infinite",
+            animation: "ttbGradientMove 3s linear infinite",
           }
             : {}
         }>

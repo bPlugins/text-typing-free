@@ -16,12 +16,12 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  animation: rotateBg 12s linear infinite;
+  animation: ttbRotateBg 12s linear infinite;
   opacity: 0.08;
   pointer-events: none;
 } */
 
-@keyframes rotateBg {
+@keyframes ttbRotateBg {
   100% {
     transform: rotate(360deg);
   }
@@ -41,10 +41,10 @@
       transparent 2px,
       transparent 4px);
   pointer-events: none;
-  animation: flicker 4s infinite;
+  animation: ttbFlicker 4s infinite;
 }
 
-@keyframes flicker {
+@keyframes ttbFlicker {
 
   0%,
   19%,
@@ -69,10 +69,10 @@
   height: 70px;
   margin-bottom: 15px;
   filter: drop-shadow(0 0 12px #0ff) drop-shadow(0 0 25px #ff00ff);
-  animation: pulseIcon 2s infinite alternate;
+  animation: ttbPulseIcon 2s infinite alternate;
 }
 
-@keyframes pulseIcon {
+@keyframes ttbPulseIcon {
   from {
     transform: scale(1);
     /* filter: drop-shadow(0 0 8px #0ff) drop-shadow(0 0 15px #ff00ff); */
@@ -94,12 +94,12 @@
   font-weight: bold;
   min-height: 45px;
   position: relative;
-  animation: gradientMove 4s linear infinite;
+  animation: ttbGradientMove 4s linear infinite;
   text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
 }
 
 /* moving gradient text */
-@keyframes gradientMove {
+@keyframes ttbGradientMove {
   0% {
     background-position: 0% 50%;
   }
@@ -121,18 +121,18 @@
 }
 
 .cyberWave-typing span::before {
-  animation: glitchTop 2.5s infinite linear alternate-reverse;
+  animation: ttbGlitchTop 2.5s infinite linear alternate-reverse;
   color: #ff00ff;
   /* text-shadow: 2px 2px #00ffff; */
 }
 
 .cyberWave-typing span::after {
-  animation: glitchBottom 3s infinite linear alternate-reverse;
+  animation: ttbGlitchBottom 3s infinite linear alternate-reverse;
   color: #00ffff;
   /* text-shadow: -2px -2px #ff00ff; */
 }
 
-@keyframes glitchTop {
+@keyframes ttbGlitchTop {
   0% {
     clip: rect(0, 9999px, 0, 0);
   }
@@ -154,7 +154,7 @@
   }
 }
 
-@keyframes glitchBottom {
+@keyframes ttbGlitchBottom {
   0% {
     clip: rect(0, 9999px, 0, 0);
   }
