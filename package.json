@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Make your text in amazing typing effect.",
   "author": "Wasek Bellah",
-  "license": "ISC",
+  "license": "GPL-3.0-or-later",
   "main": "build/index.js",
   "scripts": {
     "packages-update": "wp-scripts packages-update",

@@ -61,7 +61,7 @@ if ( $bpttb_pro_active ) {
 }
 
 // Constant
-define( 'BPTTB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '2.2.6' );
+define( 'BPTTB_PLUGIN_VERSION', '2.2.6' );
 define( 'BPTTB_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'BPTTB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 

@@ -162,6 +162,8 @@ This plugin uses a build process to generate the production assets (JS/CSS) loca
 
 The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 2.0.2). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
+Every release is tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag.
+
 To build the plugin from source:
 1. Clone the plugin repository: https://github.com/bPlugins/text-typing-free
 2. Clone bpl-tools next to it and run `npm install` in the `bpl-tools` folder
