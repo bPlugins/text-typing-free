@@ -79,9 +79,6 @@ require_once BPTTB_DIR_PATH . 'includes/review-notice.php';
 // Black Friday sale: its facts, its submenu page, and its page container.
 require_once BPTTB_DIR_PATH . 'includes/Deal.php';
 
-// BFCM promotional banner and action link.
-require_once BPTTB_DIR_PATH . 'includes/bfcm-notice.php';
-
 // "Upgrade" submenu with the Plans and Pricing page.
 require_once BPTTB_DIR_PATH . 'includes/Pricing.php';
 new BPTTB\Pricing();
