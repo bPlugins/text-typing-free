@@ -275,7 +275,7 @@
     "wp-block-editor"
   ],
   "editorStyle": "file:./index.css",
-  "style": ["file:./view.css", "animate"],
+  "style": ["file:./view.css"],
   "render": "file:./render.php",
   "viewScript": ["file:./view.js", "typedJS"]
 }
