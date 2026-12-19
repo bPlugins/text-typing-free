@@ -134,6 +134,10 @@ Yes. You can configure everything from the block settings sidebar in the editor.
 
 As many times as you like. You can also save a typing text and reuse it anywhere with the Shortcode Generator.
 
+= Does it respect reduced-motion settings? =
+
+Yes. If a visitor has reduced motion turned on in their device, the block shows the first typing line as plain text with no animation.
+
 = Where can I get support? =
 
 You can post your questions on the [support forum here](https://wordpress.org/support/plugin/text-typing).
@@ -197,6 +201,8 @@ This plugin uses the following third-party libraries:
 == Changelog ==
 
 = 2.2.6 =
+- **Fix**: The text now shows even when JavaScript is off or fails, and one broken block no longer stops the others.
+- **New**: With reduced motion turned on in the visitor's device, the block shows plain text instead of the typing animation.
 - **Tweak**: Added an offers page to the plugin menu.
 - **Tweak**: Removed the bundled Freemius SDK, so there is no opt-in screen.
 
