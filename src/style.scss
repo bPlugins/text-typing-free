@@ -35,3 +35,12 @@
     }
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-block-ttb-text-typing *,
+  .wp-block-ttb-text-typing *::before,
+  .wp-block-ttb-text-typing *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
