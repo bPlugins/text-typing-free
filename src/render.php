@@ -9,4 +9,7 @@ $id = wp_unique_id( 'ttbTextTyping-' );
 	<?php echo get_block_wrapper_attributes(); ?>
 	id='<?php echo esc_attr( $id ); ?>'
 	data-attributes='<?php echo bpttb_json_attr( $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- double-encoded by bpttb_json_attr(). ?>'
-></div>
+>
+	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- cleaned by wp_kses() in bpttb_static_text().
+	echo bpttb_static_text( $attributes ); ?>
+</div>

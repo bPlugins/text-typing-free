@@ -86,6 +86,25 @@ require_once BPTTB_DIR_PATH . 'includes/bfcm-notice.php';
 require_once BPTTB_DIR_PATH . 'includes/Pricing.php';
 new BPTTB\Pricing();
 
+// Static text printed inside the block, so it shows without JavaScript.
+if ( ! function_exists( 'bpttb_static_text' ) ) {
+	function bpttb_static_text( $attributes ) {
+		$allowed = array();
+		foreach ( array( 'b', 'strong', 'i', 'em', 'u', 's', 'strike', 'del', 'mark', 'small', 'sub', 'sup', 'br', 'span' ) as $tag ) {
+			$allowed[ $tag ] = array();
+		}
+		$lines = isset( $attributes['typingContents'] ) && is_array( $attributes['typingContents'] ) ? $attributes['typingContents'] : array();
+		$first = isset( $lines[0]['text'] ) && is_string( $lines[0]['text'] ) ? $lines[0]['text'] : '';
+		$parts = array(
+			isset( $attributes['prefixText'] ) && is_string( $attributes['prefixText'] ) ? $attributes['prefixText'] : '',
+			$first,
+			isset( $attributes['suffixText'] ) && is_string( $attributes['suffixText'] ) ? $attributes['suffixText'] : '',
+		);
+		$parts = array_filter( array_map( 'trim', $parts ), 'strlen' );
+		return wp_kses( implode( ' ', $parts ), $allowed );
+	}
+}
+
 if ( ! function_exists( 'bpttb_json_attr' ) ) {
 	function bpttb_json_attr( $data ) {
 		return htmlspecialchars( (string) wp_json_encode( $data ), ENT_QUOTES, 'UTF-8', true );
@@ -217,6 +236,9 @@ if( !class_exists( 'BPTTB_Plugin' ) ) {
 						'data-attributes' => true,
 					),
 				);
+				foreach ( array( 'b', 'strong', 'i', 'em', 'u', 's', 'strike', 'del', 'mark', 'small', 'sub', 'sup', 'br', 'span' ) as $tag ) {
+					$allowed_html[ $tag ] = array();
+				}
 
 				return wp_kses( render_block( $block ), $allowed_html );
 			}

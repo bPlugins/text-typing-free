@@ -1,20 +1,33 @@
 import { createRoot } from 'react-dom';
 
 import Style from './Components/Common/Style';
+import StaticText from './Components/Common/StaticText';
 import ThemeSwitch from './Components/Common/ThemeSwitch';
 import './style.scss';
 
 document.addEventListener('DOMContentLoaded', () => {
-	const typingEls = document.querySelectorAll('.wp-block-ttb-text-typing');
-	typingEls.forEach(typingEl => {
-		const attributes = JSON.parse(typingEl.dataset.attributes);
+	const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-		createRoot(typingEl).render(<>
-			<Style attributes={attributes} id={typingEl.id} />
+	document.querySelectorAll('.wp-block-ttb-text-typing').forEach(typingEl => {
+		// A block that has already started has no data attribute left.
+		if (!typingEl.dataset.attributes) {
+			return;
+		}
 
-			<ThemeSwitch attributes={attributes} />
-		</>);
+		// One broken block must not stop the others.
+		try {
+			const attributes = JSON.parse(typingEl.dataset.attributes);
 
-		typingEl?.removeAttribute('data-attributes');
+			createRoot(typingEl).render(<>
+				<Style attributes={attributes} id={typingEl.id} />
+
+				{reduceMotion ? <StaticText attributes={attributes} /> : <ThemeSwitch attributes={attributes} />}
+			</>);
+
+			typingEl.removeAttribute('data-attributes');
+		} catch (error) {
+			// Keep the static text that the server printed.
+			typingEl.removeAttribute('data-attributes');
+		}
 	});
 });
