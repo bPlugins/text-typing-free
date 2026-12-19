@@ -19,6 +19,11 @@ if ( ! $bpttb_is_delete_data ) {
 	return;
 }
 
+// The Pro plugin uses the same posts and options. Keep them while it is installed.
+if ( file_exists( WP_PLUGIN_DIR . '/text-typing-pro/index.php' ) ) {
+	return;
+}
+
 // 1. Delete all 'text-typing' custom post type posts and their meta/revisions.
 $bpttb_post_ids = get_posts( array(
 	'post_type'   => 'text-typing',

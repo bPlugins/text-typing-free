@@ -52,7 +52,7 @@ export const dashboardInfo = (info) => {
     },
     startButton: {
       label: "Start Now",
-      url: "wp-admin/post-new.php?post_type=text-typing",
+      url: `${adminUrl}post-new.php?post_type=text-typing`,
     },
   };
 };
