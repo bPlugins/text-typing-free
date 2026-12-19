@@ -9,26 +9,26 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Typing text block for Gutenberg – animated typing effects for headings, hero titles & text with speed, loop & cursor controls plus six free themes.
+Typing text block for Gutenberg - animated typing effects for headings, hero titles & text with speed, loop & cursor controls plus six free themes.
 
 == Description ==
 
-**Make your hero titles and headlines type themselves – realistic animated typing effects that pull visitors' eyes straight to your key message.**
+**Make your hero titles and headlines type themselves - realistic animated typing effects that pull visitors' eyes straight to your key message.**
 
 [**Typing Text Block**](https://bplugins.com/products/text-typing/) | [**Documentation**](https://bplugins.com/docs/typing-text-block/) | [**Pricing**](https://bplugins.com/products/text-typing/pricing/) | [**Support**](https://bplugins.com/support/) | [**Demo**](https://bplugins.com/products/text-typing/#demos)
 
 ### Why Text Typing?
 
-**Text Typing** is a lightweight WordPress plugin that adds realistic animated typing effects to your headings and text – directly inside the Gutenberg block editor, with no coding required. Write a prefix, one or more rotating typing lines, and a suffix, then fine-tune the speed, delay, looping, and cursor to match your design.
+**Text Typing** is a lightweight WordPress plugin that adds realistic animated typing effects to your headings and text - directly inside the Gutenberg block editor, with no coding required. Write a prefix, one or more rotating typing lines, and a suffix, then fine-tune the speed, delay, looping, and cursor to match your design.
 
 Perfect for hero sections, banners, headlines, and call-to-action areas, it lets you highlight key messages with an engaging, modern typing animation. Six ready-made themes are included free, scripts load only on pages that use the block, and a shortcode generator lets you reuse saved typing texts anywhere.
 
-The free plugin is fully functional on its own. A separate **Text Typing Pro** upgrade adds a complete collection of animated text and heading blocks, all grouped under a single **Text Typing** category in the block inserter.
+The free plugin is fully functional on its own.
 
-### Free Features – Everything You Need to Get Started
+### Free Features - Everything You Need to Get Started
 
 - **Animated Typing Text Block:** A clean, fully responsive typing animation anywhere in the block editor.
-- **Built-in Themes:** Six ready-made themes included free – Default, Terminal, Star Flower, Neon Grid, Aurora Glow, and Cyber Wave.
+- **Built-in Themes:** Six ready-made themes included free - Default, Terminal, Star Flower, Neon Grid, Aurora Glow, and Cyber Wave.
 - **Prefix & Suffix Text:** Add static text before and after the animated typing lines.
 - **Multiple Typing Lines:** Add unlimited rotating lines, each with its own color.
 - **Typing Controls:** Type Speed, Start Delay, Back Speed, Back Delay, Shuffle, Fade Out Effect, Fade Out Delay, Loop, Loop Count, Cursor, and a custom Cursor Character.
@@ -42,38 +42,11 @@ The free plugin is fully functional on its own. A separate **Text Typing Pro** u
 - **Clean Uninstall Option:** Optionally remove all plugin data when you delete the plugin.
 - **Translation Ready:** Fully compatible with multilingual websites.
 
-### Pro Version – Unlock the Full Animated Text Collection
+### Text Typing Pro
 
-[**Text Typing Pro**](https://bplugins.com/products/text-typing/pricing/) extends the free plugin with a full library of animated text and heading blocks plus advanced styling. All Pro blocks are visible in the inserter so you can preview them; a license unlocks them on the front end.
+[Text Typing Pro](https://bplugins.com/products/text-typing/pricing/) is a separate plugin with more animated text and heading blocks and extra styling. The free plugin does not need it and works fully on its own.
 
-**Pro animated text & heading blocks:**
-
-- **Animated Headline** – cinematic, scroll-triggered reveals with letter, word, or line stagger and an optional highlighted word.
-- **Split Text** – a staggered reveal where each letter or word animates in one after another.
-- **Rotating Words** – a headline with one word that cycles through a list – slide, flip, fade, or zoom.
-- **Scramble Text** – a "decode" reveal where letters cycle through random glyphs and settle into place.
-- **Tracking-In Text** – headings that reveal by animating letter-spacing with a soft fade.
-- **Number Counter** – animated count-up numbers that fire on scroll – perfect for stats and results.
-- **Gradient, Rainbow, Shine, Neon & Glitch Text** – bold color and glow effects that are impossible to miss.
-- **Outline, Long Shadow, Sticker & Reflection Text** – striking display-heading styles for modern layouts.
-- **Text Mask** – show an image or gradient clipped inside bold text – the classic knockout hero effect.
-- **Curved, Circular & Vertical Text** – arch text along an arc, wrap it around a circle, or run it vertically.
-- **Text Marquee** – an infinite, seamless scrolling text band for "trusted by" rows and tickers.
-- **Split-Flap Text, 3D Tilt Text, Wavy Text & Animated Highlight** – playful, interactive attention-grabbers.
-
-**More Pro features:**
-
-- **Custom Colors & Gradients:** Text, cursor, and background with smooth gradient support.
-- **Text Shadow Effects:** Add depth, glow, or emphasis.
-- **Cursor Styling:** Change cursor style, size, and color.
-- **Icons for Each Text:** Add icons before or after the typing text with size controls.
-- **Full Responsive Settings:** Fine-tune font size, alignment, and appearance per device.
-- **Reduced-Motion Aware:** Animations honor the visitor's `prefers-reduced-motion` setting.
-- **Priority Support:** Faster assistance and updates.
-
-[**Get Text Typing Pro**](https://bplugins.com/products/text-typing/pricing/) – unlock the full block collection and advanced effects now!
-
-### How to Use Text Typing – Quick Start
+### How to Use Text Typing - Quick Start
 
 1. Open any page or post in the WordPress block editor (Gutenberg).
 2. Click the **+ (Add Block)** button and search for **"Text Typing"** (or browse the **Text Typing** category).
@@ -81,42 +54,42 @@ The free plugin is fully functional on its own. A separate **Text Typing Pro** u
 4. Adjust speed, delays, loop, cursor, typography, colors, and layout from the block sidebar.
 5. Preview on different devices, then publish.
 
-**Reuse with the Shortcode Generator:** Go to **Text Typing → ShortCode Generator** in the WordPress admin, create a saved typing text, and paste the generated `[bpttb_text_typing id="123"]` shortcode anywhere on your site.
+**Reuse with the Shortcode Generator:** Go to **Text Typing > ShortCode Generator** in the WordPress admin, create a saved typing text, and paste the generated `[bpttb_text_typing id="123"]` shortcode anywhere on your site.
 
-[**Demo**](https://bplugins.com/products/text-typing/#demos) | [**Get Text Typing Pro**](https://bplugins.com/products/text-typing/pricing/)
+[**Demo**](https://bplugins.com/products/text-typing/#demos)
 
 ### Use Cases
 
 - **Hero Sections:** Rotate through your key value propositions as they type out.
 - **Banners & CTAs:** Draw attention to offers and announcements with motion.
-- **Portfolios:** Cycle through roles or skills ("Designer… Developer… Creator…").
-- **Landing Pages:** Combine typing text with Pro heading effects for high-impact pages.
+- **Portfolios:** Cycle through roles or skills ("Designer... Developer... Creator...").
+- **Landing Pages:** Add a typing headline to a launch or product page.
 
 Did you like this plugin? Do you have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
 
 ### Check Out The Parent Plugin of This Plugin-
 
-[**B Blocks**](https://bblockswp.com) – A blocks collection and page building tool for Gutenberg.
+[**B Blocks**](https://bblockswp.com) - A blocks collection and page building tool for Gutenberg.
 
 ### Check Out Our Other WordPress Plugins-
 
-[**Html5 Video Player**](https://bplugins.com/products/html5-video-player/) – Display videos as single and playlist in multiple skins.
+[**Html5 Video Player**](https://bplugins.com/products/html5-video-player/) - Display videos as single and playlist in multiple skins.
 
-[**PDF Poster**](https://bplugins.com/products/pdf-poster/) – Display/Embed PDF files with different styles.
+[**PDF Poster**](https://bplugins.com/products/pdf-poster/) - Display/Embed PDF files with different styles.
 
-[**Html5 Audio Player**](https://bplugins.com/products/html5-audio-player/) – Listen audios with awesome visuals.
+[**Html5 Audio Player**](https://bplugins.com/products/html5-audio-player/) - Listen audios with awesome visuals.
 
-[**StreamCast**](https://bplugins.com/products/streamcast-radio-player/) – Customizable radio player with different skins.
+[**StreamCast**](https://bplugins.com/products/streamcast-radio-player/) - Customizable radio player with different skins.
 
-[**3D Viewer**](https://bplugins.com/products/3d-viewer/) – Embed 3D models and 3D products with interaction.
+[**3D Viewer**](https://bplugins.com/products/3d-viewer/) - Embed 3D models and 3D products with interaction.
 
-[**Advanced Post Block**](https://bplugins.com/products/advanced-post-block/) – Show posts and custom posts in different layouts.
+[**Advanced Post Block**](https://bplugins.com/products/advanced-post-block/) - Show posts and custom posts in different layouts.
 
 == Installation ==
 
 **From your WordPress dashboard (recommended):**
 
-1. Go to **Plugins → Add New**.
+1. Go to **Plugins > Add New**.
 2. Search for **"Text Typing"**.
 3. Click **Install Now**, then **Activate**.
 4. Open the block editor, click **Add Block (+)**, search for **"Text Typing"**, and insert the block.
@@ -124,22 +97,18 @@ Did you like this plugin? Do you have a feature request? [Please share your feed
 **Manual installation:**
 
 1. Download the plugin ZIP file.
-2. Go to **Plugins → Add New → Upload Plugin**, upload `text-typing.zip`, and click **Install Now**.
+2. Go to **Plugins > Add New > Upload Plugin**, upload `text-typing.zip`, and click **Install Now**.
 3. Activate the plugin from the **Plugins** menu.
 
 == Frequently Asked Questions ==
 
 = Is Text Typing free? =
 
-Yes. The free version is fully functional and includes the typing block, six built-in themes (Default, Terminal, Star Flower, Neon Grid, Aurora Glow, and Cyber Wave), prefix/suffix text, speed and delay controls, loop, cursor, typography, colors, and layout styling. A separate Pro version adds a full collection of animated text and heading blocks plus advanced effects.
+Yes. The free version is fully functional and includes the typing block, six built-in themes (Default, Terminal, Star Flower, Neon Grid, Aurora Glow, and Cyber Wave), prefix/suffix text, speed and delay controls, loop, cursor, typography, colors, and layout styling. A separate Pro plugin is optional.
 
 = What blocks are included? =
 
-The free plugin includes the animated **Text Typing** block. **Text Typing Pro** adds a collection of animated text and heading blocks – Animated Headline, Split Text, Rotating Words, Scramble Text, Tracking-In Text, Number Counter, Gradient Text, Rainbow Text, Shine Text, Neon Text, Glitch Text, Outline Text, Long Shadow Text, Sticker Text, Reflection Text, Text Mask, Curved Text, Circular Text, Vertical Text, Text Marquee, Split-Flap Text, 3D Tilt Text, Wavy Text, and Animated Highlight. All blocks appear together under the "Text Typing" category in the inserter.
-
-= What extra features are included in Pro? =
-
-Pro adds the full collection of animated text and heading blocks (see above), plus gradients, text shadows, cursor styling, icons, and additional responsive controls.
+The free plugin includes the animated **Text Typing** block. A separate plugin, Text Typing Pro, adds more animated text blocks.
 
 = Can I hide blocks I don't use? =
 
@@ -147,7 +116,7 @@ Yes. Open the plugin dashboard and use the Blocks page to enable or disable indi
 
 = Can I reuse a typing text with a shortcode? =
 
-Yes. Go to **Text Typing → ShortCode Generator** in the admin, create a saved typing text, and paste the generated `[bpttb_text_typing id="123"]` shortcode anywhere on your site.
+Yes. Go to **Text Typing > ShortCode Generator** in the admin, create a saved typing text, and paste the generated `[bpttb_text_typing id="123"]` shortcode anywhere on your site.
 
 = Will the typing animation slow down my website? =
 
@@ -164,10 +133,6 @@ Yes. You can configure everything from the block settings sidebar in the editor.
 = How many times can I reuse the block? =
 
 As many times as you like. You can also save a typing text and reuse it anywhere with the Shortcode Generator.
-
-= Will my animations respect reduced-motion preferences? =
-
-Yes. Animations honor the visitor's `prefers-reduced-motion` browser/OS setting for better accessibility.
 
 = Where can I get support? =
 
@@ -225,7 +190,7 @@ This plugin uses the following third-party libraries:
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
-* License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
+* License: GPL-2.0-or-later - https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
 * External Services: None. The pages that use the library make no requests of their own; the plans and features on the Pricing pages ship with the plugin.
 
@@ -254,8 +219,8 @@ This plugin uses the following third-party libraries:
 - **Fix**: Fixed the typing contents sanitization issue.
 
 = 2.2.0 =
-- **New — six ready-made sections.** The block used to arrive from the inserter as a single typing line on an empty page, which is a long way from the hero or launch screen most people came here to build. Six patterns now ship under **Typing Text & Headlines** in the inserter: Agency hero with rotating services, Developer terminal hero, SaaS hero with gradient headline, Coming soon screen, Section heading with rotating focus, and a Call-to-action band.
-- Each one arrives finished — heading, typing line, supporting copy and buttons, sized and coloured — rather than as a default block to build out by hand. Every built-in theme is used by at least one of them, so the six themes are discoverable by inserting a section instead of by reading the settings panel.
+- **New - six ready-made sections.** The block used to arrive from the inserter as a single typing line on an empty page, which is a long way from the hero or launch screen most people came here to build. Six patterns now ship under **Typing Text & Headlines** in the inserter: Agency hero with rotating services, Developer terminal hero, SaaS hero with gradient headline, Coming soon screen, Section heading with rotating focus, and a Call-to-action band.
+- Each one arrives finished - heading, typing line, supporting copy and buttons, sized and coloured - rather than as a default block to build out by hand. Every built-in theme is used by at least one of them, so the six themes are discoverable by inserting a section instead of by reading the settings panel.
 - The patterns switch the decorative icon **off**. It is on by default and points at an image on a third-party host, so a pattern that left it alone would have put an outbound request on the page before you had chosen anything.
 
 = 2.1.0 =
@@ -263,10 +228,10 @@ This plugin uses the following third-party libraries:
 
 
 **Other changes:**
-- **Update**: Rebuilt as a fully free edition — removed all locked/premium features so the free plugin is completely functional, per WordPress.org directory guidelines.
+- **Update**: Rebuilt as a fully free edition - removed all locked/premium features so the free plugin is completely functional, per WordPress.org directory guidelines.
 - **New**: Manage which blocks appear in the inserter from the dashboard Blocks page.
 - **Security**: Hardened shortcode output escaping and input sanitization.
-- **Update**: Documented the build process and bundled third-party libraries in the readme; animations honor the visitor's `prefers-reduced-motion` setting.
+- **Update**: Documented the build process and bundled third-party libraries in the readme.
 
 = 2.0.8 =
 - **Fixed**: Dashboard license activation issue fixed.
