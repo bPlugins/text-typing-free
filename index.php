@@ -76,9 +76,6 @@ require_once BPTTB_DIR_PATH . 'includes/patterns.php';
 // One polite, dismissible review request (admins only, after a week).
 require_once BPTTB_DIR_PATH . 'includes/review-notice.php';
 
-// Black Friday sale: its facts, its submenu page, and its page container.
-require_once BPTTB_DIR_PATH . 'includes/Deal.php';
-
 // "Upgrade" submenu with the Plans and Pricing page.
 require_once BPTTB_DIR_PATH . 'includes/Pricing.php';
 new BPTTB\Pricing();
@@ -406,7 +403,6 @@ if( !class_exists( 'BPTTB_Plugin' ) ) {
 					wp_enqueue_style('dashboard-post-css', BPTTB_DIR_URL . 'build/dashboard-post-css.css', [], BPTTB_PLUGIN_VERSION);
 					wp_enqueue_script('dashboard-post-js', BPTTB_DIR_URL . 'build/dashboard-post-js.js', [], BPTTB_PLUGIN_VERSION, true);
 				}
-
 
 				// The dashboard page and the sale page under it (its slug starts with the dashboard slug)
 				if (isset($screen->base) && false !== strpos($screen->base, 'text-typing_page_ttb_demo_page')) {
