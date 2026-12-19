@@ -1,4 +1,3 @@
-import { __ } from "@wordpress/i18n";
 import { allBlocks } from "./blocks";
 import { textTypingBanner } from "../assets/banner";
 
