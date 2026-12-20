@@ -205,13 +205,13 @@ This plugin uses the following third-party libraries:
 
 == Changelog ==
 
-= 2.2.6 =
+= 2.2.6 - 2 December 2026 =
 - **Fix**: The text now shows even when JavaScript is off or fails, and one broken block no longer stops the others.
 - **New**: With reduced motion turned on in the visitor's device, the block shows plain text instead of the typing animation.
 - **Tweak**: Added an offers page to the plugin menu.
 - **Tweak**: Removed the bundled Freemius SDK, so there is no opt-in screen.
 
-= 2.2.5 =
+= 2.2.5 - 1 December 2026 =
 - **Fix**: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.
 
 = 2.2.4 =

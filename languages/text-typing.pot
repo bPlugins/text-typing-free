@@ -1,5 +1,5 @@
 # Copyright (C) 2026 bPlugins
-# This file is distributed under the GPLv3.
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
 "Project-Id-Version: Text Typing - Block 2.2.6\n"
@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T05:38:48+00:00\n"
+"POT-Creation-Date: 2026-12-20T03:07:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: text-typing\n"
@@ -35,69 +35,9 @@ msgstr ""
 msgid "bPlugins"
 msgstr ""
 
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/bfcm-notice.php:579
-msgid "Biggest Black Friday Sale – Flat %s OFF!"
-msgstr ""
-
-#. translators: %s: Pro plugin name
-#: includes/bfcm-notice.php:591
-msgid "Make your headlines unforgettable with animated text effects. Upgrade to %s to unlock the full library of animated headline blocks, multi-style typing presets, custom cursor controls, and premium themes during this limited-time sale!"
-msgstr ""
-
-#: includes/bfcm-notice.php:612
-msgid "Unlock PRO Features →"
-msgstr ""
-
-#: includes/bfcm-notice.php:614
-msgid "Dismiss notice"
-msgstr ""
-
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/bfcm-notice.php:677
-#: includes/bfcm-notice.php:723
-msgid "Black Friday: %s OFF"
-msgstr ""
-
-#. translators: 1: Coupon code, 2: Last day of the sale, e.g. "December 7th".
-#: includes/bfcm-notice.php:733
-msgid "Use coupon code %1$s (Ends %2$s)."
-msgstr ""
-
-#: includes/bfcm-notice.php:740
-msgid "Claim Discount →"
-msgstr ""
-
-#: includes/bfcm-notice.php:743
-msgid "Dismiss"
-msgstr ""
-
-#. translators: %d: Lifetime discount percentage.
-#: includes/Deal.php:94
-msgid "up to %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/Deal.php:96
-msgid "%d%%"
-msgstr ""
-
-#. translators: %d: Lifetime discount percentage.
-#: includes/Deal.php:123
-msgid "UP TO %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/Deal.php:125
-msgid "%d%% OFF"
-msgstr ""
-
-#: includes/Deal.php:129
-msgid "Black Friday Deal"
-msgstr ""
-
-#: includes/Deal.php:130
-msgid "Black Friday"
+#: includes/block-category.php:15
+#: build/index.js
+msgid "Text Typing"
 msgstr ""
 
 #: includes/patterns.php:141
@@ -336,105 +276,114 @@ msgstr ""
 msgid "Rate ★★★★★"
 msgstr ""
 
+#: includes/Pricing.php:25
 #: includes/Pricing.php:26
-#: includes/Pricing.php:27
 msgid "Upgrade"
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/review-notice.php:166
+#: includes/review-notice.php:167
 msgid "Enjoying %s?"
 msgstr ""
 
-#: includes/review-notice.php:171
+#: includes/review-notice.php:172
 msgid "A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute."
 msgstr ""
 
-#: includes/review-notice.php:174
+#: includes/review-notice.php:175
 msgid "Leave a review"
 msgstr ""
 
-#: includes/review-notice.php:175
+#: includes/review-notice.php:176
 msgid "Maybe later"
 msgstr ""
 
-#: includes/review-notice.php:176
+#: includes/review-notice.php:177
 msgid "I already did / don't show again"
 msgstr ""
 
-#: index.php:232
-#: index.php:252
+#: index.php:56
+msgid "Text Typing - Block was not activated because its Pro version is active and already includes all of its features."
+msgstr ""
+
+#: index.php:57
+msgid "Text Typing - Block was turned off because its Pro version is active and already includes all of its features."
+msgstr ""
+
+#: index.php:275
+#: index.php:295
+#: index.php:319
 msgid "Invalid security token."
 msgstr ""
 
-#: index.php:236
-#: index.php:256
+#: index.php:279
+#: index.php:299
+#: index.php:323
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: index.php:244
+#: index.php:287
 msgid "Setting saved successfully."
 msgstr ""
 
 #: build/dashboard.js
-msgid "Black Friday · Cyber Monday"
+msgid "Required"
 msgstr ""
 
 #: build/dashboard.js
-msgid "You are on the free version. Upgrade at our lowest price of the year and unlock animated headlines, counters, gradient and neon text, premium typing themes and more."
+msgid "All Blocks"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Animated Headline Block"
+msgid "Loading..."
 msgstr ""
 
 #: build/dashboard.js
-msgid "Headlines that rotate and catch the eye"
+msgid "Saved successfully!"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Split Text & Rotating Words Blocks"
+msgid "Failed to save"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Animate your text word by word"
+msgid "Saving changes..."
 msgstr ""
 
 #: build/dashboard.js
-msgid "Number Counter Block (Count-Up)"
+msgid "Search..."
 msgstr ""
 
 #: build/dashboard.js
-msgid "Numbers that count up as people scroll"
+msgid "Clear search"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Gradient, Rainbow, Neon & Shine Text Blocks"
+msgid "Activate All"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Colorful text effects for your headings"
+msgid "Deactivate All"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Premium Typing Themes"
+msgid "No blocks found matching your search..."
 msgstr ""
 
 #: build/dashboard.js
-msgid "Ready-made looks for the typing effect"
+msgid "Saved."
 msgstr ""
 
 #: build/dashboard.js
-msgid "Custom Cursor Styling"
+msgid "Could not save the setting."
 msgstr ""
 
 #: build/dashboard.js
-msgid "Choose the cursor style, size and color"
+msgid "Load Google Fonts for typography (sends visitor IP to Google)"
 msgstr ""
 
-#. translators: %s: Last day of the sale.
 #: build/dashboard.js
-msgid "Sale ends %s. Prices are in USD."
+msgid "Off by default. When off, a chosen font family still applies and falls back to the system fonts."
 msgstr ""
 
 #: build/index.js
@@ -530,6 +479,10 @@ msgid "Enable Fade Out Effect"
 msgstr ""
 
 #: build/index.js
+msgid "Back speed will not work if Fade Out Effect is enabled!"
+msgstr ""
+
+#: build/index.js
 msgid "Fade Out Delay:"
 msgstr ""
 
@@ -542,15 +495,15 @@ msgid "Loop Count:"
 msgstr ""
 
 #: build/index.js
+msgid "Loop count 0 to infinity"
+msgstr ""
+
+#: build/index.js
 msgid "Enable Cursor"
 msgstr ""
 
 #: build/index.js
 msgid "Cursor Character:"
-msgstr ""
-
-#: build/index.js
-msgid "Text Typing"
 msgstr ""
 
 #: build/index.js
@@ -567,6 +520,10 @@ msgstr ""
 
 #: build/index.js
 msgid "Use Custom Background"
+msgstr ""
+
+#: build/index.js
+msgid "Border:"
 msgstr ""
 
 #: build/index.js
@@ -607,6 +564,10 @@ msgstr ""
 
 #: build/index.js
 msgid "Suffix Color:"
+msgstr ""
+
+#: build/index.js
+msgid "More Themes"
 msgstr ""
 
 #: build/index.js
@@ -671,3 +632,57 @@ msgstr ""
 msgctxt "block keyword"
 msgid "rotating text"
 msgstr ""
+
+#. translators: %d: Number of sites.
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of features in the free version.
+msgid "Show %d feature Free already has"
+msgid_plural "Show %d features Free already has"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: Number of demos, 2: Demo category name.
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of demos. <search /> is replaced with the search term.
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of demos.
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of Pro-only features.
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of plugins. <search /> is replaced with the search term.
+msgid "<strong>%d</strong> plugin matching \"<search />\""
+msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of plugins.
+msgid "<strong>%d</strong> plugin"
+msgid_plural "<strong>%d</strong> plugins"
+msgstr[0] ""
+msgstr[1] ""
