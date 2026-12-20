@@ -107,7 +107,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 1,
             title: __("Create a Typing Text", "text-typing"),
-            body: __("Go to <strong>Text Typing &rsaquo; Add New ShortCode</strong> and build your animation.", "text-typing"),
+            body: __("Go to <strong>Text Typing, Add New ShortCode</strong> and build your animation.", "text-typing"),
             link: {
               url: `${adminUrl}post-new.php?post_type=text-typing`,
               label: __("Add New", "text-typing"),
@@ -141,7 +141,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 1,
             title: __("Create a Typing Text", "text-typing"),
-            body: __("Go to <strong>Text Typing &rsaquo; Add New ShortCode</strong> to build and save your animation, then copy its shortcode.", "text-typing"),
+            body: __("Go to <strong>Text Typing, Add New ShortCode</strong> to build and save your animation, then copy its shortcode.", "text-typing"),
             link: {
               url: `${adminUrl}post-new.php?post_type=text-typing`,
               label: __("Add New", "text-typing"),
@@ -171,7 +171,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 1,
             title: __("Get the ID", "text-typing"),
-            body: __("Go to <strong>Text Typing &rsaquo; ShortCode Generator</strong> and note the <strong>ID</strong> of the typing text you want to embed.", "text-typing"),
+            body: __("Go to <strong>Text Typing, ShortCode Generator</strong> and note the <strong>ID</strong> of the typing text you want to embed.", "text-typing"),
             link: {
               url: `${adminUrl}edit.php?post_type=text-typing`,
               label: __("ShortCode Generator", "text-typing"),

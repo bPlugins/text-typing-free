@@ -11,7 +11,7 @@ export default () => ({
       "title": "Free",
       "features": [
         {
-          "title": __("Typing Text Block — Type & Delete Animation", "text-typing")
+          "title": __("Typing Text Block: Type & Delete Animation", "text-typing")
         },
         {
           "title": __("Unlimited Phrases / Cycle Multiple Lines", "text-typing")
@@ -35,7 +35,7 @@ export default () => ({
           "title": __("6 Built-in Typing Themes", "text-typing")
         },
         {
-          "title": __("Use Anywhere — Block Editor, ShortCode, Elementor & PHP", "text-typing")
+          "title": __("Use Anywhere: Block Editor, ShortCode, Elementor & PHP", "text-typing")
         },
         {
           "title": __("ShortCode Generator (Build Once, Reuse)", "text-typing")
@@ -71,7 +71,7 @@ export default () => ({
       ],
       "features": [
         {
-          "title": __("Typing Text Block — Type & Delete Animation", "text-typing")
+          "title": __("Typing Text Block: Type & Delete Animation", "text-typing")
         },
         {
           "title": __("Unlimited Phrases / Cycle Multiple Lines", "text-typing")
@@ -95,7 +95,7 @@ export default () => ({
           "title": __("6 Built-in Typing Themes", "text-typing")
         },
         {
-          "title": __("Use Anywhere — Block Editor, ShortCode, Elementor & PHP", "text-typing")
+          "title": __("Use Anywhere: Block Editor, ShortCode, Elementor & PHP", "text-typing")
         },
         {
           "title": __("ShortCode Generator (Build Once, Reuse)", "text-typing")
