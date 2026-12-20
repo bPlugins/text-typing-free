@@ -19,167 +19,165 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! function_exists( 'bpttb_review_config' ) ) {
 
-	/**
-	 * Per-plugin settings. Everything else in this file is generic.
-	 *
-	 * @return array
-	 */
-	function bpttb_review_config() {
-		return array(
-			'name'    => 'Text Typing',
-			// Optional: name of a function that is true for licensed (paying) sites, which are never asked.
-			'is_premium' => '',
-			'slug'    => 'text-typing', // WordPress.org plugin slug.
-			'domain'  => 'text-typing',
-			'option'  => 'ttb_review_state',
-			'param'   => 'ttb_review',
-			// The plugin's own Help & Demos page hides every admin notice by design.
-			'screens' => array( 'plugins', 'edit-text-typing' ),
-			'delay'   => 7 * DAY_IN_SECONDS,
-			'snooze'  => 30 * DAY_IN_SECONDS,
-			'max_later' => 3,
-			// Same key in every bPlugins plugin, on purpose.
-			'cooldown_option' => 'bpl_review_cooldown_until',
-			'cooldown'        => 14 * DAY_IN_SECONDS,
-		);
+/**
+ * Per-plugin settings. Everything else in this file is generic.
+ *
+ * @return array
+ */
+function bpttb_free_review_config() {
+	return array(
+		'name'    => 'Text Typing',
+		// Optional: name of a function that is true for licensed (paying) sites, which are never asked.
+		'is_premium' => '',
+		'slug'    => 'text-typing', // WordPress.org plugin slug.
+		'domain'  => 'text-typing',
+		'option'  => 'ttb_review_state',
+		'param'   => 'ttb_review',
+		// The plugin's own Help & Demos page hides every admin notice by design.
+		'screens' => array( 'plugins', 'edit-text-typing' ),
+		'delay'   => 7 * DAY_IN_SECONDS,
+		'snooze'  => 30 * DAY_IN_SECONDS,
+		'max_later' => 3,
+		// Same key in every bPlugins plugin, on purpose.
+		'cooldown_option' => 'bpl_review_cooldown_until',
+		'cooldown'        => 14 * DAY_IN_SECONDS,
+	);
+}
+
+/**
+ * The saved state: when the plugin was first seen, and what the admin chose.
+ *
+ * @return array{installed:int,status:string,until:int,later:int}
+ */
+function bpttb_free_review_state() {
+	$cfg   = bpttb_free_review_config();
+	$state = get_option( $cfg['option'], array() );
+	$state = is_array( $state ) ? $state : array();
+
+	return array(
+		'installed' => isset( $state['installed'] ) ? (int) $state['installed'] : 0,
+		'status'    => isset( $state['status'] ) ? (string) $state['status'] : '',
+		'until'     => isset( $state['until'] ) ? (int) $state['until'] : 0,
+		'later'     => isset( $state['later'] ) ? (int) $state['later'] : 0,
+	);
+}
+
+/**
+ * @param array $state New state.
+ */
+function bpttb_free_review_save( $state ) {
+	$cfg = bpttb_free_review_config();
+	update_option( $cfg['option'], $state, false );
+}
+
+/**
+ * Start the clock on first sight, and handle the three links.
+ */
+function bpttb_free_review_init() {
+	if ( ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
+		return;
 	}
 
-	/**
-	 * The saved state: when the plugin was first seen, and what the admin chose.
-	 *
-	 * @return array{installed:int,status:string,until:int,later:int}
-	 */
-	function bpttb_review_state() {
-		$cfg   = bpttb_review_config();
-		$state = get_option( $cfg['option'], array() );
-		$state = is_array( $state ) ? $state : array();
+	$cfg   = bpttb_free_review_config();
+	$state = bpttb_free_review_state();
 
-		return array(
-			'installed' => isset( $state['installed'] ) ? (int) $state['installed'] : 0,
-			'status'    => isset( $state['status'] ) ? (string) $state['status'] : '',
-			'until'     => isset( $state['until'] ) ? (int) $state['until'] : 0,
-			'later'     => isset( $state['later'] ) ? (int) $state['later'] : 0,
-		);
+	if ( ! $state['installed'] ) {
+		$state['installed'] = time();
+		bpttb_free_review_save( $state );
 	}
 
-	/**
-	 * @param array $state New state.
-	 */
-	function bpttb_review_save( $state ) {
-		$cfg = bpttb_review_config();
-		update_option( $cfg['option'], $state, false );
+	// The links carry a nonce, so this is not a form post.
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( empty( $_GET[ $cfg['param'] ] ) ) {
+		return;
 	}
 
-	/**
-	 * Start the clock on first sight, and handle the three links.
-	 */
-	function bpttb_review_init() {
-		if ( ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
-			return;
-		}
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$action = sanitize_key( wp_unslash( $_GET[ $cfg['param'] ] ) );
+	if ( ! in_array( $action, array( 'review', 'later', 'done' ), true ) ) {
+		return;
+	}
 
-		$cfg   = bpttb_review_config();
-		$state = bpttb_review_state();
+	check_admin_referer( $cfg['param'] . '_' . $action );
 
-		if ( ! $state['installed'] ) {
-			$state['installed'] = time();
-			bpttb_review_save( $state );
-		}
-
-		// The links carry a nonce, so this is not a form post.
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( empty( $_GET[ $cfg['param'] ] ) ) {
-			return;
-		}
-
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$action = sanitize_key( wp_unslash( $_GET[ $cfg['param'] ] ) );
-		if ( ! in_array( $action, array( 'review', 'later', 'done' ), true ) ) {
-			return;
-		}
-
-		check_admin_referer( $cfg['param'] . '_' . $action );
-
-		if ( 'later' === $action ) {
-			++$state['later'];
-			$state['until'] = time() + $cfg['snooze'];
-			if ( $state['later'] >= $cfg['max_later'] ) {
-				$state['status'] = 'done';
-			}
-		} else {
+	if ( 'later' === $action ) {
+		++$state['later'];
+		$state['until'] = time() + $cfg['snooze'];
+		if ( $state['later'] >= $cfg['max_later'] ) {
 			$state['status'] = 'done';
 		}
-		bpttb_review_save( $state );
-		update_option( $cfg['cooldown_option'], time() + $cfg['cooldown'], false );
+	} else {
+		$state['status'] = 'done';
+	}
+	bpttb_free_review_save( $state );
+	update_option( $cfg['cooldown_option'], time() + $cfg['cooldown'], false );
 
-		if ( 'review' === $action ) {
-			// A fixed WordPress.org address, never taken from the request.
-			wp_redirect( 'https://wordpress.org/support/plugin/' . $cfg['slug'] . '/reviews/#new-post' ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
-			exit;
-		}
-
-		wp_safe_redirect( remove_query_arg( array( $cfg['param'], '_wpnonce' ) ) );
+	if ( 'review' === $action ) {
+		// A fixed WordPress.org address, never taken from the request.
+		wp_redirect( 'https://wordpress.org/support/plugin/' . $cfg['slug'] . '/reviews/#new-post' ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
 		exit;
 	}
 
-	/**
-	 * The notice itself.
-	 */
-	function bpttb_review_notice() {
-		if ( ! current_user_can( 'manage_options' ) ) {
-			return;
-		}
+	wp_safe_redirect( remove_query_arg( array( $cfg['param'], '_wpnonce' ) ) );
+	exit;
+}
 
-		$cfg = bpttb_review_config();
-		if ( ! empty( $cfg['is_premium'] ) && is_callable( $cfg['is_premium'] ) && call_user_func( $cfg['is_premium'] ) ) {
-			return;
-		}
-
-		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || ! in_array( $screen->id, $cfg['screens'], true ) ) {
-			return;
-		}
-
-		$state = bpttb_review_state();
-		$now   = time();
-		if ( 'done' === $state['status'] || ! $state['installed'] || $now < $state['installed'] + $cfg['delay'] || $now < $state['until'] ) {
-			return;
-		}
-
-		// One request at a time across bPlugins plugins, and a pause after any answer.
-		if ( $now < (int) get_option( $cfg['cooldown_option'], 0 ) || ! empty( $GLOBALS['bpl_review_notice_shown'] ) ) {
-			return;
-		}
-		// Shared flag on purpose: only one bPlugins plugin shows its review notice per page.
-		$GLOBALS['bpl_review_notice_shown'] = true; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-
-		$link = function ( $action ) use ( $cfg ) {
-			return esc_url( wp_nonce_url( add_query_arg( $cfg['param'], $action ), $cfg['param'] . '_' . $action ) );
-		};
-		?>
-		<div class="notice notice-info" style="padding:12px 16px;">
-			<p style="margin:0 0 4px;font-size:14px;">
-				<strong>
-					<?php
-					/* translators: %s: plugin name */
-					echo esc_html( sprintf( __( 'Enjoying %s?', 'text-typing' ), $cfg['name'] ) );
-					?>
-				</strong>
-			</p>
-			<p style="margin:0 0 10px;">
-				<?php esc_html_e( 'A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute.', 'text-typing' ); ?>
-			</p>
-			<p style="margin:0;">
-				<a class="button button-primary" href="<?php echo $link( 'review' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $link(). ?>" target="_blank" rel="noopener" onclick="this.closest('.notice').style.display='none'"><?php esc_html_e( 'Leave a review', 'text-typing' ); ?></a>
-				<a class="button" href="<?php echo $link( 'later' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $link(). ?>"><?php esc_html_e( 'Maybe later', 'text-typing' ); ?></a>
-				<a class="button-link" style="margin-left:8px;" href="<?php echo $link( 'done' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $link(). ?>"><?php esc_html_e( "I already did / don't show again", 'text-typing' ); ?></a>
-			</p>
-		</div>
-		<?php
+/**
+ * The notice itself.
+ */
+function bpttb_free_review_notice() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
 	}
 
-	add_action( 'admin_init', 'bpttb_review_init' );
-	add_action( 'admin_notices', 'bpttb_review_notice' );
+	$cfg = bpttb_free_review_config();
+	if ( ! empty( $cfg['is_premium'] ) && is_callable( $cfg['is_premium'] ) && call_user_func( $cfg['is_premium'] ) ) {
+		return;
+	}
+
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || ! in_array( $screen->id, $cfg['screens'], true ) ) {
+		return;
+	}
+
+	$state = bpttb_free_review_state();
+	$now   = time();
+	if ( 'done' === $state['status'] || ! $state['installed'] || $now < $state['installed'] + $cfg['delay'] || $now < $state['until'] ) {
+		return;
+	}
+
+	// One request at a time across bPlugins plugins, and a pause after any answer.
+	if ( $now < (int) get_option( $cfg['cooldown_option'], 0 ) || ! empty( $GLOBALS['bpl_review_notice_shown'] ) ) {
+		return;
+	}
+	// Shared flag on purpose: only one bPlugins plugin shows its review notice per page.
+	$GLOBALS['bpl_review_notice_shown'] = true; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+
+	$link = function ( $action ) use ( $cfg ) {
+		return esc_url( wp_nonce_url( add_query_arg( $cfg['param'], $action ), $cfg['param'] . '_' . $action ) );
+	};
+	?>
+	<div class="notice notice-info" style="padding:12px 16px;">
+		<p style="margin:0 0 4px;font-size:14px;">
+			<strong>
+				<?php
+				/* translators: %s: plugin name */
+				echo esc_html( sprintf( __( 'Enjoying %s?', 'text-typing' ), $cfg['name'] ) );
+				?>
+			</strong>
+		</p>
+		<p style="margin:0 0 10px;">
+			<?php esc_html_e( 'A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute.', 'text-typing' ); ?>
+		</p>
+		<p style="margin:0;">
+			<a class="button button-primary" href="<?php echo $link( 'review' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $link(). ?>" target="_blank" rel="noopener" onclick="this.closest('.notice').style.display='none'"><?php esc_html_e( 'Leave a review', 'text-typing' ); ?></a>
+			<a class="button" href="<?php echo $link( 'later' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $link(). ?>"><?php esc_html_e( 'Maybe later', 'text-typing' ); ?></a>
+			<a class="button-link" style="margin-left:8px;" href="<?php echo $link( 'done' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $link(). ?>"><?php esc_html_e( "I already did / don't show again", 'text-typing' ); ?></a>
+		</p>
+	</div>
+	<?php
 }
+
+add_action( 'admin_init', 'bpttb_free_review_init' );
+add_action( 'admin_notices', 'bpttb_free_review_notice' );
