@@ -146,7 +146,11 @@ class BPTTB_Free_Plugin {
 	/**
 	 * Set a flag so we know a redirect is needed on the next admin page load.
 	 */
-	function onActivation() {
+	function onActivation( $network_wide = false ) {
+		// Only the first single-site activation redirects.
+		if ( $network_wide || get_option( 'ttb_redirected_once' ) ) {
+			return;
+		}
 		update_option( 'ttb_activation_redirect', true );
 	}
 
@@ -159,6 +163,11 @@ class BPTTB_Free_Plugin {
 		}
 
 		delete_option( 'ttb_activation_redirect' );
+		update_option( 'ttb_redirected_once', true );
+
+		if ( ! current_user_can( 'manage_options' ) || is_network_admin() ) {
+			return;
+		}
 
 		// Don't redirect on bulk activate or WP-CLI.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended

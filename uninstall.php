@@ -50,6 +50,8 @@ $bpttb_options_to_delete = array(
 	'ttb_google_fonts',
 	'ttbUtils',
 	'ttb_review_state',
+	'ttb_activation_redirect',
+	'ttb_redirected_once',
 );
 
 foreach ( $bpttb_options_to_delete as $bpttb_option ) {
