@@ -162,17 +162,18 @@ class BPTTB_Free_Plugin {
 			return;
 		}
 
-		delete_option( 'ttb_activation_redirect' );
-		update_option( 'ttb_redirected_once', true );
-
-		if ( ! current_user_can( 'manage_options' ) || is_network_admin() ) {
+		// Wait for a real admin page load, so a background request cannot use up the redirect.
+		if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || is_network_admin() ) {
 			return;
 		}
+
+		delete_option( 'ttb_activation_redirect' );
+		update_option( 'ttb_redirected_once', true );
 
 		// Don't redirect on bulk activate or WP-CLI.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
-		if ( wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
+		if ( ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
 			return;
 		}
 
@@ -412,7 +413,7 @@ class BPTTB_Free_Plugin {
 
 			// The dashboard page and the sale page under it (its slug starts with the dashboard slug)
 			if (isset($screen->base) && false !== strpos($screen->base, 'text-typing_page_ttb_demo_page')) {
-				wp_enqueue_script('ttb-dashboard-help', BPTTB_DIR_URL . 'build/dashboard.js', ['wp-element', 'wp-components', 'wp-api', 'wp-util'], BPTTB_PLUGIN_VERSION, true);
+				wp_enqueue_script('ttb-dashboard-help', BPTTB_DIR_URL . 'build/dashboard.js', ['wp-element', 'wp-components', 'wp-api', 'wp-util', 'wp-i18n'], BPTTB_PLUGIN_VERSION, true);
 				wp_register_style( 'ttb-admin-fonts', BPTTB_DIR_URL . 'public/admin-fonts.css', [], BPTTB_PLUGIN_VERSION );
 				wp_enqueue_style( 'ttb-dashboard-style', BPTTB_DIR_URL . 'build/dashboard.css', ['ttb-admin-fonts','wp-components','wp-edit-blocks','wp-block-editor'], BPTTB_PLUGIN_VERSION );
 				wp_set_script_translations('ttb-dashboard-help', 'text-typing', BPTTB_DIR_PATH . 'languages');

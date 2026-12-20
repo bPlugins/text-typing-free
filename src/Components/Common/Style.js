@@ -12,12 +12,13 @@ import {
 
 import { prefix } from "../../utils/data";
 import { sanitizeStyleTag } from '../../utils/sanitizeStyleTag';
+import { cssSafeAttributes } from '../../utils/cssSafeAttributes';
 
 // Google Fonts load only after the site owner turns them on in the dashboard.
 const googleFontLink = (typo) =>
   window.ttbGoogleFonts ? getTypoCSS("", typo)?.googleFontLink || "" : "";
 
-const Style = ({ attributes, id }) => {
+const Style = ({ attributes: savedAttributes, id }) => {
   const {
     textAlign,
     background = {},
@@ -35,7 +36,7 @@ const Style = ({ attributes, id }) => {
     isCustomBG = false,
     iconSize = {},
     border = {},
-  } = attributes;
+  } = cssSafeAttributes(savedAttributes);
 
   const textTypingSl = `#${id} .${prefix}`;
 

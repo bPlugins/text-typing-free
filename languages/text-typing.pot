@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Text Typing - Block 2.2.6\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/text-typing-free\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bscratch-tt\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T03:07:43+00:00\n"
+"POT-Creation-Date: 2026-12-20T09:55:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: text-typing\n"
@@ -282,23 +282,23 @@ msgid "Upgrade"
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/review-notice.php:167
+#: includes/review-notice.php:168
 msgid "Enjoying %s?"
 msgstr ""
 
-#: includes/review-notice.php:172
+#: includes/review-notice.php:173
 msgid "A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute."
 msgstr ""
 
-#: includes/review-notice.php:175
+#: includes/review-notice.php:176
 msgid "Leave a review"
 msgstr ""
 
-#: includes/review-notice.php:176
+#: includes/review-notice.php:177
 msgid "Maybe later"
 msgstr ""
 
-#: includes/review-notice.php:177
+#: includes/review-notice.php:178
 msgid "I already did / don't show again"
 msgstr ""
 
@@ -310,19 +310,19 @@ msgstr ""
 msgid "Text Typing - Block was turned off because its Pro version is active and already includes all of its features."
 msgstr ""
 
-#: index.php:275
-#: index.php:295
-#: index.php:319
+#: index.php:282
+#: index.php:302
+#: index.php:326
 msgid "Invalid security token."
 msgstr ""
 
-#: index.php:279
-#: index.php:299
-#: index.php:323
+#: index.php:286
+#: index.php:306
+#: index.php:330
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: index.php:287
+#: index.php:294
 msgid "Setting saved successfully."
 msgstr ""
 
@@ -384,6 +384,410 @@ msgstr ""
 
 #: build/dashboard.js
 msgid "Off by default. When off, a chosen font family still applies and falls back to the system fonts."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Our Plugins"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Welcome"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Demos"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Blocks"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Pricing"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Settings"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Typing Text Block is a powerful and easy-to-use WordPress block that lets you create realistic typing text animations without any coding. Perfect for hero sections, banners, headlines, and call-to-action areas, it helps you highlight key messages in an engaging and modern way."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Start Now"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Themes"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Default"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Terminal"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Star Flower"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Neon Grid"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Aurora Glow"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Cyber Wave"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Block Editor"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Open the Editor"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Edit any post or page, or create a new one."
+msgstr ""
+
+#: build/dashboard.js
+msgid "New Post"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Insert the Typing Text Block"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Click the <strong>+</strong> inserter and search <strong>Typing Text</strong>, then drop it into your content."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Add Your Phrases"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Type the words or sentences you want animated. Add a <strong>prefix/suffix</strong> or multiple lines to cycle through."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Style & Publish"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Pick a theme, tune cursor, speed, colors, and loop in the sidebar, then <strong>Publish</strong>."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Shortcode"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Create a Typing Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Go to <strong>Text Typing &rsaquo; Add New ShortCode</strong> and build your animation."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Add New"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Copy the Shortcode"
+msgstr ""
+
+#: build/dashboard.js
+msgid "From the <strong>ShortCode Generator</strong> list, copy the <code>[bpttb_text_typing id=\"123\"]</code> shortcode."
+msgstr ""
+
+#: build/dashboard.js
+msgid "ShortCode Generator"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Paste Anywhere"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Drop the shortcode into any post, page, widget, or template that accepts shortcodes."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Reuse & Update"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Edit the source once and every place that uses the shortcode updates automatically."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Elementor"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Go to <strong>Text Typing &rsaquo; Add New ShortCode</strong> to build and save your animation, then copy its shortcode."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Edit with Elementor"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Open any post or page in the <strong>Elementor</strong> editor."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Add Shortcode Widget"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Paste Shortcode"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Paste your shortcode (e.g. <code>[bpttb_text_typing id=\"123\"]</code>) into the widget input field and save your changes."
+msgstr ""
+
+#: build/dashboard.js
+msgid "PHP"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Get the ID"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Go to <strong>Text Typing &rsaquo; ShortCode Generator</strong> and note the <strong>ID</strong> of the typing text you want to embed."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Copy PHP Function"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Use the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[bpttb_text_typing id=\"YOUR_ID\"]'); ?&gt;</code></pre>"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Insert in Template"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Open your theme or template files (e.g. <code>single.php</code>, <code>page.php</code>) in an editor."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Replace ID & Save"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your typing text."
+msgstr ""
+
+#: build/dashboard.js
+msgid "24 premium blocks including Animated Headline, Rotating Words, Number Counter, and Text Marquee."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Eye-catching text styles: Gradient, Neon, Glitch, Rainbow, and Shine."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Advanced layouts: Circular, Curved, Vertical, Outline, and Text Mask."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Entrance animations: Split-Flap, Scramble, Tracking-In, and Wavy."
+msgstr ""
+
+#: build/dashboard.js
+msgid "3D Tilt, Reflection, and Long Shadow effects."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Sticker, Animated Highlight, and Split text blocks."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Priority support."
+msgstr ""
+
+#: build/dashboard.js
+msgid "See All Demos"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Default Style"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Clean typing animation with the default look."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Command-line terminal look with a blinking block cursor."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Decorative star-flower accents around the typing text."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Glowing neon text over a retro grid backdrop."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Soft aurora gradient glow shifting behind the typing text."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Retro synthwave look with neon cyber tones."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Buy Now"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Typing Text Block — Type & Delete Animation"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Unlimited Phrases / Cycle Multiple Lines"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Prefix & Suffix Text Support"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Typing Speed & Delay Controls"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Loop, Shuffle & Fade-Out Effect"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Show / Hide Typing Cursor"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Text & Background Color Controls"
+msgstr ""
+
+#: build/dashboard.js
+msgid "6 Built-in Typing Themes"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Use Anywhere — Block Editor, ShortCode, Elementor & PHP"
+msgstr ""
+
+#: build/dashboard.js
+msgid "ShortCode Generator (Build Once, Reuse)"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Responsive Typography"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Reduced-Motion & SEO Friendly"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Optional Icons per Phrase & Icon Size"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Animated Headline Block"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Split Text & Rotating Words Blocks"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Scramble & Tracking-In Text Blocks"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Number Counter Block (Count-Up)"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Gradient, Rainbow, Neon & Shine Text Blocks"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Glitch, Outline, Long Shadow & Sticker Text Blocks"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Text Mask Block (Image / Gradient in Text)"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Curved, Circular & Vertical Text Blocks"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Text Marquee & Split-Flap Text Blocks"
+msgstr ""
+
+#: build/dashboard.js
+msgid "3D Tilt Text Block (Perspective Depth)"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Wavy Text & Animated Highlight Blocks"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Reflection Text Block"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Premium Typing Themes"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Custom Colors & Gradients"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Custom Cursor Styling (Style, Size, Color)"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Text Shadow Effects"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Exclusive Premium Animations"
 msgstr ""
 
 #: build/index.js
