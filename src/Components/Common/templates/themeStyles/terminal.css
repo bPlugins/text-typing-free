@@ -1,4 +1,4 @@
-.terminal {
+.bpttb-terminal {
   color: #00ff9c;
   height: auto;
   margin: auto;
@@ -6,7 +6,7 @@
   box-sizing: border-box;
 }
 
-.terminal-header {
+.bpttb-terminal-header {
   display: flex;
   align-items: center;
   padding: 6px 12px;
@@ -14,25 +14,25 @@
   margin: -16px -16px 16px -16px;
 }
 
-.terminal-header .dot {
+.bpttb-terminal-header .bpttb-dot {
   height: 12px;
   width: 12px;
   border-radius: 50%;
   margin-right: 6px;
 }
 
-.terminal-header .dot.red {
+.bpttb-terminal-header .bpttb-dot.bpttb-red {
   background: #ff5f56;
 }
 
-.terminal-header .dot.yellow {
+.bpttb-terminal-header .bpttb-dot.bpttb-yellow {
   background: #ffbd2e;
 }
 
-.terminal-header .dot.green {
+.bpttb-terminal-header .bpttb-dot.bpttb-green {
   background: #27c93f;
 }
 
-.terminal-body {
+.bpttb-terminal-body {
   padding: 10px 16px !important;
 }

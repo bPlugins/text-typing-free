@@ -23,7 +23,7 @@ const ThemeSwitcher = ({
     return (
       <Tooltip text={isTooltip ? theme?.tooltip : null}>
         <Button
-          className={`bpl_theme_picker-btn ${isActive ? "active" : ""}`}
+          className={`bpttb_theme_picker-btn ${isActive ? "active" : ""}`}
           onClick={() => handleSelect(theme?.value)}>
           <span>{theme?.label}</span>
         </Button>
@@ -32,7 +32,7 @@ const ThemeSwitcher = ({
   };
 
   return (
-    <div className="bpl_theme_picker" style={{ display: "flex" }}>
+    <div className="bpttb_theme_picker" style={{ display: "flex" }}>
       {visibleThemes?.length > 0 &&
         visibleThemes?.map((theme) => (
           <ThemeButton key={theme?.value} theme={theme} />
@@ -53,11 +53,11 @@ const ThemeSwitcher = ({
           {open && (
             <Popover
               position="bottom left"
-              className="bpl_theme_picker_popover"
+              className="bpttb_theme_picker_popover"
               onClose={() => setOpen(false)}
               onFocusOutside={() => setOpen(false)}
               focusOnMount={false}>
-              <div className="bpl_theme_picker_popover-grid">
+              <div className="bpttb_theme_picker_popover-grid">
                 {existingThemes?.map((theme) => {
                   const isActive = value === theme?.value;
 

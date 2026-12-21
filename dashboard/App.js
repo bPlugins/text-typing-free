@@ -22,7 +22,7 @@ const App = (props) => {
   const { disabledBlocks: initialDisabled = [], disabledBlocksNonce } = props;
 
   // Disabled-block state is shared by the Welcome card and the Blocks page and
-  // persisted to the ttbDisabledBlocks option via admin-ajax (wp.ajax / wp-util).
+  // persisted to the bpttb_disabled_blocks option via admin-ajax (wp.ajax / wp-util).
   const [disabledBlocks, setDisabledBlocks] = useState(
     Array.isArray(initialDisabled) ? initialDisabled : [],
   );
@@ -34,7 +34,7 @@ const App = (props) => {
 
     if (window.wp?.ajax) {
       window.wp.ajax
-        .post("ttbDisabledBlocks", {
+        .post("bpttbDisabledBlocks", {
           _wpnonce: disabledBlocksNonce,
           data: JSON.stringify(names),
         })
@@ -92,10 +92,10 @@ const App = (props) => {
             path="settings"
             element={
               <>
-                <GoogleFontsSetting {...props} ajaxAction="ttbSaveGoogleFonts" />
+                <GoogleFontsSetting {...props} ajaxAction="bpttbSaveGoogleFonts" />
                 <Settings
                   {...props}
-                  ajaxAction="ttbSaveUninstallOption"
+                  ajaxAction="bpttbSaveUninstallOption"
                   cleanupItems={[
                     "All Typing Text posts (ShortCode Generator items)",
                     "Plugin settings and options",

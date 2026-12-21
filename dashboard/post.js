@@ -1,6 +1,6 @@
-window.copyBPlAdminShortcode = function (postID) {
+window.bpttbCopyShortcode = function (postID) {
   // Get the input element by ID
-  var copyText = document.querySelector('#bPlAdminShortcode-' + postID + ' input');
+  var copyText = document.querySelector('#bpttb-admin-shortcode-' + postID + ' input');
 
   // Select the text field
   copyText.select();
@@ -10,7 +10,7 @@ window.copyBPlAdminShortcode = function (postID) {
   document.execCommand("copy");
 
   // Optional: Provide feedback to the user, e.g., change the tooltip text
-  var tooltip = document.querySelector('#bPlAdminShortcode-' + postID + ' .tooltip');
+  var tooltip = document.querySelector('#bpttb-admin-shortcode-' + postID + ' .bpttb-tooltip');
   tooltip.innerHTML = "Copied Successfully!";
 }
 

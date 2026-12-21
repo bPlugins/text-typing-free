@@ -16,7 +16,7 @@ import { cssSafeAttributes } from '../../utils/cssSafeAttributes';
 
 // Google Fonts load only after the site owner turns them on in the dashboard.
 const googleFontLink = (typo) =>
-  window.ttbGoogleFonts ? getTypoCSS("", typo)?.googleFontLink || "" : "";
+  window.bpttbGoogleFonts ? getTypoCSS("", typo)?.googleFontLink || "" : "";
 
 const Style = ({ attributes: savedAttributes, id }) => {
   const {
@@ -40,10 +40,10 @@ const Style = ({ attributes: savedAttributes, id }) => {
 
   const textTypingSl = `#${id} .${prefix}`;
 
-  const defaultThemeSl = `${textTypingSl}.default`;
-  const terminalThemeSl = `${textTypingSl}.terminal`;
-  const terminalHeaderSl = `${terminalThemeSl} .terminal-header`;
-  const terminalHeadTextSl = `${terminalHeaderSl} .title`;
+  const defaultThemeSl = `${textTypingSl}.bpttb-default`;
+  const terminalThemeSl = `${textTypingSl}.bpttb-terminal`;
+  const terminalHeaderSl = `${terminalThemeSl} .bpttb-terminal-header`;
+  const terminalHeadTextSl = `${terminalHeaderSl} .bpttb-title`;
   const starFlowerThemeSl = `${textTypingSl}.starFlower`;
   const starFlowInlineSl = `${starFlowerThemeSl} .starFlower-inline`;
 
@@ -133,7 +133,7 @@ const Style = ({ attributes: savedAttributes, id }) => {
     }
 		${getTypoCSS(`${textTypingSl} .suffixText`, suffixTypo)?.styles}
 		${getTypoCSS(`${terminalHeadTextSl}`, terminalHeadTypo)?.styles}
-		${getTypoCSS(`${starFlowInlineSl} .textAnimate`, typingContentsTypo)?.styles}
+		${getTypoCSS(`${starFlowInlineSl} .bpttb-textAnimate`, typingContentsTypo)?.styles}
 		${getTypoCSS(`${themeThreePrefixSl}`, prefixTypo)?.styles}
 		${getTypoCSS(`${themeThreeTypingSl}`, typingContentsTypo)?.styles}
 		${getTypoCSS(`${themeThreeSuffixSl}`, suffixTypo)?.styles}

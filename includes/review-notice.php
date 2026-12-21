@@ -32,8 +32,8 @@ function bpttb_free_review_config() {
 		'is_premium' => '',
 		'slug'    => 'text-typing', // WordPress.org plugin slug.
 		'domain'  => 'text-typing',
-		'option'  => 'ttb_review_state',
-		'param'   => 'ttb_review',
+		'option'  => 'bpttb_review_state',
+		'param'   => 'bpttb_review',
 		// The plugin's own Help & Demos page hides every admin notice by design.
 		'screens' => array( 'plugins', 'edit-text-typing' ),
 		'delay'   => 7 * DAY_IN_SECONDS,
@@ -53,7 +53,7 @@ function bpttb_free_review_config() {
  */
 function bpttb_free_review_state() {
 	$cfg   = bpttb_free_review_config();
-	$state = get_option( $cfg['option'], array() );
+	$state = bpttb_free_get_option( $cfg['option'], array() );
 	$state = is_array( $state ) ? $state : array();
 
 	return array(

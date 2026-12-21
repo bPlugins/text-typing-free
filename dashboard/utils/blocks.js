@@ -2,7 +2,7 @@
 // Blocks card. Shape matches bpl-tools/Admin/Blocks:
 //   { name, title, icon, demo, docs, status, required? }
 // `name` MUST match the registered block name so the disable toggle maps to the
-// ttbDisabledBlocks option honoured in index.php at registration time.
+// bpttb_disabled_blocks option honoured in index.php at registration time.
 
 const demoBase = "https://bblockswp.com/demo";
 const docsBase = "https://bplugins.com/docs";

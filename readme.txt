@@ -160,13 +160,13 @@ Please report security bugs found in the source code of the Typing Text plugin t
 
 This plugin uses a build process to generate the production assets (JS/CSS) located in the `build/` directory. The human-readable source code (the `src/` and `dashboard/` directories) is published in the public GitHub repository linked below.
 
-The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 2.0.2). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
+The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.1.2). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
 Every release is tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag.
 
 To build the plugin from source:
 1. Clone the plugin repository: https://github.com/bPlugins/text-typing-free and check out the tag of the version you want, for example `git checkout v2.2.6`
-2. Clone bpl-tools next to it and check out its tag: `git checkout v2.0.2`. Do not run `npm install` in the `bpl-tools` folder
+2. Clone bpl-tools next to it, check out its tag with `git checkout v3.1.2`, and run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`
 
@@ -190,12 +190,10 @@ They make no requests on their own: the plans and features on the Pricing pages 
 This plugin uses the following third-party libraries:
 
 * [typed.js](https://github.com/mattboldt/typed.js) 2.0.12 - MIT License (bundled at `public/js/typed.min.js`, powers the typing animation)
-* [Bootstrap Icons](https://icons.getbootstrap.com), [Font Awesome Free](https://fontawesome.com/license/free) and [Lucide](https://lucide.dev) icon sets - MIT, CC BY 4.0 and ISC licenses (bundled as `build/bpl-icons-bootstrap.js`, `build/bpl-icons-fontawesome.js` and `build/bpl-icons-lucid.js`, used by the icon picker)
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens)
 * [Twemoji](https://github.com/jdecked/twemoji) graphics - CC-BY 4.0, by Twitter/X and contributors (the tree, rocket and chart icons of the Neon Grid, Aurora Glow and Cyber Wave themes, bundled in `src/utils/defaultIcons.js`)
 * [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script).
-* [dnd kit](https://github.com/clauderic/dnd-kit) 6.3.1 - MIT License (compiled into the block editor script, used for drag and drop sorting).
-* [Immer](https://github.com/immerjs/immer) - MIT License (compiled into the block editor script).
+* [Immer](https://github.com/immerjs/immer) 10.1.3 - MIT License (compiled into the block editor script).
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
@@ -206,9 +204,12 @@ This plugin uses the following third-party libraries:
 == Changelog ==
 
 = 2.2.6 - 2 December 2026 =
+- **Security**: Block style settings are checked before they are written into the page style, so a value that is not a plain colour, size or font cannot break out of its rule.
+- **Fix**: Google Fonts are no longer announced on every page and admin screen. The setting is only added where the block scripts load, and only when it is on.
+- **Tweak**: Saved settings now use longer names (bpttb_) and old values are copied over once, so nothing is lost. Class names of the Default and Terminal themes and of the Terminal and Star Flower parts start with bpttb- so a theme cannot restyle them. The old shortcode name no longer replaces one that another plugin already has.
+- **Tweak**: Admin menu and list texts can be translated, the translation template is cleaned up, and the editor and Help & Demos styles drop unused shared styles.
 - **Fix**: The text now shows even when JavaScript is off or fails, and one broken block no longer stops the others.
 - **New**: With reduced motion turned on in the visitor's device, the block shows plain text instead of the typing animation.
-- **Tweak**: Added an offers page to the plugin menu.
 - **Tweak**: Removed the bundled Freemius SDK, so there is no opt-in screen.
 
 = 2.2.5 - 1 December 2026 =

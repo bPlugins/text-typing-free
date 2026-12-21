@@ -11,7 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( is_admin() ) {
+// Runs once, then this option stops every later admin request from touching the database.
+if ( is_admin() && ! get_option( 'bpttb_sdk_cleanup_done' ) ) {
 	global $fs_active_plugins;
 	$bpttb_sdk_path = plugin_basename( BPTTB_DIR_PATH . 'freemius-lite' );
 	$bpttb_fs       = is_object( $fs_active_plugins ) ? $fs_active_plugins : get_option( 'fs_active_plugins' );
@@ -23,4 +24,30 @@ if ( is_admin() ) {
 		update_option( 'fs_active_plugins', $bpttb_fs );
 	}
 	unset( $bpttb_sdk_path, $bpttb_fs );
+}
+
+// Freemius lite (2.2.5 and older) also left its own options. Remove this plugin's
+// part only; the shared options go when no other plugin has data in them.
+if ( is_admin() && ! get_option( 'bpttb_sdk_cleanup_done' ) ) {
+	delete_option( 'text-typing-redirect' );
+	$bpttb_accounts = get_option( 'fs_lite_accounts' );
+	if ( is_array( $bpttb_accounts ) ) {
+		$bpttb_changed = false;
+		foreach ( $bpttb_accounts as $bpttb_key => $bpttb_list ) {
+			if ( is_array( $bpttb_list ) && array_key_exists( 'text-typing', $bpttb_list ) ) {
+				unset( $bpttb_accounts[ $bpttb_key ]['text-typing'] );
+				$bpttb_changed = true;
+			}
+		}
+		if ( $bpttb_changed ) {
+			if ( array_filter( $bpttb_accounts ) ) {
+				update_option( 'fs_lite_accounts', $bpttb_accounts );
+			} else {
+				delete_option( 'fs_lite_accounts' );
+				delete_option( 'fs_lite_unique_id' );
+			}
+		}
+	}
+	unset( $bpttb_accounts, $bpttb_changed, $bpttb_key, $bpttb_list );
+	update_option( 'bpttb_sdk_cleanup_done', 1, false );
 }

@@ -62,6 +62,38 @@ const scopeBplToolsStyles = {
   },
 };
 
+// Pro badge, upgrade button and sale styles from bpl-tools have no markup in
+// the free plugin, so they are left out of the CSS.
+const PRO_ONLY = /\.planBadge\.isPro|\.bPlButton\.upgrade|\.onSale/;
+const dropProOnlyStyles = {
+  postcssPlugin: "drop-pro-only-styles",
+  Rule(rule) {
+    const kept = rule.selectors.filter((selector) => !PRO_ONLY.test(selector));
+    if (!kept.length) {
+      rule.remove();
+    } else if (kept.length !== rule.selectors.length) {
+      rule.selectors = kept;
+    }
+  },
+};
+
+// bpl-tools styles for components this plugin does not use (media picker, url input, custom
+// popover, items panel, help tooltip, date picker, video modal, extra pricing and dashboard
+// parts). None of these class names appear in the built scripts or in the PHP files.
+const UNUSED_BPL =
+  /\.(bPlAutoTab|bPlColorPopover|bPlCustomPopover\w*|bPlDashboardButtons|bPlDashboardContainer|bPlDashboardDemosGallery|bPlInspectorInfo|bPlMediaArea|bPlMediaPlaceholder|bPlNowEditing|bPlToolbar|bPlUrlInput|bPlVideoModal\w*|bplItemTitle|bplMediaAreaErrorMessage|closeModal|duplicateItem|fcPlanPro|flex[1-6]|helpTooltip|itemAction|mediaAreaContainer|mediaButton|mediaDelete|mediaImage|mediaPlusBtn\w+|pricingFeatureCheck|pricingLicenseBtn|pricingLicenseSwitcher|pricingMultiPlanFeatures|rateUs|removeItem|CalendarDay\w*|DayPickerNavigation\w*)(?![\w-])/;
+const dropUnusedBplStyles = {
+  postcssPlugin: "drop-unused-bpl-styles",
+  Rule(rule) {
+    const kept = rule.selectors.filter((selector) => !UNUSED_BPL.test(selector));
+    if (!kept.length) {
+      rule.remove();
+    } else if (kept.length !== rule.selectors.length) {
+      rule.selectors = kept;
+    }
+  },
+};
+
 const withFontImportsDropped = (loader) => {
   if (typeof loader !== "object" || !loader.loader?.includes("postcss-loader")) {
     return loader;
@@ -73,7 +105,7 @@ const withFontImportsDropped = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopeBplToolsStyles],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, scopeBplToolsStyles, dropProOnlyStyles, dropUnusedBplStyles],
       },
     },
   };
@@ -95,6 +127,9 @@ const rules = [
     use: path.resolve(__dirname, "scripts/wording-loader.js"),
   },
 ];
+// A style-only entry has no script, so its empty js file and asset file are left out.
+const UNREAD_ASSETS = ["dashboard-post-css.js", "dashboard-post-css.asset.php"];
+
 // wp.org wants every PHP file to stop direct access, the generated *.asset.php
 // files too, so each one gets the ABSPATH check in front of its return.
 class AssetPhpGuard {
@@ -104,8 +139,9 @@ class AssetPhpGuard {
       compilation.hooks.processAssets.tap(
         { name: "AssetPhpGuard", stage: Compilation.PROCESS_ASSETS_STAGE_REPORT },
         (assets) => {
+          UNREAD_ASSETS.forEach((name) => assets[name] && compilation.deleteAsset(name));
           Object.keys(assets)
-            .filter((name) => name.endsWith(".asset.php"))
+            .filter((name) => name.endsWith(".asset.php") && !UNREAD_ASSETS.includes(name))
             .forEach((name) => {
               const source = assets[name].source().toString();
               if (source.startsWith("<?php return")) {
@@ -124,6 +160,11 @@ class AssetPhpGuard {
 module.exports = {
 	...defaultConfig,
 	module: { ...defaultConfig.module, rules },
+	// bpl-tools has its own immer copy; one copy is bundled, the plugin's.
+	resolve: {
+		...defaultConfig.resolve,
+		alias: { ...defaultConfig.resolve?.alias, immer: path.resolve(__dirname, "node_modules/immer") },
+	},
 	externals: {
 		react: 'React',
 		'react-dom': 'ReactDOM',

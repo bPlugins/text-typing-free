@@ -33,5 +33,5 @@ const mount = (id, render) => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-	mount('ttbDashboard', (info) => <App {...dashboardInfo(info)} />);
+	mount('bpttbDashboard', (info) => <App {...dashboardInfo(info)} />);
 });

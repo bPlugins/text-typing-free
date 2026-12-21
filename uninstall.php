@@ -13,7 +13,10 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-$bpttb_is_delete_data = get_option( 'ttb_delete_data_on_uninstall', false );
+$bpttb_is_delete_data = get_option( 'bpttb_delete_data_on_uninstall', null );
+if ( null === $bpttb_is_delete_data ) {
+	$bpttb_is_delete_data = get_option( 'ttb_delete_data_on_uninstall', false );
+}
 
 if ( ! $bpttb_is_delete_data ) {
 	return;
@@ -46,9 +49,20 @@ if ( ! empty( $bpttb_post_ids ) ) {
 
 // 2. Delete plugin options.
 $bpttb_options_to_delete = array(
+	'bpttb_delete_data_on_uninstall',
+	'bpttb_google_fonts',
+	'bpttb_disabled_blocks',
+	'bpttb_review_state',
+	'bpttb_activation_redirect',
+	'bpttb_redirected_once',
+	'bpttb_schema',
+	'bpttb_sdk_cleanup_done',
+	// Names used before the bpttb_ prefix.
 	'ttb_delete_data_on_uninstall',
 	'ttb_google_fonts',
+	'ttbDisabledBlocks',
 	'ttbUtils',
+	'text-typing-redirect',
 	'ttb_review_state',
 	'ttb_activation_redirect',
 	'ttb_redirected_once',

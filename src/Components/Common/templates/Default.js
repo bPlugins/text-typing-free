@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { prefix } from '../../../utils/data';
+import { prefix, themeClass } from '../../../utils/data';
 import { sanitizeTypedHtml } from '../../../utils/sanitizeTypedHtml';
 
 const Default = (props) => {
@@ -48,7 +48,7 @@ const Default = (props) => {
     return () => typed.current.destroy();
   }, [typingContentsEl.current, typingContents, typeSpeed, startDelay, backSpeed, backDelay, isShuffle, isFadeOut, fadeOutDelay, isLoop, loopCount, isCursor, cursorChar]);
 
-  return <div className={`${prefix} ${theme}`}>
+  return <div className={`${prefix} ${themeClass(theme)}`}>
     <span className="prefixText" dangerouslySetInnerHTML={{ __html: prefixText ? sanitizeTypedHtml(prefixText) + '&nbsp;' : '' }} />
     <span className='typingContents' ref={typingContentsEl}></span>
     <span className="suffixText" dangerouslySetInnerHTML={{ __html: sanitizeTypedHtml(suffixText) }} />

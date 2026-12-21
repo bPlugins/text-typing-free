@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Text Typing - Block 2.2.6\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bscratch-tt\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/text-typing\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-20T10:05:44+00:00\n"
+"POT-Creation-Date: 2026-12-21T07:09:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: text-typing\n"
@@ -36,6 +36,10 @@ msgid "bPlugins"
 msgstr ""
 
 #: includes/block-category.php:15
+#: index.php:257
+#: index.php:259
+#: index.php:260
+#: index.php:261
 #: build/index.js
 msgid "Text Typing"
 msgstr ""
@@ -310,20 +314,67 @@ msgstr ""
 msgid "Text Typing - Block was turned off because its Pro version is active and already includes all of its features."
 msgstr ""
 
-#: index.php:282
-#: index.php:302
-#: index.php:326
+#: index.php:189
+msgid "ShortCode"
+msgstr ""
+
+#: index.php:190
+msgid "Date"
+msgstr ""
+
+#: index.php:200
+#: build/index.js
+msgid "Copy To Clipboard"
+msgstr ""
+
+#: index.php:262
+#: build/dashboard.js
+msgid "ShortCode Generator"
+msgstr ""
+
+#: index.php:263
+#: index.php:264
+msgid "Add New ShortCode"
+msgstr ""
+
+#: index.php:265
+msgid "Edit Animated"
+msgstr ""
+
+#: index.php:266
+msgid "There is no please add one"
+msgstr ""
+
+#: index.php:267
+msgid "Published"
+msgstr ""
+
+#: index.php:268
+msgid "Updated"
+msgstr ""
+
+#: index.php:283
+#: index.php:303
+#: index.php:325
 msgid "Invalid security token."
 msgstr ""
 
-#: index.php:286
-#: index.php:306
-#: index.php:330
+#: index.php:287
+#: index.php:307
+#: index.php:329
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: index.php:294
+#: index.php:295
 msgid "Setting saved successfully."
+msgstr ""
+
+#: index.php:385
+msgid "Help & Demo"
+msgstr ""
+
+#: index.php:386
+msgid "Help & Demos"
 msgstr ""
 
 #: build/dashboard.js
@@ -516,10 +567,6 @@ msgstr ""
 
 #: build/dashboard.js
 msgid "From the <strong>ShortCode Generator</strong> list, copy the <code>[bpttb_text_typing id=\"123\"]</code> shortcode."
-msgstr ""
-
-#: build/dashboard.js
-msgid "ShortCode Generator"
 msgstr ""
 
 #: build/dashboard.js
@@ -795,10 +842,6 @@ msgid "Copied Successfully!"
 msgstr ""
 
 #: build/index.js
-msgid "Copy To Clipboard"
-msgstr ""
-
-#: build/index.js
 msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
@@ -982,6 +1025,48 @@ msgstr ""
 msgid "Style"
 msgstr ""
 
+#. translators: %d: Number of sites.
+#: build/dashboard.js
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
+#: build/dashboard.js
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: Number of demos, 2: Demo category name.
+#: build/dashboard.js
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of demos. <search /> is replaced with the search term.
+#: build/dashboard.js
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of demos.
+#: build/dashboard.js
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of Pro-only features.
+#: build/dashboard.js
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/block.json
 msgctxt "block title"
 msgid "Text Typing"
@@ -1036,57 +1121,3 @@ msgstr ""
 msgctxt "block keyword"
 msgid "rotating text"
 msgstr ""
-
-#. translators: %d: Number of sites.
-msgid "%d Site"
-msgid_plural "%d Sites"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of features in the free version.
-msgid "Show %d feature Free already has"
-msgid_plural "Show %d features Free already has"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
-msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
-msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: 1: Number of demos, 2: Demo category name.
-msgid "<strong>%1$d</strong> demo in %2$s"
-msgid_plural "<strong>%1$d</strong> demos in %2$s"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of demos. <search /> is replaced with the search term.
-msgid "<strong>%d</strong> demo matching \"<search />\""
-msgid_plural "<strong>%d</strong> demos matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of demos.
-msgid "<strong>%d</strong> demo"
-msgid_plural "<strong>%d</strong> demos"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of Pro-only features.
-msgid "<strong>%d</strong> feature is exclusive to Pro."
-msgid_plural "<strong>%d</strong> features are exclusive to Pro."
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of plugins. <search /> is replaced with the search term.
-msgid "<strong>%d</strong> plugin matching \"<search />\""
-msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of plugins.
-msgid "<strong>%d</strong> plugin"
-msgid_plural "<strong>%d</strong> plugins"
-msgstr[0] ""
-msgstr[1] ""

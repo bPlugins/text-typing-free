@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { prefix } from '../../../utils/data';
+import { prefix, themeClass } from '../../../utils/data';
 import { sanitizeTypedHtml } from '../../../utils/sanitizeTypedHtml';
 import './themeStyles/terminal.css';
 
@@ -48,14 +48,14 @@ const Terminal = (props) => {
   }, [typingContents, typeSpeed, startDelay, backSpeed, backDelay, isShuffle, isFadeOut, fadeOutDelay, isLoop, loopCount, isCursor, cursorChar]);
 
   return (
-    <div className={`${prefix} ${theme}`}>
-      <div className="terminal-header">
-        <span className="dot red"></span>
-        <span className="dot yellow"></span>
-        <span className="dot green"></span>
-        <span className='title'>{headerText}</span>
+    <div className={`${prefix} ${themeClass(theme)}`}>
+      <div className="bpttb-terminal-header">
+        <span className="bpttb-dot bpttb-red"></span>
+        <span className="bpttb-dot bpttb-yellow"></span>
+        <span className="bpttb-dot bpttb-green"></span>
+        <span className="bpttb-title">{headerText}</span>
       </div>
-      <div className="terminal-body">
+      <div className="bpttb-terminal-body">
         <span className='prefixText' dangerouslySetInnerHTML={{ __html: sanitizeTypedHtml(prefixText) }} />
         <div className="typingContents">
           <span ref={typingContentsEl}></span>
