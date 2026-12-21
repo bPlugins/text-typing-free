@@ -47,7 +47,7 @@ export const dashboardInfo = (info) => {
     },
     pages: {
       org: `https://wordpress.org/plugins/${slug}/`,
-      landing: `https://bplugins.com/products/${slug}/`,
+      landing: "https://bblockswp.com/demo/text-typing/", // the "View Demos" button
       docs: `https://bplugins.com/docs/typing-text-block/`,
       pricing: `https://bplugins.com/products/${slug}/pricing`,
     },
