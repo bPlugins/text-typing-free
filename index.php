@@ -149,7 +149,7 @@ class BPTTB_Free_Plugin {
 	 */
 	function onActivation( $network_wide = false ) {
 		// Only the first single-site activation redirects.
-		if ( $network_wide || bpttb_free_get_option( 'bpttb_redirected_once' ) ) {
+		if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) || bpttb_free_get_option( 'bpttb_redirected_once' ) ) {
 			return;
 		}
 		update_option( 'bpttb_activation_redirect', true );

@@ -29,7 +29,6 @@ export const Device = compose(
   setDevice,
   onChange = () => {},
 }) => {
-  // const [show, setShow] = useState(false);
   const deviceValue = [
     { label: "Desktop", name: "desktop", icon: "dashicons-desktop" },
     { label: "Tablet", name: "tablet", icon: "dashicons-tablet" },
