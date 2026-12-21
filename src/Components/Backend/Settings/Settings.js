@@ -97,7 +97,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
     <>
       <InspectorControls>
         <TabPanel
-          className="bPlTabPanel"
+          className="bPlTabPanel ttbInspector"
           activeClass="activeTab"
           tabs={generalStyleTabs}
           onSelect={tabController}>
