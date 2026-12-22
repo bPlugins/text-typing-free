@@ -316,7 +316,7 @@ class BPTTB_Free_Plugin {
 		}
 
 	function enqueueBlockAssets(){
-		wp_register_script( 'typedJS', BPTTB_DIR_URL . 'public/js/typed.min.js', [], '2.0.12', true );
+		wp_register_script( 'typedJS', BPTTB_DIR_URL . 'public/js/typed.min.js', [], '2.1.0', true );
 	}
 
 	function onInit() {

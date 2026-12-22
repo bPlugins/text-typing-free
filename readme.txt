@@ -184,7 +184,7 @@ They make no requests on their own: the plans and features on the Pricing pages 
 
 This plugin uses the following third-party libraries:
 
-* [typed.js](https://github.com/mattboldt/typed.js) 2.0.12 - MIT License (bundled at `public/js/typed.min.js`, powers the typing animation)
+* [typed.js](https://github.com/mattboldt/typed.js) 2.1.0 - MIT License (bundled at `public/js/typed.min.js`, powers the typing animation)
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens)
 * [Twemoji](https://github.com/jdecked/twemoji) graphics - CC-BY 4.0, by Twitter/X and contributors (the tree, rocket and chart icons of the Neon Grid, Aurora Glow and Cyber Wave themes, bundled in `src/utils/defaultIcons.js`)
 * [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script).
@@ -207,6 +207,7 @@ This plugin uses the following third-party libraries:
 - **Tweak**: Updated the Immer library to 11.2.16.
 - **Fix**: The Help link in the editor opens the documentation for this block.
 - **Tweak**: Removed the Blocks dashboard page, which had nothing to switch off.
+- **Tweak**: Updated the typed.js typing library to 2.1.0.
 
 = 2.2.6 - 2 December 2026 =
 - **Security**: Block style settings are checked before they are written into the page style, so a value that is not a plain colour, size or font cannot break out of its rule.
