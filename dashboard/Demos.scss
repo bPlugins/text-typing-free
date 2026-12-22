@@ -87,6 +87,37 @@
 		}
 	}
 
+	h2 {
+		margin: 40px 0 4px;
+		font-size: 20px;
+	}
+
+	.proNote {
+		margin: 0 0 16px;
+		color: #646970;
+	}
+
+	.proGrid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		gap: 12px;
+
+		a {
+			padding: 16px;
+			background: #fff;
+			border: 1px solid #e0e0e6;
+			color: #1d2327;
+			font-weight: 600;
+			text-decoration: none;
+
+			&:hover,
+			&:focus {
+				border-color: var(--bpl-dashboard-primary-color, #146ef5);
+				color: var(--bpl-dashboard-primary-color, #146ef5);
+			}
+		}
+	}
+
 	.open {
 		color: var(--bpl-dashboard-primary-color, #146ef5);
 		font-weight: 600;
