@@ -1,0 +1,178 @@
+// The shared Demos page draws one icon per group. Here every card gets its own small sample.
+.ttbDemos .card {
+	.cardIcon {
+		width: 72px;
+		overflow: hidden;
+		font-size: 18px;
+		font-weight: 700;
+		white-space: nowrap;
+
+		svg {
+			display: none;
+		}
+
+		&::after {
+			content: "Aa";
+		}
+	}
+
+	// Themes
+	&[href$="typing-text-terminal/"] .cardIcon::after {
+		content: ">_";
+		font-family: monospace;
+	}
+
+	&[href$="typing-text-star-flower/"] .cardIcon::after {
+		content: "\2726  Aa";
+	}
+
+	&[href$="typing-text-neon-grid/"] .cardIcon,
+	&[href$="typing-text-cyber-wave/"] .cardIcon {
+		text-shadow: 0 0 8px currentColor;
+	}
+
+	&[href$="#animated-headline"] .cardIcon::after {
+		border-bottom: 4px solid currentColor;
+		line-height: 1.1;
+	}
+
+	&[href$="#rotating-words"] .cardIcon::after {
+		content: "\21BB  Aa";
+	}
+
+	&[href$="#number-counter"] .cardIcon::after {
+		content: "123";
+		font-family: monospace;
+	}
+
+	&[href$="#text-marquee"] .cardIcon::after {
+		content: "Aa \00BB";
+	}
+
+	&[href$="#circular-text"] .cardIcon::after {
+		width: 34px;
+		border: 2px dashed currentColor;
+		border-radius: 50%;
+		font-size: 13px;
+		line-height: 30px;
+		text-align: center;
+	}
+
+	&[href$="#outline-text"] .cardIcon {
+		font-size: 24px;
+		color: transparent;
+		-webkit-text-stroke: 1px #1d2327;
+	}
+
+	&[href$="#text-mask"] .cardIcon::after,
+	&[href$="#gradient-text"] .cardIcon::after {
+		background: linear-gradient(90deg, #146ef5, #c2185b, #ff8a00);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		font-size: 24px;
+	}
+
+	&[href$="#text-mask"] .cardIcon::after {
+		background-image: repeating-linear-gradient(45deg, #0b6e4f 0 4px, #3ac38f 4px 8px);
+		font-weight: 900;
+	}
+
+	&[href$="#tilt-text"] .cardIcon::after {
+		content: "3D";
+		transform: perspective(80px) rotateY(-28deg);
+		text-shadow: 2px 2px 0 #a7aaad;
+	}
+
+	&[href$="#wavy-text"] .cardIcon::after {
+		content: "Aa";
+		text-decoration: underline wavy;
+		text-underline-offset: 5px;
+	}
+
+	&[href$="#neon-text"] .cardIcon {
+		background: #0d0d1a;
+		color: #fff;
+		text-shadow: 0 0 5px #0ff, 0 0 12px #0ff;
+	}
+
+	&[href$="#glitch-text"] .cardIcon {
+		background: #111;
+		color: #fff;
+		text-shadow: -3px 0 #ff004c, 3px 0 #00e5ff;
+	}
+
+	&[href$="#sticker-text"] .cardIcon::after {
+		padding: 0 6px;
+		background: #ffd400;
+		border: 2px solid #fff;
+		box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
+		color: #1d2327;
+		transform: rotate(-8deg);
+	}
+
+	&[href$="#flip-text"] .cardIcon::after {
+		padding: 0 6px;
+		background: linear-gradient(#333 49%, #000 50%, #222 52%);
+		color: #fff;
+		font-family: monospace;
+		line-height: 30px;
+	}
+
+	&[href$="#scramble-text"] .cardIcon::after {
+		content: "A#%";
+		font-family: monospace;
+	}
+
+	&[href$="#reflection-text"] .cardIcon::after {
+		-webkit-box-reflect: below -7px linear-gradient(transparent 40%, rgba(0, 0, 0, .4));
+		transform: translateY(-6px);
+	}
+
+	&[href$="#long-shadow-text"] .cardIcon {
+		background: #146ef5;
+		color: #fff;
+		text-shadow: 1px 1px #0b458f, 2px 2px #0b458f, 3px 3px #0b458f, 4px 4px #0b458f, 5px 5px #0b458f, 6px 6px #0b458f;
+	}
+
+	&[href$="#tracking-text"] .cardIcon::after {
+		content: "A  A";
+		white-space: pre;
+		font-size: 14px;
+	}
+
+	&[href$="#shine-text"] .cardIcon {
+		background: #1d2327;
+
+		&::after {
+			background: linear-gradient(110deg, #666 30%, #fff 50%, #666 70%);
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+			font-size: 24px;
+		}
+	}
+
+	&[href$="#arc-text"] .cardIcon::after {
+		content: "\2312";
+		font-size: 34px;
+	}
+
+	&[href$="#vertical-text"] .cardIcon::after {
+		writing-mode: vertical-rl;
+		font-size: 14px;
+	}
+
+	&[href$="#rainbow-text"] .cardIcon::after {
+		content: "ABC";
+		background: linear-gradient(90deg, #e53935, #fb8c00, #43a047, #1e88e5, #8e24aa);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	&[href$="#split-text"] .cardIcon::after {
+		content: "A|a";
+		color: #c2185b;
+	}
+}

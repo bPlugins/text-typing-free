@@ -2,6 +2,7 @@ import { __ } from "@wordpress/i18n";
 
 import SharedDemos from "../../bpl-tools/Admin/Demos";
 import { themePresets } from "../src/utils/options";
+import "./Demos.scss";
 
 const demoSite = "https://bblockswp.com/demo";
 
@@ -42,6 +43,11 @@ const icon = (
   </svg>
 );
 
+// Each theme card icon takes the colors of its theme.
+const themeColors = themePresets
+  .map(({ value, preview }) => `.ttbDemos .card[href="${themeUrl(value)}"] .cardIcon{background:${preview.bg};color:${preview.color}}`)
+  .join("");
+
 const demoInfo = {
   demos: [
     {
@@ -60,6 +66,11 @@ const demoInfo = {
   ],
 };
 
-const Demos = (props) => <SharedDemos {...props} demoInfo={demoInfo} />;
+const Demos = (props) => (
+  <div className="ttbDemos">
+    <style>{themeColors}</style>
+    <SharedDemos {...props} demoInfo={demoInfo} />
+  </div>
+);
 
 export default Demos;

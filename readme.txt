@@ -208,7 +208,7 @@ This plugin uses the following third-party libraries:
 - **Fix**: The Help link in the editor opens the documentation for this block.
 - **Tweak**: Removed the Blocks dashboard page, which had nothing to switch off.
 - **Tweak**: Updated the typed.js typing library to 2.1.0.
-- **Tweak**: The Demos page has a card for every theme and Pro block demo, with search and filter.
+- **Tweak**: The Demos page has a card for every theme and Pro block demo, each with its own icon, plus search and filter.
 - **Tweak**: The Google Fonts setting is now a switch inside the Settings page.
 
 = 2.2.6 - 2 December 2026 =
