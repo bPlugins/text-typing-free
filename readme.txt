@@ -205,6 +205,8 @@ This plugin uses the following third-party libraries:
 - **Tweak**: The dashboard menu stays in one row on laptop screens.
 - **Tweak**: Removed unused styles and code.
 - **Tweak**: Updated the Immer library to 11.2.16.
+- **Fix**: The Help link in the editor opens the documentation for this block.
+- **Tweak**: Removed the Blocks dashboard page, which had nothing to switch off.
 
 = 2.2.6 - 2 December 2026 =
 - **Security**: Block style settings are checked before they are written into the page style, so a value that is not a plain colour, size or font cannot break out of its rule.

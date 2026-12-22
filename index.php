@@ -120,9 +120,6 @@ class BPTTB_Free_Plugin {
 		// dashboard settings: Google Fonts opt-in
 		add_action('wp_ajax_bpttbSaveGoogleFonts', [$this, 'ttbSaveGoogleFonts']);
 
-		// dashboard Blocks page: enable/disable individual blocks
-		add_action('wp_ajax_bpttbDisabledBlocks', [$this, 'ttbDisabledBlocks']);
-
 		// Post Type function hooks 
 		add_action('init', array($this, 'ttb_text_typing_post_type'));
 
@@ -318,30 +315,6 @@ class BPTTB_Free_Plugin {
 			return bpttb_free_get_option( 'bpttb_google_fonts', false ) ? 'window.bpttbGoogleFonts=true;' : '';
 		}
 
-		// Persist the dashboard Blocks page enable/disable toggles.
-		function ttbDisabledBlocks() {
-			$nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
-			if ( ! wp_verify_nonce( $nonce, 'bpttb_disabled_blocks' ) ) {
-				wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'text-typing' ) ], 403 );
-			}
-
-			if ( ! current_user_can( 'manage_options' ) ) {
-				wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'text-typing' ) ], 403 );
-			}
-
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- decoded JSON, each element sanitized below.
-			$raw  = isset( $_POST['data'] ) ? wp_unslash( $_POST['data'] ) : '';
-			$data = is_string( $raw ) ? json_decode( $raw, true ) : null;
-
-			if ( is_array( $data ) ) {
-				$data = array_values( array_map( 'sanitize_text_field', $data ) );
-				bpttb_free_update_option( 'bpttb_disabled_blocks', $data );
-				wp_send_json_success( $data );
-			}
-
-			wp_send_json_success( bpttb_free_get_option( 'bpttb_disabled_blocks', [] ) );
-		}
-
 	function enqueueBlockAssets(){
 		wp_register_script( 'typedJS', BPTTB_DIR_URL . 'public/js/typed.min.js', [], '2.0.12', true );
 	}
@@ -406,9 +379,7 @@ class BPTTB_Free_Plugin {
 						'uninstallNonce' => wp_create_nonce( 'bpttb_uninstall' ),
 						'deleteDataOnUninstall' => (bool) bpttb_free_get_option( 'bpttb_delete_data_on_uninstall', false ),
 						'googleFonts' => (bool) bpttb_free_get_option( 'bpttb_google_fonts', false ),
-						'googleFontsNonce' => wp_create_nonce( 'bpttb_google_fonts' ),
-						'disabledBlocksNonce' => wp_create_nonce( 'bpttb_disabled_blocks' ),
-						'disabledBlocks' => bpttb_free_get_option( 'bpttb_disabled_blocks', [] )
+						'googleFontsNonce' => wp_create_nonce( 'bpttb_google_fonts' )
 					]))?>"
 					>
 			</div>
@@ -428,7 +399,7 @@ class BPTTB_Free_Plugin {
 
 			// The dashboard page and the sale page under it (its slug starts with the dashboard slug)
 			if (isset($screen->base) && false !== strpos($screen->base, 'text-typing_page_ttb_demo_page')) {
-				// wp-util gives wp.ajax, which the Settings and Blocks pages use.
+				// wp-util gives wp.ajax, which the Settings page uses.
 				$asset = include BPTTB_DIR_PATH . 'build/dashboard.asset.php';
 				wp_enqueue_script('ttb-dashboard-help', BPTTB_DIR_URL . 'build/dashboard.js', array_merge($asset['dependencies'], ['wp-util']), $asset['version'], true);
 				wp_register_style( 'ttb-admin-fonts', BPTTB_DIR_URL . 'public/admin-fonts.css', [], BPTTB_PLUGIN_VERSION );

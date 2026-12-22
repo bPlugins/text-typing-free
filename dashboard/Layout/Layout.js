@@ -6,7 +6,6 @@ import Header from "./Header";
 const navigation = [
   { name: __("Welcome", "text-typing"), href: "/welcome" },
   { name: __("Demos", "text-typing"), href: "/demos" },
-  { name: __("Blocks", "text-typing"), href: "/blocks" },
   { name: __("Pricing", "text-typing"), href: "/pricing" },
   { name: __("Feature Comparison", "text-typing"), href: "/feature-comparison" },
   { name: __("Settings", "text-typing"), href: "/settings" },

@@ -1,11 +1,4 @@
-// Block catalogue rendered by the Blocks page (#/blocks) and the Welcome-page
-// Blocks card. Shape matches bpl-tools/Admin/Blocks:
-//   { name, title, icon, demo, docs, status, required? }
-// `name` MUST match the registered block name so the disable toggle maps to the
-// bpttb_disabled_blocks option honoured in index.php at registration time.
-
-const demoBase = "https://bblockswp.com/demo";
-const docsBase = "https://bplugins.com/docs";
+// Blocks listed with their demo on the Demos page.
 
 const typingIcon = (
   <svg
@@ -20,12 +13,8 @@ const typingIcon = (
 
 export const allBlocks = [
   {
-    name: "ttb/text-typing",
     title: "Text Typing",
     icon: typingIcon,
-    demo: `${demoBase}/text-typing/`,
-    docs: `${docsBase}/typing-text-block/`,
-    status: "published",
-    required: true,
+    demo: "https://bblockswp.com/demo/text-typing/",
   },
 ];

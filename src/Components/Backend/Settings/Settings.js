@@ -107,7 +107,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                 <>
                   <HelpPanel
                     slug="text-typing"
-                    docsLink="https://bblockswp.com/docs/text-typing-block"
+                    docsLink="https://bplugins.com/docs/typing-text-block/"
                   />
 
                   <PanelBody

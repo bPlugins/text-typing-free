@@ -13,8 +13,6 @@ export const dashboardInfo = (info) => {
     deleteDataOnUninstall,
     googleFonts,
     googleFontsNonce,
-    disabledBlocks = [],
-    disabledBlocksNonce,
   } = info;
 
   return {
@@ -30,8 +28,6 @@ export const dashboardInfo = (info) => {
     deleteDataOnUninstall,
     googleFonts,
     googleFontsNonce,
-    disabledBlocks,
-    disabledBlocksNonce,
     displayOurPlugins: false,
     showUpgrade: true,
     freemius: {
