@@ -1,0 +1,100 @@
+.ttbDemos {
+	max-width: 1100px;
+	margin: 0 auto;
+
+	header {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 24px;
+
+		h1 {
+			margin: 0 0 4px;
+			font-size: 24px;
+		}
+
+		p {
+			margin: 0;
+			color: #646970;
+		}
+	}
+
+	.allDemos {
+		padding: 10px 20px;
+		background: var(--bpl-dashboard-primary-color, #146ef5);
+		color: #fff;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+		gap: 20px;
+	}
+
+	.demoCard {
+		display: flex;
+		flex-direction: column;
+		background: #fff;
+		border: 1px solid #e0e0e6;
+		text-decoration: none;
+		transition: border-color .15s, box-shadow .15s;
+
+		&:hover,
+		&:focus {
+			border-color: var(--bpl-dashboard-primary-color, #146ef5);
+			box-shadow: 0 6px 18px rgba(0, 0, 0, .08);
+		}
+	}
+
+	.preview {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 130px;
+		font-size: 22px;
+		font-weight: 600;
+
+		&::after {
+			content: "|";
+			margin-left: 3px;
+			animation: ttbDemoCursor 1s steps(1) infinite;
+		}
+
+		&.terminal {
+			font-family: monospace;
+		}
+
+		&.neonGrid,
+		&.cyberWave {
+			text-shadow: 0 0 10px currentColor;
+		}
+	}
+
+	.body {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 16px;
+		color: #646970;
+
+		strong {
+			color: #1d2327;
+			font-size: 15px;
+		}
+	}
+
+	.open {
+		color: var(--bpl-dashboard-primary-color, #146ef5);
+		font-weight: 600;
+	}
+}
+
+@keyframes ttbDemoCursor {
+	50% {
+		opacity: 0;
+	}
+}

@@ -6,7 +6,7 @@ import {
   Navigate,
 } from "react-router-dom";
 
-import Demos from "./DemosNewTab";
+import Demos from "./Demos";
 import Pricing from "../../bpl-tools/Admin/Pricing";
 import FeatureCompare from "../../bpl-tools/Admin/FeatureCompare";
 import Settings from "../../bpl-tools/Admin/Settings";
@@ -14,7 +14,7 @@ import Settings from "../../bpl-tools/Admin/Settings";
 import GoogleFontsSetting from "./GoogleFontsSetting";
 import Layout from "./Layout/Layout";
 import Welcome from "./Pages/Welcome";
-import { demoInfo, pricingInfo } from "./utils/data";
+import { pricingInfo } from "./utils/data";
 
 const App = (props) => {
   return (
@@ -25,10 +25,7 @@ const App = (props) => {
 
           <Route path="welcome" element={<Welcome {...props} />} />
 
-          <Route
-            path="demos"
-            element={<Demos demoInfo={demoInfo} {...props} />}
-          />
+          <Route path="demos" element={<Demos />} />
 
           <Route
             path="pricing"
