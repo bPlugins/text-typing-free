@@ -199,6 +199,7 @@ This plugin uses the following third-party libraries:
 == Changelog ==
 
 = 2.2.7 =
+- **Security**: Text typed into block markup can no longer add its own CSS to the page.
 - **Fix**: A theme preset no longer writes "four your business" into the suffix text.
 - **Fix**: Deleting the plugin with data removal on now removes trashed posts too.
 - **Fix**: More editor and dashboard texts can be translated.

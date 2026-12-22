@@ -13,6 +13,7 @@ import {
 import { prefix } from "../../utils/data";
 import { sanitizeStyleTag } from '../../utils/sanitizeStyleTag';
 import { cssSafeAttributes } from '../../utils/cssSafeAttributes';
+import { cssSafeId } from '../../utils/cssSafeId';
 
 // Google Fonts load only after the site owner turns them on in the dashboard.
 const googleFontLink = (typo) =>
@@ -38,7 +39,7 @@ const Style = ({ attributes: savedAttributes, id }) => {
     border = {},
   } = cssSafeAttributes(savedAttributes);
 
-  const textTypingSl = `#${id} .${prefix}`;
+  const textTypingSl = `#${cssSafeId(id)} .${prefix}`;
 
   const defaultThemeSl = `${textTypingSl}.bpttb-default`;
   const terminalThemeSl = `${textTypingSl}.bpttb-terminal`;
