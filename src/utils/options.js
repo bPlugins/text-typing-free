@@ -10,32 +10,32 @@ export const generalStyleTabs = [
 // shows a representative swatch instead of a generic placeholder.
 export const themePresets = [
 	{
-		label: "Default",
+		label: __("Default", "text-typing"),
 		value: "default",
 		preview: { bg: '#f4f6fb', color: '#146ef5' },
 	},
 	{
-		label: "Terminal",
+		label: __("Terminal", "text-typing"),
 		value: "terminal",
 		preview: { bg: '#2B2B3C', color: '#0BA6DF' },
 	},
 	{
-		label: "Star Flower",
+		label: __("Star Flower", "text-typing"),
 		value: "starFlower",
 		preview: { bg: '#22292C', color: '#ffffff' },
 	},
 	{
-		label: "Neon Grid",
+		label: __("Neon Grid", "text-typing"),
 		value: "neonGrid",
 		preview: { bg: '#0a0a0f', color: '#D93DC7' },
 	},
 	{
-		label: "Aurora Glow",
+		label: __("Aurora Glow", "text-typing"),
 		value: "auroraGlow",
 		preview: { bg: 'linear-gradient(135deg, #0a0a0f 0%, #141427 100%)', color: '#2BC69C' },
 	},
 	{
-		label: "Cyber Wave",
+		label: __("Cyber Wave", "text-typing"),
 		value: "cyberWave",
 		preview: { bg: '#0b0f17', color: '#1DCCA8' },
 	}

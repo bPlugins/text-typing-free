@@ -295,7 +295,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                       <>
                         <ColorControl
                           className="mt0"
-                          label="Typing Text Color"
+                          label={__("Typing Text Color", "text-typing")}
                           value={color}
                           onChange={(val) => {
                             setAttributes({ color: val });
@@ -488,7 +488,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
 
                         <ColorControl
                           className="mt0"
-                          label="Header Color"
+                          label={__("Header Color", "text-typing")}
                           value={terminalHeadingTextColor}
                           onChange={(val) => {
                             setAttributes({ terminalHeadingTextColor: val });

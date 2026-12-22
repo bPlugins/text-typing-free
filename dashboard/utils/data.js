@@ -203,7 +203,6 @@ export const welcomeInfo = (adminUrl = "") => ({
       version: "2.2.6",
       type: "update",
       list: [
-        "<strong>Tweak:</strong> Added an offers page to the plugin menu.",
         "<strong>Tweak:</strong> Removed the bundled Freemius SDK, so there is no opt-in screen.",
       ],
     },

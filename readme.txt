@@ -37,7 +37,6 @@ The free plugin is fully functional on its own.
 - **Layout & Styling:** Control alignment (including wide and full block width), padding, border, and background.
 - **Responsive Width:** Set the width separately for desktop, tablet, and mobile.
 - **Shortcode Generator:** Build a saved typing text and reuse it anywhere with a simple shortcode.
-- **Block Manager:** Enable or disable individual blocks from the plugin dashboard so the inserter shows only what you use.
 - **Optimized Script Loading:** Scripts load only when the block is used, keeping pages fast.
 - **Clean Uninstall Option:** Optionally remove all plugin data when you delete the plugin.
 - **Translation Ready:** Fully compatible with multilingual websites.
@@ -109,10 +108,6 @@ Yes. The free version is fully functional and includes the typing block, six bui
 = What blocks are included? =
 
 The free plugin includes the animated **Text Typing** block. A separate plugin, Text Typing Pro, adds more animated text blocks.
-
-= Can I hide blocks I don't use? =
-
-Yes. Open the plugin dashboard and use the Blocks page to enable or disable individual blocks. Disabled blocks are removed from the inserter (the core Text Typing block is always available).
 
 = Can I reuse a typing text with a shortcode? =
 
@@ -193,7 +188,7 @@ This plugin uses the following third-party libraries:
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens)
 * [Twemoji](https://github.com/jdecked/twemoji) graphics - CC-BY 4.0, by Twitter/X and contributors (the tree, rocket and chart icons of the Neon Grid, Aurora Glow and Cyber Wave themes, bundled in `src/utils/defaultIcons.js`)
 * [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script).
-* [Immer](https://github.com/immerjs/immer) 10.1.3 - MIT License (compiled into the block editor script).
+* [Immer](https://github.com/immerjs/immer) 11.2.16 - MIT License (compiled into the block editor script).
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
@@ -203,12 +198,20 @@ This plugin uses the following third-party libraries:
 
 == Changelog ==
 
+= 2.2.7 =
+- **Fix**: A theme preset no longer writes "four your business" into the suffix text.
+- **Fix**: Deleting the plugin with data removal on now removes trashed posts too.
+- **Fix**: More editor and dashboard texts can be translated.
+- **Tweak**: The dashboard menu stays in one row on laptop screens.
+- **Tweak**: Removed unused styles and code.
+- **Tweak**: Updated the Immer library to 11.2.16.
+
 = 2.2.6 - 2 December 2026 =
 - **Security**: Block style settings are checked before they are written into the page style, so a value that is not a plain colour, size or font cannot break out of its rule.
 - **Fix**: A chosen Google Font loads again once Google Fonts are turned on in the dashboard Settings.
 - **Fix**: Custom CSS written for the older Terminal and Star Flower class names works as before.
 - **Fix**: Google Fonts are no longer announced on every page and admin screen. The setting is only added where the block scripts load, and only when it is on.
-- **Tweak**: Saved settings now use longer names (bpttb_) and old values are copied over once, so nothing is lost. Class names of the Default and Terminal themes and of the Terminal and Star Flower parts start with bpttb- so a theme cannot restyle them. The old shortcode name no longer replaces one that another plugin already has.
+- **Tweak**: Saved settings now use longer names (bpttb_) and old values are copied over once, so nothing is lost. Class names of the Default and Terminal themes and of the Terminal and Star Flower parts also start with bpttb-. The old shortcode name no longer replaces one that another plugin already has.
 - **Tweak**: Admin menu and list texts can be translated, the translation template is cleaned up, and the editor and Help & Demos styles drop unused shared styles.
 - **Fix**: The text now shows even when JavaScript is off or fails, and one broken block no longer stops the others.
 - **New**: With reduced motion turned on in the visitor's device, the block shows plain text instead of the typing animation.

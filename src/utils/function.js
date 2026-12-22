@@ -158,7 +158,7 @@ export const themeSwitch = (theme = "default", attributes) =>
         draft["prefixColor"] = "#2BC69C";
         draft["suffixColor"] = "#fff";
         draft["prefixText"] = "We create super ";
-        draft["suffixText"] = " four your business";
+        draft["suffixText"] = " for your business";
         draft["backDelay"] = 1000;
         draft["background"]["color"] =
           "linear-gradient(135deg, #0a0a0f 0%, #141427 100%)";

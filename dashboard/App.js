@@ -1,3 +1,4 @@
+import { __ } from "@wordpress/i18n";
 import { useState } from "react";
 import {
   HashRouter as Router,
@@ -97,9 +98,8 @@ const App = (props) => {
                   {...props}
                   ajaxAction="bpttbSaveUninstallOption"
                   cleanupItems={[
-                    "All Typing Text posts (ShortCode Generator items)",
-                    "Plugin settings and options",
-                    "License activation data",
+                    __("All Typing Text posts (ShortCode Generator items)", "text-typing"),
+                    __("Plugin settings and options", "text-typing")
                   ]}
                 />
               </>

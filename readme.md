@@ -12,12 +12,12 @@ Add animated typing effects to your headings and text directly in the WordPress 
 - **Multiple Typing Lines**: Add unlimited rotating lines, each with its own color.
 - **Typing Controls**: Configure Type Speed, Start Delay, Back Speed, Back Delay, Shuffle, Fade Out Effect, Loop, and Cursor.
 - **Typography Controls**: Customize fonts for the prefix, typing, and suffix text.
+- **Themes**: Default, Terminal, Star Flower, Neon Grid, Aurora Glow, and Cyber Wave.
 - **Shortcode Generator**: Build a saved typing text and reuse it anywhere with a simple shortcode.
 - **Optimized Performance**: Scripts load only when the block is used, keeping pages fast.
 
 ## 💎 Pro Features
 Extend your typing text with **Text Typing Pro**:
-- **Premium Themes**: Terminal, Star Flower, Neon Grid, Aurora Glow, and Cyber Wave.
 - **Custom Colors & Gradients**: Text, cursor, and background with smooth gradient support.
 - **Text Shadow Effects**: Add depth, glow, or emphasis to your text.
 - **Cursor Styling**: Change cursor style, size, and color.

@@ -36,7 +36,8 @@ foreach ( get_plugins() as $bpttb_file => $bpttb_data ) {
 // 1. Delete all 'text-typing' custom post type posts and their meta/revisions.
 $bpttb_post_ids = get_posts( array(
 	'post_type'   => 'text-typing',
-	'post_status' => 'any',
+	// 'any' alone leaves out trashed and auto-draft posts.
+	'post_status' => array_values( get_post_stati() ),
 	'numberposts' => -1,
 	'fields'      => 'ids',
 ) );

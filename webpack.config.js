@@ -81,7 +81,7 @@ const dropProOnlyStyles = {
 // popover, items panel, help tooltip, date picker, video modal, extra pricing and dashboard
 // parts). None of these class names appear in the built scripts or in the PHP files.
 const UNUSED_BPL =
-  /\.(bPlAutoTab|bPlColorPopover|bPlCustomPopover\w*|bPlDashboardButtons|bPlDashboardContainer|bPlDashboardDemosGallery|bPlInspectorInfo|bPlMediaArea|bPlMediaPlaceholder|bPlNowEditing|bPlToolbar|bPlUrlInput|bPlVideoModal\w*|bplItemTitle|bplMediaAreaErrorMessage|closeModal|duplicateItem|fcPlanPro|flex[1-6]|helpTooltip|itemAction|mediaAreaContainer|mediaButton|mediaDelete|mediaImage|mediaPlusBtn\w+|pricingFeatureCheck|pricingLicenseBtn|pricingLicenseSwitcher|pricingMultiPlanFeatures|rateUs|removeItem|CalendarDay\w*|DayPickerNavigation\w*)(?![\w-])/;
+  /\.(bPlAutoTab|bPlColorPopover|bPlCustomPopover\w*|bPlDashboardButtons|bPlDashboardContainer|bPlDashboardDemosGallery|bPlInspectorInfo|bPlMediaArea|bPlMediaPlaceholder|bPlNowEditing|bPlToolbar|bPlUrlInput|bPlVideoModal\w*|bplItemTitle|bplMediaAreaErrorMessage|closeModal|duplicateItem|fcPlanPro|flex[1-6]|helpTooltip|itemAction|mediaAreaContainer|mediaButton|mediaDelete|mediaImage|mediaPlusBtn\w+|pricingFeatureCheck|pricingLicenseBtn|pricingLicenseSwitcher|pricingMultiPlanFeatures|rateUs|removeItem|helpItem|planBadge\.isPro|css-[a-z0-9]+-\w+|bPlButton[^\s,]*\.(?:variant-(?:secondary|danger)|outline|white|size-(?:small|medium))|CalendarDay\w*|DayPickerNavigation\w*)(?![\w-])/;
 const dropUnusedBplStyles = {
   postcssPlugin: "drop-unused-bpl-styles",
   Rule(rule) {
@@ -91,6 +91,15 @@ const dropUnusedBplStyles = {
     } else if (kept.length !== rule.selectors.length) {
       rule.selectors = kept;
     }
+  },
+  // bpl-tools folds the dashboard menu into a hamburger below a 1350px header, even on a
+  // 1440px screen. This header has no upgrade button, so the menu fits down to 920px.
+  AtRule: {
+    container: (atRule) => {
+      if (atRule.params === "(max-width: 1350px)") {
+        atRule.params = "(max-width: 920px)";
+      }
+    },
   },
 };
 

@@ -31,7 +31,6 @@ function bpttb_free_review_config() {
 		// Optional: name of a function that is true for licensed (paying) sites, which are never asked.
 		'is_premium' => '',
 		'slug'    => 'text-typing', // WordPress.org plugin slug.
-		'domain'  => 'text-typing',
 		'option'  => 'bpttb_review_state',
 		'param'   => 'bpttb_review',
 		// The plugin's own Help & Demos page hides every admin notice by design.
