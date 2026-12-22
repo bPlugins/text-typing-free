@@ -349,11 +349,17 @@ class BPTTB_Free_Plugin {
 	function onInit() {
 		$block = register_block_type( __DIR__ . '/build' );
 		$flag  = self::googleFontsFlag();
-		if ( $block && $flag ) {
-			// Only editor screens and pages that load the block scripts get the flag.
-			foreach ( array( $block->editor_script_handles, $block->view_script_handles ) as $handles ) {
-				if ( ! empty( $handles[0] ) ) {
-					wp_add_inline_script( $handles[0], $flag, 'before' );
+		if ( $block ) {
+			// The editor also gets where the setting is, for the note in the Typography control.
+			$editor = $flag;
+			if ( current_user_can( 'manage_options' ) ) {
+				$editor .= 'window.bpttbGoogleFontsUrl=' . wp_json_encode( admin_url( 'edit.php?post_type=text-typing&page=ttb_demo_page#/settings' ) ) . ';';
+			}
+
+			// Only editor screens and pages that load the block scripts get these.
+			foreach ( array( array( $block->editor_script_handles, $editor ), array( $block->view_script_handles, $flag ) ) as list( $handles, $script ) ) {
+				if ( ! empty( $handles[0] ) && $script ) {
+					wp_add_inline_script( $handles[0], $script, 'before' );
 				}
 			}
 		}

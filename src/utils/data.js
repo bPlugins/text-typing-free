@@ -5,6 +5,6 @@ export const pricingUrl =
     ? ttbPricingUrl
     : 'https://bplugins.com/products/text-typing/pricing/';
 
-// Two theme names are common words that other styles may use, so their class gets the plugin prefix.
-const PREFIXED_THEMES = { default: 'bpttb-default', terminal: 'bpttb-terminal' };
+// The plugin styles these two by the prefixed name. The old name stays for users' own CSS.
+const PREFIXED_THEMES = { default: 'bpttb-default default', terminal: 'bpttb-terminal terminal' };
 export const themeClass = (theme) => PREFIXED_THEMES[theme] || theme || '';

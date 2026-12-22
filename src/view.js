@@ -4,6 +4,9 @@ import Style from './Components/Common/Style';
 import StaticText from './Components/Common/StaticText';
 import ThemeSwitch from './Components/Common/ThemeSwitch';
 import './style.scss';
+import { syncGoogleFonts } from './utils/googleFonts';
+
+syncGoogleFonts();
 
 document.addEventListener('DOMContentLoaded', () => {
 	const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -229,8 +229,8 @@ const Starflower = ({ attributes }) => {
         {prefixText && (
           <span className="prefixText" dangerouslySetInnerHTML={{ __html: sanitizeTypedHtml(prefixText) + " " }} />
         )}
-        <span ref={offscreenTextRef} className="bpttb-offscreen-text" />
-        <span ref={textRef} className="bpttb-textAnimate" />
+        <span ref={offscreenTextRef} className="bpttb-offscreen-text offscreen-text" />
+        <span ref={textRef} className="bpttb-textAnimate textAnimate" />
         {suffixText && (
           <span className="suffixText" style={{ marginTop: '5px' }} dangerouslySetInnerHTML={{ __html: " " + sanitizeTypedHtml(suffixText) }} />
         )}

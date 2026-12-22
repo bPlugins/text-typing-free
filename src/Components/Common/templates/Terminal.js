@@ -49,13 +49,13 @@ const Terminal = (props) => {
 
   return (
     <div className={`${prefix} ${themeClass(theme)}`}>
-      <div className="bpttb-terminal-header">
-        <span className="bpttb-dot bpttb-red"></span>
-        <span className="bpttb-dot bpttb-yellow"></span>
-        <span className="bpttb-dot bpttb-green"></span>
-        <span className="bpttb-title">{headerText}</span>
+      <div className="bpttb-terminal-header terminal-header">
+        <span className="bpttb-dot bpttb-red dot red"></span>
+        <span className="bpttb-dot bpttb-yellow dot yellow"></span>
+        <span className="bpttb-dot bpttb-green dot green"></span>
+        <span className="bpttb-title title">{headerText}</span>
       </div>
-      <div className="bpttb-terminal-body">
+      <div className="bpttb-terminal-body terminal-body">
         <span className='prefixText' dangerouslySetInnerHTML={{ __html: sanitizeTypedHtml(prefixText) }} />
         <div className="typingContents">
           <span ref={typingContentsEl}></span>

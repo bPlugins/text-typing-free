@@ -205,6 +205,8 @@ This plugin uses the following third-party libraries:
 
 = 2.2.6 - 2 December 2026 =
 - **Security**: Block style settings are checked before they are written into the page style, so a value that is not a plain colour, size or font cannot break out of its rule.
+- **Fix**: A chosen Google Font loads again once Google Fonts are turned on in the dashboard Settings.
+- **Fix**: Custom CSS written for the older Terminal and Star Flower class names works as before.
 - **Fix**: Google Fonts are no longer announced on every page and admin screen. The setting is only added where the block scripts load, and only when it is on.
 - **Tweak**: Saved settings now use longer names (bpttb_) and old values are copied over once, so nothing is lost. Class names of the Default and Terminal themes and of the Terminal and Star Flower parts start with bpttb- so a theme cannot restyle them. The old shortcode name no longer replaces one that another plugin already has.
 - **Tweak**: Admin menu and list texts can be translated, the translation template is cleaned up, and the editor and Help & Demos styles drop unused shared styles.
