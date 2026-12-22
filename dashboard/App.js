@@ -43,17 +43,16 @@ const App = (props) => {
           <Route
             path="settings"
             element={
-              <>
+              <Settings
+                {...props}
+                ajaxAction="bpttbSaveUninstallOption"
+                cleanupItems={[
+                  __("All Typing Text posts (ShortCode Generator items)", "text-typing"),
+                  __("Plugin settings and options", "text-typing")
+                ]}
+              >
                 <GoogleFontsSetting {...props} ajaxAction="bpttbSaveGoogleFonts" />
-                <Settings
-                  {...props}
-                  ajaxAction="bpttbSaveUninstallOption"
-                  cleanupItems={[
-                    __("All Typing Text posts (ShortCode Generator items)", "text-typing"),
-                    __("Plugin settings and options", "text-typing")
-                  ]}
-                />
-              </>
+              </Settings>
             }
           />
 

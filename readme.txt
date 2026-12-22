@@ -209,6 +209,7 @@ This plugin uses the following third-party libraries:
 - **Tweak**: Removed the Blocks dashboard page, which had nothing to switch off.
 - **Tweak**: Updated the typed.js typing library to 2.1.0.
 - **Tweak**: The Demos page shows each theme with a preview and a short description.
+- **Tweak**: The Google Fonts setting is now a switch inside the Settings page.
 
 = 2.2.6 - 2 December 2026 =
 - **Security**: Block style settings are checked before they are written into the page style, so a value that is not a plain colour, size or font cannot break out of its rule.

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { __ } from "@wordpress/i18n";
+import "./GoogleFontsSetting.scss";
 
 // Opt-in switch for loading Google Fonts. Saved through admin-ajax.
 const GoogleFontsSetting = ({ googleFonts = false, googleFontsNonce, ajaxAction }) => {
@@ -29,16 +30,30 @@ const GoogleFontsSetting = ({ googleFonts = false, googleFontsNonce, ajaxAction 
   };
 
   return (
-    <div style={{ maxWidth: 960, margin: "0 auto 24px", padding: "16px 20px", background: "#fff", border: "1px solid #dcdcde" }}>
-      <label style={{ display: "flex", gap: 10, alignItems: "center", fontWeight: 600 }}>
-        <input type="checkbox" checked={enabled} onChange={onChange} disabled={busy} />
-        {__("Load Google Fonts for typography (sends visitor IP to Google)", "text-typing")}
-      </label>
-      <p style={{ margin: "8px 0 0", color: "#646970" }}>
-        {__("Off by default. When off, a chosen font family still applies and falls back to the system fonts.", "text-typing")}
-        {notice && <strong style={{ marginLeft: 8 }}>{notice}</strong>}
-      </p>
-    </div>
+    <section className="settingsCard fontsCard">
+      <header className="settingsCardHead">
+        <div>
+          <h2>{__("Google Fonts", "text-typing")}</h2>
+          <p>{__("Loads a Google font you pick in the block's typography settings. Visitors' browsers then connect to Google, which sees their IP address. When off, the block uses the visitor's system fonts.", "text-typing")}</p>
+        </div>
+      </header>
+
+      <footer className="settingsCardFoot">
+        <div className="toggleRow">
+          <label className="settingsToggle">
+            <input type="checkbox" checked={enabled} onChange={onChange} disabled={busy} aria-label={__("Load Google Fonts", "text-typing")} />
+            <span className="toggleSlider" />
+          </label>
+
+          <div className="toggleLabel">
+            <strong>{enabled ? __("Google Fonts are ON", "text-typing") : __("Google Fonts are OFF", "text-typing")}</strong>
+            <span>{enabled ? __("Fonts load from Google", "text-typing") : __("System fonts are used", "text-typing")}</span>
+          </div>
+        </div>
+
+        {busy ? <span className="settingsSaving">{__("Saving...", "text-typing")}</span> : notice && <span className="settingsSaving" role="status">{notice}</span>}
+      </footer>
+    </section>
   );
 };
 
