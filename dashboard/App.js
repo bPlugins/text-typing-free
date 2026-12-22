@@ -25,7 +25,7 @@ const App = (props) => {
 
           <Route path="welcome" element={<Welcome {...props} />} />
 
-          <Route path="demos" element={<Demos />} />
+          <Route path="demos" element={<Demos {...props} />} />
 
           <Route
             path="pricing"

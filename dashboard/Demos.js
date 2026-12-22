@@ -1,21 +1,12 @@
-import { __, sprintf } from "@wordpress/i18n";
+import { __ } from "@wordpress/i18n";
 
+import SharedDemos from "../../bpl-tools/Admin/Demos";
 import { themePresets } from "../src/utils/options";
-import "./Demos.scss";
 
 const demoSite = "https://bblockswp.com/demo";
 
-const descriptions = {
-  default: __("Clean typing animation for headings and paragraphs.", "text-typing"),
-  terminal: __("Command line window with a header bar and a block cursor.", "text-typing"),
-  starFlower: __("Dark panel with star shapes around the typing text.", "text-typing"),
-  neonGrid: __("Glowing text over a dark grid, with an optional icon.", "text-typing"),
-  auroraGlow: __("Soft gradient glow behind the text, with an optional icon.", "text-typing"),
-  cyberWave: __("Synthwave look with cyber tones, with an optional icon.", "text-typing"),
-};
-
 // "neonGrid" lives at /typing-text-neon-grid/ on the demo site.
-const demoUrl = (theme) =>
+const themeUrl = (theme) =>
   `${demoSite}/typing-text-${theme.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}/`;
 
 // Blocks of the Pro plugin, each shown alone on the shared demo page.
@@ -45,50 +36,30 @@ const proDemos = [
   ["split-text", __("Split Text", "text-typing")],
 ];
 
-// Cards are plain links, so nothing is loaded from the demo site until one is clicked.
-const Demos = () => (
-  <div className="ttbDemos">
-    <header>
-      <div>
-        <h1>{__("Demos", "text-typing")}</h1>
-        <p>{__("Pick a theme to open its live demo in a new tab.", "text-typing")}</p>
-      </div>
-      <a className="allDemos" href={`${demoSite}/text-typing/`} target="_blank" rel="noopener noreferrer">
-        {__("See all demos", "text-typing")}
-      </a>
-    </header>
-
-    <div className="grid">
-      {themePresets.map(({ value, label, preview }) => (
-        <a key={value} className="demoCard" href={demoUrl(value)} target="_blank" rel="noopener noreferrer">
-          <span className={`preview ${value}`} style={{ background: preview.bg, color: preview.color }} aria-hidden="true">
-            {__("Typing text", "text-typing")}
-          </span>
-          <span className="body">
-            <strong>{label}</strong>
-            <span>{descriptions[value]}</span>
-            <span className="open">
-              {__("Open demo", "text-typing")}
-              <span className="screen-reader-text">
-                {/* translators: %s: Theme name. */}
-                {sprintf(__("of the %s theme", "text-typing"), label)}
-              </span>
-            </span>
-          </span>
-        </a>
-      ))}
-    </div>
-
-    <h2>{__("Pro block demos", "text-typing")}</h2>
-    <p className="proNote">{__("These blocks come with the separate Text Typing Pro plugin.", "text-typing")}</p>
-    <div className="proGrid">
-      {proDemos.map(([slug, title]) => (
-        <a key={slug} href={`${demoSite}/text-typing-block/?block=${slug}#${slug}`} target="_blank" rel="noopener noreferrer">
-          {title}
-        </a>
-      ))}
-    </div>
-  </div>
+const icon = (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M3 5h12v3h-4.5v11h-3V8H3zm11 6h7v2.5h-2.2V19h-2.6v-5.5H14z" />
+  </svg>
 );
+
+const demoInfo = {
+  demos: [
+    {
+      icon,
+      title: __("Themes", "text-typing"),
+      children: themePresets.map(({ value, label }) => ({ title: label, url: themeUrl(value) })),
+    },
+    {
+      icon,
+      title: __("Pro Blocks", "text-typing"),
+      children: proDemos.map(([slug, title]) => ({
+        title,
+        url: `${demoSite}/text-typing-block/?block=${slug}#${slug}`,
+      })),
+    },
+  ],
+};
+
+const Demos = (props) => <SharedDemos {...props} demoInfo={demoInfo} />;
 
 export default Demos;
