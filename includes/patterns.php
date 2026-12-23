@@ -7,9 +7,7 @@
  * people actually came here to build. These patterns are those sections,
  * ready made: insert one, rewrite the words, done.
  *
- * Every pattern turns the icon off. It is on by default and points at an image
- * on a third-party host, so a pattern that left it alone would put an outbound
- * request on the page before the user had chosen anything.
+ * Every pattern turns the icon off, so a new block shows only text.
  *
  * @package text-typing
  */

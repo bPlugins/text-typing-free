@@ -90,6 +90,21 @@ function bpttb_free_inline_tags() {
 	return $allowed;
 }
 
+// Icon addresses: web addresses, relative paths and image data URIs only.
+function bpttb_free_safe_icon_url( $url ) {
+	if ( ! is_string( $url ) ) {
+		return '';
+	}
+	$check = preg_replace( '/[\x00-\x20]/', '', $url );
+	if ( preg_match( '/^([a-z][a-z0-9+.\-]*):/i', $check, $scheme ) ) {
+		$name = strtolower( $scheme[1] );
+		if ( ! in_array( $name, array( 'http', 'https' ), true ) && ! ( 'data' === $name && 0 === stripos( $check, 'data:image/' ) ) ) {
+			return '';
+		}
+	}
+	return $url;
+}
+
 // Static text printed inside the block, so it shows without JavaScript. Escape it with bpttb_free_inline_tags() when printing.
 function bpttb_free_static_text( $attributes ) {
 	$lines = isset( $attributes['typingContents'] ) && is_array( $attributes['typingContents'] ) ? $attributes['typingContents'] : array();
@@ -319,7 +334,7 @@ class BPTTB_Free_Plugin {
 		}
 
 	function enqueueBlockAssets(){
-		wp_register_script( 'typedJS', BPTTB_DIR_URL . 'public/js/typed.min.js', [], '2.1.0', true );
+		wp_register_script( 'typedJS', BPTTB_DIR_URL . 'public/js/typed.min.js', [], '3.0.0', true );
 	}
 
 	function onInit() {
@@ -330,6 +345,7 @@ class BPTTB_Free_Plugin {
 			$editor = $flag;
 			if ( current_user_can( 'manage_options' ) ) {
 				$editor .= 'window.bpttbGoogleFontsUrl=' . wp_json_encode( admin_url( 'edit.php?post_type=text-typing&page=ttb_demo_page#/settings' ) ) . ';';
+				$editor .= 'window.bpttbPricingUrl=' . wp_json_encode( admin_url( 'edit.php?post_type=text-typing&page=ttb_demo_page#/pricing' ) ) . ';';
 			}
 
 			// Only editor screens and pages that load the block scripts get these.
@@ -390,6 +406,7 @@ class BPTTB_Free_Plugin {
 				wp_enqueue_style('bpttb-dashboard-post-css', BPTTB_DIR_URL . 'build/dashboard-post-css.css', [], BPTTB_PLUGIN_VERSION);
 				$post_asset = include BPTTB_DIR_PATH . 'build/dashboard-post-js.asset.php';
 				wp_enqueue_script('bpttb-dashboard-post-js', BPTTB_DIR_URL . 'build/dashboard-post-js.js', $post_asset['dependencies'], $post_asset['version'], true);
+				wp_set_script_translations('bpttb-dashboard-post-js', 'text-typing', BPTTB_DIR_PATH . 'languages');
 			}
 
 			// The dashboard page and the sale page under it (its slug starts with the dashboard slug)

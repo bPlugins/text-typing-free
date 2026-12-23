@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Text Typing - Block 2.2.6\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/text-typing-free\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/text-typing\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T06:34:37+00:00\n"
+"POT-Creation-Date: 2026-12-23T07:01:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: text-typing\n"
@@ -36,231 +36,231 @@ msgid "bPlugins"
 msgstr ""
 
 #: includes/block-category.php:15
-#: index.php:254
-#: index.php:256
-#: index.php:257
-#: index.php:258
+#: index.php:269
+#: index.php:271
+#: index.php:272
+#: index.php:273
 #: build/index.js
 msgid "Text Typing"
 msgstr ""
 
-#: includes/patterns.php:141
+#: includes/patterns.php:139
 msgid "Typing Text & Headlines"
 msgstr ""
 
-#: includes/patterns.php:148
+#: includes/patterns.php:146
 msgid "Agency hero with rotating services"
 msgstr ""
 
-#: includes/patterns.php:149
+#: includes/patterns.php:147
 msgid "A centred hero whose headline cycles through the services you offer, with a short line of copy and two buttons."
 msgstr ""
 
-#: includes/patterns.php:152
+#: includes/patterns.php:150
 msgid "Digital products, built properly."
 msgstr ""
 
-#: includes/patterns.php:156
+#: includes/patterns.php:154
 msgid "We build "
 msgstr ""
 
-#: includes/patterns.php:159
+#: includes/patterns.php:157
 msgid "WordPress plugins"
 msgstr ""
 
-#: includes/patterns.php:163
+#: includes/patterns.php:161
 msgid "design systems"
 msgstr ""
 
-#: includes/patterns.php:167
+#: includes/patterns.php:165
 msgid "Shopify storefronts"
 msgstr ""
 
-#: includes/patterns.php:171
+#: includes/patterns.php:169
 msgid "brand identities"
 msgstr ""
 
-#: includes/patterns.php:186
+#: includes/patterns.php:184
 msgid "A small team that ships. Twelve years of it, mostly for people who had been let down once already."
 msgstr ""
 
-#: includes/patterns.php:188
+#: includes/patterns.php:186
 msgid "See our work"
 msgstr ""
 
-#: includes/patterns.php:188
+#: includes/patterns.php:186
 msgid "Start a project"
 msgstr ""
 
-#: includes/patterns.php:195
+#: includes/patterns.php:193
 msgid "Developer terminal hero"
 msgstr ""
 
-#: includes/patterns.php:196
+#: includes/patterns.php:194
 msgid "A portfolio opener in the Terminal theme, typing out what you are working on as if into a shell."
 msgstr ""
 
-#: includes/patterns.php:199
+#: includes/patterns.php:197
 msgid "Sarah Jenkins — full-stack developer"
 msgstr ""
 
-#: includes/patterns.php:200
+#: includes/patterns.php:198
 msgid "Berlin. Mostly PHP and TypeScript. Occasionally Rust, when nobody is looking."
 msgstr ""
 
-#: includes/patterns.php:209
+#: includes/patterns.php:207
 msgid "building accessible interfaces"
 msgstr ""
 
-#: includes/patterns.php:213
+#: includes/patterns.php:211
 msgid "reviewing pull requests"
 msgstr ""
 
-#: includes/patterns.php:217
+#: includes/patterns.php:215
 msgid "shipping on Fridays anyway"
 msgstr ""
 
-#: includes/patterns.php:236
+#: includes/patterns.php:234
 msgid "SaaS hero with gradient headline"
 msgstr ""
 
-#: includes/patterns.php:237
+#: includes/patterns.php:235
 msgid "A product hero in the Aurora Glow theme, rotating through what the product replaces, with a single call to action."
 msgstr ""
 
-#: includes/patterns.php:240
+#: includes/patterns.php:238
 msgid "Now in open beta"
 msgstr ""
 
-#: includes/patterns.php:241
+#: includes/patterns.php:239
 msgid "Stop stitching five tools together."
 msgstr ""
 
-#: includes/patterns.php:246
+#: includes/patterns.php:244
 msgid "One place for "
 msgstr ""
 
-#: includes/patterns.php:249
+#: includes/patterns.php:247
 msgid "your roadmap"
 msgstr ""
 
-#: includes/patterns.php:253
+#: includes/patterns.php:251
 msgid "your changelog"
 msgstr ""
 
-#: includes/patterns.php:257
+#: includes/patterns.php:255
 msgid "your whole team"
 msgstr ""
 
-#: includes/patterns.php:269
+#: includes/patterns.php:267
 msgid "Start free trial"
 msgstr ""
 
-#: includes/patterns.php:270
+#: includes/patterns.php:268
 msgid "No card. Cancel whenever."
 msgstr ""
 
-#: includes/patterns.php:277
+#: includes/patterns.php:275
 msgid "Coming soon screen"
 msgstr ""
 
-#: includes/patterns.php:278
+#: includes/patterns.php:276
 msgid "A full-width launch screen in the Neon Grid theme, for a site that is not ready yet but wants to collect interest."
 msgstr ""
 
-#: includes/patterns.php:281
+#: includes/patterns.php:279
 msgid "Coming soon"
 msgstr ""
 
-#: includes/patterns.php:289
+#: includes/patterns.php:287
 msgid "Something is being built here."
 msgstr ""
 
-#: includes/patterns.php:293
+#: includes/patterns.php:291
 msgid "It goes live this autumn."
 msgstr ""
 
-#: includes/patterns.php:297
+#: includes/patterns.php:295
 msgid "Leave your email and we will say when."
 msgstr ""
 
-#: includes/patterns.php:310
+#: includes/patterns.php:308
 msgid "Join the waitlist"
 msgstr ""
 
-#: includes/patterns.php:317
+#: includes/patterns.php:315
 msgid "Section heading with rotating focus"
 msgstr ""
 
-#: includes/patterns.php:318
+#: includes/patterns.php:316
 msgid "A smaller typing headline for the middle of a page, where a full hero would be too much."
 msgstr ""
 
-#: includes/patterns.php:324
+#: includes/patterns.php:322
 msgid "Specialists in "
 msgstr ""
 
-#: includes/patterns.php:327
+#: includes/patterns.php:325
 msgid "accessibility"
 msgstr ""
 
-#: includes/patterns.php:331
+#: includes/patterns.php:329
 msgid "performance"
 msgstr ""
 
-#: includes/patterns.php:335
+#: includes/patterns.php:333
 msgid "WordPress at scale"
 msgstr ""
 
-#: includes/patterns.php:350
+#: includes/patterns.php:348
 msgid "Three of us, all senior, all hands on. Nothing gets handed to a junior the week after you sign."
 msgstr ""
 
-#: includes/patterns.php:356
+#: includes/patterns.php:354
 msgid "Call-to-action band"
 msgstr ""
 
-#: includes/patterns.php:357
+#: includes/patterns.php:355
 msgid "A full-width band in the Cyber Wave theme to close a landing page, with one button."
 msgstr ""
 
-#: includes/patterns.php:363
+#: includes/patterns.php:361
 msgid "Ready to "
 msgstr ""
 
-#: includes/patterns.php:366
+#: includes/patterns.php:364
 msgid "see it running?"
 msgstr ""
 
-#: includes/patterns.php:370
+#: includes/patterns.php:368
 msgid "talk it through?"
 msgstr ""
 
-#: includes/patterns.php:374
+#: includes/patterns.php:372
 msgid "get started?"
 msgstr ""
 
-#: includes/patterns.php:390
+#: includes/patterns.php:388
 msgid "Book a demo"
 msgstr ""
 
-#: includes/patterns.php:402
+#: includes/patterns.php:400
 msgid "typing"
 msgstr ""
 
-#: includes/patterns.php:403
+#: includes/patterns.php:401
 msgid "typing text"
 msgstr ""
 
-#: includes/patterns.php:404
+#: includes/patterns.php:402
 msgid "text typing"
 msgstr ""
 
-#: includes/patterns.php:405
+#: includes/patterns.php:403
 msgid "headlines"
 msgstr ""
 
-#: includes/patterns.php:406
+#: includes/patterns.php:404
 msgid "animated text"
 msgstr ""
 
@@ -314,64 +314,64 @@ msgstr ""
 msgid "Text Typing - Block was turned off because its Pro version is active and already includes all of its features."
 msgstr ""
 
-#: index.php:186
+#: index.php:201
 msgid "ShortCode"
 msgstr ""
 
-#: index.php:187
+#: index.php:202
 msgid "Date"
 msgstr ""
 
-#: index.php:197
+#: index.php:212
 #: build/index.js
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: index.php:259
+#: index.php:274
 #: build/dashboard.js
 msgid "ShortCode Generator"
 msgstr ""
 
-#: index.php:260
-#: index.php:261
+#: index.php:275
+#: index.php:276
 msgid "Add New ShortCode"
 msgstr ""
 
-#: index.php:262
+#: index.php:277
 msgid "Edit Animated"
 msgstr ""
 
-#: index.php:263
+#: index.php:278
 msgid "There is no please add one"
 msgstr ""
 
-#: index.php:264
+#: index.php:279
 msgid "Published"
 msgstr ""
 
-#: index.php:265
+#: index.php:280
 msgid "Updated"
 msgstr ""
 
-#: index.php:282
-#: index.php:303
+#: index.php:297
+#: index.php:318
 msgid "Invalid security token."
 msgstr ""
 
-#: index.php:286
-#: index.php:307
+#: index.php:301
+#: index.php:322
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: index.php:295
+#: index.php:310
 msgid "Setting saved successfully."
 msgstr ""
 
-#: index.php:359
+#: index.php:375
 msgid "Help & Demo"
 msgstr ""
 
-#: index.php:360
+#: index.php:376
 msgid "Help & Demos"
 msgstr ""
 

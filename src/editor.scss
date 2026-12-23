@@ -2,7 +2,7 @@ $primaryColor: #4527a4;
 
 // Sidebar tabs. Newer WordPress turns the tab text near black and draws a small
 // round grey box on hover. Keep the brand blue and tint the whole tab instead.
-.ttbInspector.bPlTabPanel > .components-tab-panel__tabs .components-tab-panel__tabs-item {
+.bpttbInspector.bPlTabPanel > .components-tab-panel__tabs .components-tab-panel__tabs-item {
   &:not(:disabled) {
     color: #146ef5;
   }

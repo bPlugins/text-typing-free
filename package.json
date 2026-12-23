@@ -24,7 +24,7 @@
   },
   "dependencies": {
     "immer": "^11.2.16",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
     "@wordpress/block-editor": "^14.21.0",

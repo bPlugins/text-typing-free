@@ -9,9 +9,11 @@ window.bpttbCopyShortcode = function (postID) {
   copyText.setSelectionRange(0, 99999); // For mobile devices
 
   // Copy the text inside the text field
-  document.execCommand("copy");
+  var copied = document.execCommand("copy");
 
-  // Optional: Provide feedback to the user, e.g., change the tooltip text
+  // Tell the user it worked
   var tooltip = document.querySelector('#bpttb-admin-shortcode-' + postID + ' .bpttb-tooltip');
-  tooltip.innerHTML = __("Copied Successfully!", "text-typing");
+  if (copied && tooltip) {
+    tooltip.textContent = __("Copied Successfully!", "text-typing");
+  }
 }

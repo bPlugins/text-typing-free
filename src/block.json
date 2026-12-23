@@ -8,10 +8,6 @@
   "keywords": ["typing text", "typing effect", "typed js", "text animation", "typewriter", "animated text", "typing animation", "headline", "rotating text"],
   "textdomain": "text-typing",
   "attributes": {
-    "align": {
-      "type": "string",
-      "default": ""
-    },
     "effects": {
       "type": "object",
       "default": {
@@ -270,8 +266,6 @@
   "editorScript": [
     "file:./index.js",
     "typedJS",
-    "wp-api",
-    "wp-api-request",
     "wp-block-editor"
   ],
   "editorStyle": "file:./index.css",

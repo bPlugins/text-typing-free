@@ -5,6 +5,7 @@ import StaticText from './Components/Common/StaticText';
 import ThemeSwitch from './Components/Common/ThemeSwitch';
 import './style.scss';
 import { syncGoogleFonts } from './utils/googleFonts';
+import { safeAttributes } from './utils/safeAttributes';
 
 syncGoogleFonts();
 
@@ -19,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		// One broken block must not stop the others.
 		try {
-			const attributes = JSON.parse(typingEl.dataset.attributes);
+			const attributes = safeAttributes(JSON.parse(typingEl.dataset.attributes));
 
 			createRoot(typingEl).render(<>
 				<Style attributes={attributes} id={typingEl.id} />

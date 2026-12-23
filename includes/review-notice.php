@@ -33,7 +33,7 @@ function bpttb_free_review_config() {
 		'slug'    => 'text-typing', // WordPress.org plugin slug.
 		'option'  => 'bpttb_review_state',
 		'param'   => 'bpttb_review',
-		// The plugin's own Help & Demos page hides every admin notice by design.
+		// Only the Plugins screen and the text typing list.
 		'screens' => array( 'plugins', 'edit-text-typing' ),
 		'delay'   => 7 * DAY_IN_SECONDS,
 		'snooze'  => 30 * DAY_IN_SECONDS,

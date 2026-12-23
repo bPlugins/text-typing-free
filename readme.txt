@@ -184,10 +184,10 @@ They make no requests on their own: the plans and features on the Pricing pages 
 
 This plugin uses the following third-party libraries:
 
-* [typed.js](https://github.com/mattboldt/typed.js) 2.1.0 - MIT License (bundled at `public/js/typed.min.js`, powers the typing animation)
+* [typed.js](https://github.com/mattboldt/typed.js) 3.0.0 - GPL-3.0-or-later (bundled at `public/js/typed.min.js`, powers the typing animation)
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens)
-* [Twemoji](https://github.com/jdecked/twemoji) graphics - CC-BY 4.0, by Twitter/X and contributors (the tree, rocket and chart icons of the Neon Grid, Aurora Glow and Cyber Wave themes, bundled in `src/utils/defaultIcons.js`)
-* [React Router](https://github.com/remix-run/react-router) 7.18.7 - MIT License (compiled into the Help & Demos page script).
+* [Twemoji](https://github.com/jdecked/twemoji) graphics - CC-BY 4.0, by Twitter/X and contributors (the tree, rocket and chart icons of the Neon Grid, Aurora Glow and Cyber Wave themes, built into the plugin scripts)
+* [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
 * [Immer](https://github.com/immerjs/immer) 11.2.16 - MIT License (compiled into the block editor script).
 
 = bpl-tools =
@@ -214,7 +214,13 @@ This plugin uses the following third-party libraries:
 - **Tweak**: Updated the Immer library to 11.2.16.
 - **Fix**: The Help link in the editor opens the documentation for this block.
 - **Tweak**: Removed the Blocks dashboard page, which had nothing to switch off.
-- **Tweak**: Updated the typed.js typing library to 2.1.0.
+- **Fix**: Theme styles now apply only inside the typing block, so they cannot change other parts of the page.
+- **Fix**: A block saved with a wrong value type no longer stops the block from loading.
+- **Fix**: The icon address accepts only web addresses, relative paths and image data.
+- **Fix**: The width set for tablet and mobile now works in the Default and Neon Grid themes.
+- **Fix**: Typing Text Color shows only in Star Flower, the one theme it applies to.
+- **Fix**: The block no longer fails in the Widgets editor, and the theme picker sits in a proper toolbar group.
+- **Tweak**: Updated the typed.js typing library to 3.0.0 and React Router to 7.18.8.
 - **Tweak**: The Demos page has a card for every theme and Pro block demo, each with its own icon, plus search and filter.
 - **Tweak**: The Google Fonts setting is now a switch inside the Settings page.
 
@@ -257,7 +263,7 @@ This plugin uses the following third-party libraries:
 
 
 **Other changes:**
-- **Update**: Rebuilt as a fully free edition - removed all locked/premium features so the free plugin is completely functional, per WordPress.org directory guidelines.
+- **Update**: Rebuilt as a fully free edition - every feature is now free so the free plugin is completely functional, per WordPress.org directory guidelines.
 - **New**: Manage which blocks appear in the inserter from the dashboard Blocks page.
 - **Security**: Hardened shortcode output escaping and input sanitization.
 - **Update**: Documented the build process and bundled third-party libraries in the readme.

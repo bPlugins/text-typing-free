@@ -2,6 +2,11 @@
 if ( !defined( 'ABSPATH' ) ) { exit; }
 
 $bpttb_id = wp_unique_id( 'ttbTextTyping-' );
+
+// The icon address goes to the browser, so only safe schemes pass.
+if ( isset( $attributes['iconList']['uploadIconUrl'] ) ) {
+	$attributes['iconList']['uploadIconUrl'] = bpttb_free_safe_icon_url( $attributes['iconList']['uploadIconUrl'] );
+}
 ?>
 
 <div

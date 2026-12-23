@@ -1,4 +1,4 @@
-.cyberWave {
+.wp-block-ttb-text-typing .cyberWave {
   position: relative;
   color: #fff;
   padding: 40px;
@@ -7,28 +7,7 @@
   margin: 0 auto;
   box-sizing: border-box;
 }
-
-/* animated gradient overlay */
-/* .cyberWave::before {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  animation: ttbRotateBg 12s linear infinite;
-  opacity: 0.08;
-  pointer-events: none;
-} */
-
-@keyframes ttbRotateBg {
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-/* Scanline effect */
-.cyberWave::after {
+.wp-block-ttb-text-typing .cyberWave::after {
   content: "";
   position: absolute;
   top: 0;
@@ -41,10 +20,10 @@
       transparent 2px,
       transparent 4px);
   pointer-events: none;
-  animation: ttbFlicker 4s infinite;
+  animation: bpttbFlicker 4s infinite;
 }
 
-@keyframes ttbFlicker {
+@keyframes bpttbFlicker {
 
   0%,
   19%,
@@ -64,42 +43,33 @@
   }
 }
 
-.cyberWave-icon img {
+.wp-block-ttb-text-typing .cyberWave-icon img {
   width: 70px;
   height: 70px;
   margin-bottom: 15px;
   filter: drop-shadow(0 0 12px #0ff) drop-shadow(0 0 25px #ff00ff);
-  animation: ttbPulseIcon 2s infinite alternate;
+  animation: bpttbPulseIcon 2s infinite alternate;
 }
 
-@keyframes ttbPulseIcon {
+@keyframes bpttbPulseIcon {
   from {
     transform: scale(1);
-    /* filter: drop-shadow(0 0 8px #0ff) drop-shadow(0 0 15px #ff00ff); */
   }
 
   to {
     transform: scale(1.15);
-    /* filter: drop-shadow(0 0 15px #0ff) drop-shadow(0 0 30px #ff00ff); */
   }
 }
 
-/* .cyberWave-prefix,
-.cyberWave-suffix {
-  text-shadow: 0 0 5px #00ffff, 0 0 10px #ff00ff;
-} */
-
-.cyberWave-typing {
+.wp-block-ttb-text-typing .cyberWave-typing {
   font-size: 30px;
   font-weight: bold;
   min-height: 45px;
   position: relative;
-  animation: ttbGradientMove 4s linear infinite;
+  animation: bpttbGradientMove 4s linear infinite;
   text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
 }
-
-/* moving gradient text */
-@keyframes ttbGradientMove {
+@keyframes bpttbGradientMove {
   0% {
     background-position: 0% 50%;
   }
@@ -108,10 +78,8 @@
     background-position: 100% 50%;
   }
 }
-
-/* cyberpunk glitch effect */
-.cyberWave-typing span::before,
-.cyberWave-typing span::after {
+.wp-block-ttb-text-typing .cyberWave-typing span::before,
+.wp-block-ttb-text-typing .cyberWave-typing span::after {
   content: attr(data-text);
   position: absolute;
   left: 0;
@@ -120,19 +88,17 @@
   clip: rect(0, 900px, 0, 0);
 }
 
-.cyberWave-typing span::before {
-  animation: ttbGlitchTop 2.5s infinite linear alternate-reverse;
+.wp-block-ttb-text-typing .cyberWave-typing span::before {
+  animation: bpttbGlitchTop 2.5s infinite linear alternate-reverse;
   color: #ff00ff;
-  /* text-shadow: 2px 2px #00ffff; */
 }
 
-.cyberWave-typing span::after {
-  animation: ttbGlitchBottom 3s infinite linear alternate-reverse;
+.wp-block-ttb-text-typing .cyberWave-typing span::after {
+  animation: bpttbGlitchBottom 3s infinite linear alternate-reverse;
   color: #00ffff;
-  /* text-shadow: -2px -2px #ff00ff; */
 }
 
-@keyframes ttbGlitchTop {
+@keyframes bpttbGlitchTop {
   0% {
     clip: rect(0, 9999px, 0, 0);
   }
@@ -154,7 +120,7 @@
   }
 }
 
-@keyframes ttbGlitchBottom {
+@keyframes bpttbGlitchBottom {
   0% {
     clip: rect(0, 9999px, 0, 0);
   }

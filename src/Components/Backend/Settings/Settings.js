@@ -13,6 +13,7 @@ import {
   TabPanel,
   TextControl,
   ToggleControl,
+  ToolbarGroup,
   Tooltip,
   __experimentalUnitControl as UnitControl,
 } from "@wordpress/components";
@@ -97,7 +98,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
     <>
       <InspectorControls>
         <TabPanel
-          className="bPlTabPanel ttbInspector"
+          className="bPlTabPanel bpttbInspector"
           activeClass="activeTab"
           tabs={generalStyleTabs}
           onSelect={tabController}>
@@ -291,7 +292,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                       </>
                     )}
 
-                    {isRandomColor === false && (
+                    {theme === "starFlower" && isRandomColor === false && (
                       <>
                         <ColorControl
                           className="mt0"
@@ -729,23 +730,24 @@ const Settings = ({ attributes, setAttributes, device }) => {
           onChange={(val) => setAttributes({ textAlign: val })}
         />
 
-        <ThemeSwitcher
-          themes={themePresets}
-          value={theme}
-          visibleCount={4}
-          buttonLabel={__("More Themes", "text-typing")}
-          onChange={(val) =>
-            setAttributes(themeSwitch(val, attributes))
-          }></ThemeSwitcher>
+        <ToolbarGroup>
+          <ThemeSwitcher
+            themes={themePresets}
+            value={theme}
+            visibleCount={4}
+            buttonLabel={__("More Themes", "text-typing")}
+            onChange={(val) =>
+              setAttributes(themeSwitch(val, attributes))
+            }></ThemeSwitcher>
+        </ToolbarGroup>
       </BlockControls>
     </>
   );
 };
 
 export default withSelect((select) => {
-  const { getDeviceType } = select("core/editor");
-
+  // The Widgets screen has no core/editor store.
   return {
-    device: getDeviceType()?.toLowerCase(),
+    device: select("core/editor")?.getDeviceType?.()?.toLowerCase(),
   };
 })(Settings);

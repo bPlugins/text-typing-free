@@ -22,7 +22,6 @@ function bpttb_free_option_map() {
 	return array(
 		'bpttb_delete_data_on_uninstall' => 'ttb_delete_data_on_uninstall',
 		'bpttb_google_fonts'             => 'ttb_google_fonts',
-		'bpttb_disabled_blocks'          => 'ttbDisabledBlocks',
 		'bpttb_review_state'             => 'ttb_review_state',
 		'bpttb_redirected_once'          => 'ttb_redirected_once',
 	);

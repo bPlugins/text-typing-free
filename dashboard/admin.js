@@ -1,8 +1,6 @@
 import { createRoot } from 'react-dom/client';
 
 
-// Decodes "&amp;" in the feature names the sale page reads from the product API
-
 import '../../bpl-tools/Admin/style.scss';
 import App from './App';
 import { dashboardInfo } from './utils/data';

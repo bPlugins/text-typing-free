@@ -45,7 +45,7 @@ const icon = (
 
 // Each theme card icon takes the colors of its theme.
 const themeColors = themePresets
-  .map(({ value, preview }) => `.ttbDemos .card[href="${themeUrl(value)}"] .cardIcon{background:${preview.bg};color:${preview.color}}`)
+  .map(({ value, preview }) => `.bpttbDemos .card[href="${themeUrl(value)}"] .cardIcon{background:${preview.bg};color:${preview.color}}`)
   .join("");
 
 const demoInfo = {
@@ -67,7 +67,7 @@ const demoInfo = {
 };
 
 const Demos = (props) => (
-  <div className="ttbDemos">
+  <div className="bpttbDemos">
     <style>{themeColors}</style>
     <SharedDemos {...props} demoInfo={demoInfo} />
   </div>

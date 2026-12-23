@@ -164,5 +164,13 @@ const out = entries.map((entry) => {
 	}
 	return kept.join('\n');
 });
-fs.writeFileSync(pot, out.filter((e) => e !== null).join('\n\n'));
+// The plugin's slug is the text domain; bugs go to its support forum.
+const bugsUrl = 'https://wordpress.org/support/plugin/' + name;
+fs.writeFileSync(
+	pot,
+	out
+		.filter((e) => e !== null)
+		.join('\n\n')
+		.replace(/(Report-Msgid-Bugs-To: )[^\\\n]+/, '$1' + bugsUrl)
+);
 console.log('make-pot.js: ' + matched + ' strings tied to build files, ' + fallback + ' without a build reference, ' + dropped + ' dead strings dropped');

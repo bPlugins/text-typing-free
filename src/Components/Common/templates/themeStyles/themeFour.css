@@ -1,4 +1,4 @@
-.auroraGlow {
+.wp-block-ttb-text-typing .auroraGlow {
   padding: 50px;
   margin: 0 auto;
   position: relative;
@@ -6,19 +6,17 @@
   color: #fff;
   box-sizing: border-box;
 }
-
-/* Moving gradient holographic stripes */
-.auroraGlow::before {
+.wp-block-ttb-text-typing .auroraGlow::before {
   content: "";
   position: absolute;
   top: -50%;
   left: -50%;
   width: 200%;
   height: 200%;
-  animation: ttbMoveStripes 12s linear infinite;
+  animation: bpttbMoveStripes 12s linear infinite;
 }
 
-@keyframes ttbMoveStripes {
+@keyframes bpttbMoveStripes {
   0% {
     transform: translate(0, 0);
   }
@@ -28,31 +26,31 @@
   }
 }
 
-.auroraGlow-frame {
+.wp-block-ttb-text-typing .auroraGlow-frame {
   position: relative;
   z-index: 2;
   border-radius: 16px;
   padding: 30px;
 }
 
-.auroraGlow-icon img {
+.wp-block-ttb-text-typing .auroraGlow-icon img {
   margin-bottom: 10px;
 }
 
-.auroraGlow-prefix {
+.wp-block-ttb-text-typing .auroraGlow-prefix {
   margin-bottom: 12px;
 }
 
-.auroraGlow-typing {
+.wp-block-ttb-text-typing .auroraGlow-typing {
   letter-spacing: 2px;
   color: transparent;
   background: linear-gradient(90deg, #ff00ff, #00ffff, #00ff6a, #ffae00);
   -webkit-background-clip: text;
   background-clip: text;
-  animation: ttbGlowText 3s infinite linear;
+  animation: bpttbGlowText 3s infinite linear;
 }
 
-@keyframes ttbGlowText {
+@keyframes bpttbGlowText {
   0% {
     text-shadow: 0 0 10px #ff00ff, 0 0 20px #00ffff, 0 0 40px #ff00ff;
   }
@@ -66,19 +64,17 @@
   }
 }
 
-.auroraGlow-suffix {
+.wp-block-ttb-text-typing .auroraGlow-suffix {
   margin-top: 8px;
   opacity: 0.9;
 }
-
-/* Custom glowing cursor */
-.auroraGlow .typed-cursor {
+.wp-block-ttb-text-typing .auroraGlow .typed-cursor {
   font-weight: 100;
   color: #0ff;
-  animation: ttbPulseGlow 1s infinite;
+  animation: bpttbPulseGlow 1s infinite;
 }
 
-@keyframes ttbPulseGlow {
+@keyframes bpttbPulseGlow {
 
   0%,
   100% {

@@ -29,6 +29,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The shared bpl-tools folder sits next to the plugin and is compiled into the build.
+      - uses: actions/checkout@v4
+        with:
+          repository: bPlugins/bpl-tools
+          ref: v3.1.2
+          path: bpl-tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build the plugin
+        run: |
+          mv bpl-tools ../bpl-tools
+          (cd ../bpl-tools && npm install)
+          npm ci
+          npm run build
       - uses: wordpress/plugin-check-action@v1
         with:
           slug: text-typing

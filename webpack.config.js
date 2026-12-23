@@ -26,6 +26,8 @@ const dropGoogleFontImports = {
 // core editor: the .mt10 / .gap0 style spacing classes, a full-width block rule, a dashicon
 // rule and a rule on the core editor canvas. Here they are limited to this plugin's own panels
 // and blocks, and the canvas rule is dropped (bpl-tools is untouched).
+// Spacing helpers that no bpl-tools component or plugin file uses.
+const UNUSED_UTILS = /^\.(?:gap(?:0|3|5|10|15|20|35)|mt(?:3|30|35)|mb(?:3|20|30|35)|ml(?:0|3|10|15|20|30|35)|mr(?:0|3|5|10|15|20|30|35))$/;
 const OWN_PANELS = ":is(.block-editor-block-inspector, .components-popover, .components-modal__frame)";
 const scopeBplToolsStyles = {
   postcssPlugin: "scope-bpl-tools-styles",
@@ -40,6 +42,9 @@ const scopeBplToolsStyles = {
       }
       const selectors = node.selectors.map((selector) => {
         if (selector === ".edit-post-visual-editor .editor-styles-wrapper") {
+          return null;
+        }
+        if (UNUSED_UTILS.test(selector)) {
           return null;
         }
         if (/^\.(gap|mt|mb|ml|mr)\d+$/.test(selector)) {
@@ -95,6 +100,12 @@ const dropUnusedBplStyles = {
   // bpl-tools folds the dashboard menu into a hamburger below a 1350px header, even on a
   // 1440px screen. This header has no upgrade button, so the menu fits down to 920px.
   AtRule: {
+    // The video modal animations have no markup in this plugin.
+    keyframes: (atRule) => {
+      if (/^bPlVideo(FadeIn|Pop)$/.test(atRule.params)) {
+        atRule.remove();
+      }
+    },
     container: (atRule) => {
       if (atRule.params === "(max-width: 1350px)") {
         atRule.params = "(max-width: 920px)";

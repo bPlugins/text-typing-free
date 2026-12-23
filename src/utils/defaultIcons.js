@@ -22,7 +22,16 @@ const legacy = {
   "b5g7bpgk/Adobe-Express-file.png": chartIcon,
 };
 
+// Only web addresses, relative paths and image data URIs are used. Other schemes are dropped.
+const safeIconUrl = (url) => {
+  const scheme = Array.from(url).filter((char) => char.charCodeAt(0) > 32).join("").match(/^([a-z][a-z0-9+.-]*):/i);
+  if (!scheme) return url;
+  const name = scheme[1].toLowerCase();
+  const isImageData = name === "data" && /^\s*data:image\//i.test(url);
+  return name === "http" || name === "https" || isImageData ? url : undefined;
+};
+
 export const iconSrc = (url = "") => {
   const key = Object.keys(legacy).find((path) => url.endsWith(path));
-  return key ? legacy[key] : url;
+  return key ? legacy[key] : safeIconUrl(String(url));
 };

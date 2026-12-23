@@ -15,10 +15,10 @@ const CopyShortcode = ({ shortcode }) => {
 
     const done = () => {
       if (tooltip.current) {
-        tooltip.current.innerHTML = __("Copied Successfully!", "text-typing");
+        tooltip.current.textContent = __("Copied Successfully!", "text-typing");
         setTimeout(() => {
           if (tooltip.current) {
-            tooltip.current.innerHTML = __("Copy To Clipboard", "text-typing");
+            tooltip.current.textContent = __("Copy To Clipboard", "text-typing");
           }
         }, 1500);
       }
@@ -30,16 +30,17 @@ const CopyShortcode = ({ shortcode }) => {
         .then(done)
         .catch(() => {});
     } else {
-      document.execCommand("copy");
-      done();
+      if (document.execCommand("copy")) {
+        done();
+      }
     }
   };
 
   return (
-    <div className="ttb-shortcode-bar">
-      <div className="ttb-shortcode-input-group">
+    <div className="bpttb-shortcode-bar">
+      <div className="bpttb-shortcode-input-group">
         <input ref={inputRef} readOnly value={shortcode} />
-        <button type="button" onClick={handleCopy} className="ttb-copy-button">
+        <button type="button" onClick={handleCopy} className="bpttb-copy-button">
           <svg
             width="18"
             height="18"
@@ -52,12 +53,12 @@ const CopyShortcode = ({ shortcode }) => {
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
-          <span ref={tooltip} className="ttb-tooltip">
+          <span ref={tooltip} className="bpttb-tooltip">
             {__("Copy To Clipboard", "text-typing")}
           </span>
         </button>
       </div>
-      <span className="ttb-shortcode-label">
+      <span className="bpttb-shortcode-label">
         {__("Copy the shortcode and use it anywhere.", "text-typing")}
       </span>
     </div>

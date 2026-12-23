@@ -204,6 +204,13 @@ export const welcomeInfo = (adminUrl = "") => ({
         "<strong>Fix:</strong> The Delete data on uninstall switch returns a proper error when the security check fails.",
         "<strong>Fix:</strong> The shortcode generator no longer adds public page addresses for its posts.",
         "<strong>Tweak:</strong> More dashboard and editor texts use the plugin's own translation files, and the language template is up to date.",
+        "<strong>Fix:</strong> Theme styles now apply only inside the typing block, so they cannot change other parts of the page.",
+        "<strong>Fix:</strong> A block saved with a wrong value type no longer stops the block from loading.",
+        "<strong>Fix:</strong> The icon address accepts only web addresses, relative paths and image data.",
+        "<strong>Fix:</strong> The width set for tablet and mobile now works in the Default and Neon Grid themes.",
+        "<strong>Fix:</strong> Typing Text Color shows only in Star Flower, the one theme it applies to.",
+        "<strong>Fix:</strong> The block no longer fails in the Widgets editor, and the theme picker sits in a proper toolbar group.",
+        "<strong>Tweak:</strong> Updated the typed.js typing library to 3.0.0 and React Router to 7.18.8.",
       ],
     },
     {
