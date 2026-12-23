@@ -24,10 +24,14 @@ const REPLACEMENTS = {
 	"href='#pricing'": "href='#/pricing'",
 };
 
+// bpl-tools calls __( 'text' ) without a text domain. Give each one this plugin's domain so the
+// strings are translatable from the plugin's own language files.
+const DOMAIN = /\b(__|_x|_n)\(\s*((['"])(?:\\.|(?!\3)[^\\])*\3)\s*\)/g;
+
 module.exports = function wordingLoader(source) {
 	let out = source;
 	for (const [from, to] of Object.entries(REPLACEMENTS)) {
 		out = out.split(from).join(to);
 	}
-	return out;
+	return out.replace(DOMAIN, (all, fn, text) => (fn === '__' ? `__(${text}, 'text-typing')` : all));
 };

@@ -64,7 +64,7 @@ const scopeBplToolsStyles = {
 
 // Pro badge, upgrade button and sale styles from bpl-tools have no markup in
 // the free plugin, so they are left out of the CSS.
-const PRO_ONLY = /\.planBadge\.isPro|\.bPlButton\.upgrade|\.onSale/;
+const PRO_ONLY = /\.planBadge\.isPro|\.bPlButton\.upgrade|\.onSale|\.(pricingSave|pricingCycle|fcSave|fcCycle)(?![\w-])/;
 const dropProOnlyStyles = {
   postcssPlugin: "drop-pro-only-styles",
   Rule(rule) {

@@ -1,4 +1,4 @@
-import Welcome from "../../../bpl-tools/Admin/Welcome";
+import Welcome from "../../../bpl-tools/Admin/Welcome/Free";
 
 import { welcomeInfo } from "../utils/data";
 

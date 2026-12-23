@@ -31,7 +31,7 @@ import {
   BorderControl,
   SpaceControl,
 } from "../../../../../bpl-tools/Components/Deprecated";
-import AdvertiseCard from "../../../../../bpl-tools/ProControls/AdvertiseCard";
+import UpgradeCard from "./UpgradeCard";
 import {
   tabController,
   updateData,
@@ -720,7 +720,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
           )}
         </TabPanel>
 
-        <AdvertiseCard planLink={pricingUrl} />
+        <UpgradeCard planLink={pricingUrl} />
       </InspectorControls>
 
       <BlockControls>

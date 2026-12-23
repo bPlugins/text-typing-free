@@ -15,7 +15,7 @@ class Pricing {
 
     function __construct() {
         add_action( 'admin_menu', [ $this, 'addMenu' ], 20 );
-        add_action( 'admin_head', [ $this, 'menuStyle' ] );
+        add_action( 'admin_enqueue_scripts', [ $this, 'menuStyle' ] );
     }
 
     function addMenu() {
@@ -23,16 +23,14 @@ class Pricing {
         add_submenu_page(
             self::PARENT_SLUG,
             __( 'Upgrade', 'text-typing' ),
-            '<span class="ttb-upgrade-menu">' . esc_html__( 'Upgrade', 'text-typing' ) . '&nbsp;&nbsp;&#x27A4;</span>',
+            '<span class="bpttb-upgrade-menu">' . esc_html__( 'Upgrade', 'text-typing' ) . '&nbsp;&nbsp;&#x27A4;</span>',
             'manage_options',
             self::PRICING_URL
         );
     }
 
     /** Yellow-green for the "Upgrade" link. */
-    function menuStyle() { ?>
-        <style>
-            #adminmenu .ttb-upgrade-menu { color: greenyellow; }
-        </style>
-    <?php }
+    function menuStyle() {
+        wp_add_inline_style( 'admin-menu', '#adminmenu .bpttb-upgrade-menu{color:greenyellow;}' );
+    }
 }

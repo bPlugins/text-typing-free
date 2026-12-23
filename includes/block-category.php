@@ -10,10 +10,10 @@ add_filter( 'block_categories_all', function ( $categories ) {
 			return $categories;
 		}
 	}
-	array_unshift( $categories, [
+	$categories[] = [
 		'slug'  => 'texttyping',
 		'title' => __( 'Text Typing', 'text-typing' ),
 		'icon'  => 'categories-icon dashicons dashicons-editor-textcolor',
-	] );
+	];
 	return $categories;
 } );

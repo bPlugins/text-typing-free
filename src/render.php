@@ -8,8 +8,7 @@ $bpttb_id = wp_unique_id( 'ttbTextTyping-' );
 	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
 	<?php echo get_block_wrapper_attributes(); ?>
 	id='<?php echo esc_attr( $bpttb_id ); ?>'
-	data-attributes='<?php echo bpttb_free_json_attr( $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- double-encoded by bpttb_free_json_attr(). ?>'
+	data-attributes='<?php echo esc_attr( wp_json_encode( $attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
 >
-	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- cleaned by wp_kses() in bpttb_free_static_text().
-	echo bpttb_free_static_text( $attributes ); ?>
+	<?php echo wp_kses( bpttb_free_static_text( $attributes ), bpttb_free_inline_tags() ); ?>
 </div>

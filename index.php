@@ -81,12 +81,17 @@ require_once BPTTB_DIR_PATH . 'includes/review-notice.php';
 require_once BPTTB_DIR_PATH . 'includes/Pricing.php';
 new BPTTB\Pricing();
 
-// Static text printed inside the block, so it shows without JavaScript.
-function bpttb_free_static_text( $attributes ) {
+// Inline tags allowed in the static text.
+function bpttb_free_inline_tags() {
 	$allowed = array();
 	foreach ( array( 'b', 'strong', 'i', 'em', 'u', 's', 'strike', 'del', 'mark', 'small', 'sub', 'sup', 'br', 'span' ) as $tag ) {
 		$allowed[ $tag ] = array();
 	}
+	return $allowed;
+}
+
+// Static text printed inside the block, so it shows without JavaScript. Escape it with bpttb_free_inline_tags() when printing.
+function bpttb_free_static_text( $attributes ) {
 	$lines = isset( $attributes['typingContents'] ) && is_array( $attributes['typingContents'] ) ? $attributes['typingContents'] : array();
 	$first = isset( $lines[0]['text'] ) && is_string( $lines[0]['text'] ) ? $lines[0]['text'] : '';
 	$parts = array(
@@ -95,12 +100,7 @@ function bpttb_free_static_text( $attributes ) {
 		isset( $attributes['suffixText'] ) && is_string( $attributes['suffixText'] ) ? $attributes['suffixText'] : '',
 	);
 	$parts = array_filter( array_map( 'trim', $parts ), 'strlen' );
-	return wp_kses( implode( ' ', $parts ), $allowed );
-}
-
-
-function bpttb_free_json_attr( $data ) {
-	return htmlspecialchars( (string) wp_json_encode( $data ), ENT_QUOTES, 'UTF-8', true );
+	return implode( ' ', $parts );
 }
 
 
@@ -111,7 +111,7 @@ class BPTTB_Free_Plugin {
 
 		// sub menu function hooks
 		add_action('admin_menu', [$this, 'addSubmenu']);
-		add_action('admin_head', [$this, 'highlightHelpDemoMenu']);
+		add_action('admin_enqueue_scripts', [$this, 'highlightHelpDemoMenu']);
 		add_action('admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
 
 		// dashboard settings: delete data on uninstall
@@ -267,6 +267,8 @@ class BPTTB_Free_Plugin {
 					'public' => false,
 					'show_ui' => true,
 					'show_in_rest' => true,
+					'rewrite' => false,
+					'query_var' => false,
 					'menu_icon' =>  'data:image/svg+xml;base64,' . base64_encode($menuIcon),
 					'template' => [['ttb/text-typing']],
 				)
@@ -277,14 +279,15 @@ class BPTTB_Free_Plugin {
 		function ttbSaveUninstallOption() {
 			$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : null;
 			if ( ! wp_verify_nonce( $nonce, 'bpttb_uninstall' ) ) {
-				wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'text-typing' ) ] );
+				wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'text-typing' ) ], 403 );
 			}
 
 			if ( ! current_user_can( 'manage_options' ) ) {
-				wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'text-typing' ) ] );
+				wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'text-typing' ) ], 403 );
 			}
 
-			$enabled = isset( $_POST['enabled'] ) && ( 'true' === $_POST['enabled'] || true === $_POST['enabled'] || 1 == $_POST['enabled'] );
+			$raw     = isset( $_POST['enabled'] ) ? sanitize_text_field( wp_unslash( $_POST['enabled'] ) ) : '';
+			$enabled = in_array( $raw, array( 'true', '1' ), true );
 			bpttb_free_update_option( 'bpttb_delete_data_on_uninstall', $enabled );
 
 			wp_send_json_success( [
@@ -340,23 +343,15 @@ class BPTTB_Free_Plugin {
 
 	/**
 	 * Color the "Help & Demos" submenu link so it stands out in the sidebar, the same
-	 * treatment Image Gallery and Testimonials Block give theirs. One inline <style>
-	 * since the sidebar persists across every admin screen.
+	 * treatment Image Gallery and Testimonials Block give theirs. The sidebar persists
+	 * across every admin screen, so the rule rides on the core admin menu stylesheet.
 	 */
-	function highlightHelpDemoMenu() { ?>
-		<style>
-			#adminmenu a[href$="page=ttb_demo_page"],
-			#adminmenu a[href$="page=ttb_demo_page"] *,
-			#adminmenu a[href$="page=ttb_demo_page"]:hover,
-			#adminmenu a[href$="page=ttb_demo_page"]:hover *,
-			#adminmenu a[href$="page=ttb_demo_page"]:focus,
-			#adminmenu a[href$="page=ttb_demo_page"]:focus *,
-			#adminmenu li.current a[href$="page=ttb_demo_page"],
-			#adminmenu li.current a[href$="page=ttb_demo_page"] * {
-				color: #f18500 !important;
-			}
-		</style>
-	<?php }
+	function highlightHelpDemoMenu() {
+		wp_add_inline_style(
+			'admin-menu',
+			'#adminmenu a[href$="page=ttb_demo_page"],#adminmenu a[href$="page=ttb_demo_page"] *,#adminmenu li.current a[href$="page=ttb_demo_page"] *{color:#f18500 !important;}'
+		);
+	}
 
 	function addSubmenu() {
 			add_submenu_page(
@@ -392,19 +387,19 @@ class BPTTB_Free_Plugin {
 
 			if (isset($screen->post_type) && $screen->post_type === 'text-typing') {
 				// dashboard shortcode copy function
-				wp_enqueue_style('dashboard-post-css', BPTTB_DIR_URL . 'build/dashboard-post-css.css', [], BPTTB_PLUGIN_VERSION);
+				wp_enqueue_style('bpttb-dashboard-post-css', BPTTB_DIR_URL . 'build/dashboard-post-css.css', [], BPTTB_PLUGIN_VERSION);
 				$post_asset = include BPTTB_DIR_PATH . 'build/dashboard-post-js.asset.php';
-				wp_enqueue_script('dashboard-post-js', BPTTB_DIR_URL . 'build/dashboard-post-js.js', $post_asset['dependencies'], $post_asset['version'], true);
+				wp_enqueue_script('bpttb-dashboard-post-js', BPTTB_DIR_URL . 'build/dashboard-post-js.js', $post_asset['dependencies'], $post_asset['version'], true);
 			}
 
 			// The dashboard page and the sale page under it (its slug starts with the dashboard slug)
 			if (isset($screen->base) && false !== strpos($screen->base, 'text-typing_page_ttb_demo_page')) {
 				// wp-util gives wp.ajax, which the Settings page uses.
 				$asset = include BPTTB_DIR_PATH . 'build/dashboard.asset.php';
-				wp_enqueue_script('ttb-dashboard-help', BPTTB_DIR_URL . 'build/dashboard.js', array_merge($asset['dependencies'], ['wp-util']), $asset['version'], true);
-				wp_register_style( 'ttb-admin-fonts', BPTTB_DIR_URL . 'public/admin-fonts.css', [], BPTTB_PLUGIN_VERSION );
-				wp_enqueue_style( 'ttb-dashboard-style', BPTTB_DIR_URL . 'build/dashboard.css', ['ttb-admin-fonts','wp-components','wp-edit-blocks','wp-block-editor'], BPTTB_PLUGIN_VERSION );
-				wp_set_script_translations('ttb-dashboard-help', 'text-typing', BPTTB_DIR_PATH . 'languages');
+				wp_enqueue_script('bpttb-dashboard', BPTTB_DIR_URL . 'build/dashboard.js', array_merge($asset['dependencies'], ['wp-util']), $asset['version'], true);
+				wp_register_style( 'bpttb-admin-fonts', BPTTB_DIR_URL . 'public/admin-fonts.css', [], BPTTB_PLUGIN_VERSION );
+				wp_enqueue_style( 'bpttb-dashboard-style', BPTTB_DIR_URL . 'build/dashboard.css', ['bpttb-admin-fonts','wp-components','wp-edit-blocks','wp-block-editor'], BPTTB_PLUGIN_VERSION );
+				wp_set_script_translations('bpttb-dashboard', 'text-typing', BPTTB_DIR_PATH . 'languages');
 			}
 		}
 

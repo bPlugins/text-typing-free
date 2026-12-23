@@ -199,6 +199,12 @@ This plugin uses the following third-party libraries:
 == Changelog ==
 
 = 2.2.7 =
+- **Tweak**: Removed unused Pro code from the dashboard and the editor panel. The Feature Comparison now lists colors, gradients and background image as free.
+- **Tweak**: The block category is added at the end of the inserter list instead of the top.
+- **Tweak**: Menu and dashboard styles load with the normal admin styles, and the plugin's script and style names now carry its own prefix.
+- **Fix**: The Delete data on uninstall switch returns a proper error when the security check fails.
+- **Fix**: The shortcode generator no longer adds public page addresses for its posts.
+- **Tweak**: More dashboard and editor texts use the plugin's own translation files, and the language template is up to date.
 - **Security**: Text typed into block markup can no longer add its own CSS to the page.
 - **Fix**: A theme preset no longer writes "four your business" into the suffix text.
 - **Fix**: Deleting the plugin with data removal on now removes trashed posts too.

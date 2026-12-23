@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T03:49:04+00:00\n"
+"POT-Creation-Date: 2026-12-23T06:34:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: text-typing\n"
@@ -36,10 +36,10 @@ msgid "bPlugins"
 msgstr ""
 
 #: includes/block-category.php:15
+#: index.php:254
+#: index.php:256
 #: index.php:257
-#: index.php:259
-#: index.php:260
-#: index.php:261
+#: index.php:258
 #: build/index.js
 msgid "Text Typing"
 msgstr ""
@@ -286,23 +286,23 @@ msgid "Upgrade"
 msgstr ""
 
 #. translators: %s: plugin name
-#: includes/review-notice.php:168
+#: includes/review-notice.php:167
 msgid "Enjoying %s?"
 msgstr ""
 
-#: includes/review-notice.php:173
+#: includes/review-notice.php:172
 msgid "A short review on WordPress.org helps other people find the plugin and tells us what to improve. It takes about a minute."
 msgstr ""
 
-#: includes/review-notice.php:176
+#: includes/review-notice.php:175
 msgid "Leave a review"
 msgstr ""
 
-#: includes/review-notice.php:177
+#: includes/review-notice.php:176
 msgid "Maybe later"
 msgstr ""
 
-#: includes/review-notice.php:178
+#: includes/review-notice.php:177
 msgid "I already did / don't show again"
 msgstr ""
 
@@ -314,54 +314,52 @@ msgstr ""
 msgid "Text Typing - Block was turned off because its Pro version is active and already includes all of its features."
 msgstr ""
 
-#: index.php:189
+#: index.php:186
 msgid "ShortCode"
 msgstr ""
 
-#: index.php:190
+#: index.php:187
 msgid "Date"
 msgstr ""
 
-#: index.php:200
+#: index.php:197
 #: build/index.js
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: index.php:262
+#: index.php:259
 #: build/dashboard.js
 msgid "ShortCode Generator"
 msgstr ""
 
-#: index.php:263
-#: index.php:264
+#: index.php:260
+#: index.php:261
 msgid "Add New ShortCode"
 msgstr ""
 
-#: index.php:265
+#: index.php:262
 msgid "Edit Animated"
 msgstr ""
 
-#: index.php:266
+#: index.php:263
 msgid "There is no please add one"
 msgstr ""
 
-#: index.php:267
+#: index.php:264
 msgid "Published"
 msgstr ""
 
-#: index.php:268
+#: index.php:265
 msgid "Updated"
 msgstr ""
 
-#: index.php:283
+#: index.php:282
 #: index.php:303
-#: index.php:325
 msgid "Invalid security token."
 msgstr ""
 
-#: index.php:287
+#: index.php:286
 #: index.php:307
-#: index.php:329
 msgid "You do not have permission to perform this action."
 msgstr ""
 
@@ -369,56 +367,120 @@ msgstr ""
 msgid "Setting saved successfully."
 msgstr ""
 
-#: index.php:385
+#: index.php:359
 msgid "Help & Demo"
 msgstr ""
 
-#: index.php:386
+#: index.php:360
 msgid "Help & Demos"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Required"
+msgid "All Typing Text posts (ShortCode Generator items)"
 msgstr ""
 
 #: build/dashboard.js
-msgid "All Blocks"
+msgid "Plugin settings and options"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Loading..."
+msgid "Animated Headline"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Saved successfully!"
+msgid "Rotating Words"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Failed to save"
+msgid "Number Counter"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Saving changes..."
+msgid "Text Marquee"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Search..."
+msgid "Circular Text"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Clear search"
+msgid "Outline Text"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Activate All"
+msgid "Text Mask"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Deactivate All"
+msgid "3D Tilt Text"
 msgstr ""
 
 #: build/dashboard.js
-msgid "No blocks found matching your search..."
+msgid "Wavy Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Gradient Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Neon Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Glitch Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Sticker Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Split-Flap Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Scramble Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Reflection Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Long Shadow Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Tracking-In Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Shine Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Curved Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Vertical Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Rainbow Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Split Text"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Themes"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Pro Blocks"
 msgstr ""
 
 #: build/dashboard.js
@@ -430,11 +492,35 @@ msgid "Could not save the setting."
 msgstr ""
 
 #: build/dashboard.js
-msgid "Load Google Fonts for typography (sends visitor IP to Google)"
+msgid "Google Fonts"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Off by default. When off, a chosen font family still applies and falls back to the system fonts."
+msgid "Loads a Google font you pick in the block's typography settings. Visitors' browsers then connect to Google, which sees their IP address. When off, the block uses the visitor's system fonts."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Load Google Fonts"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Google Fonts are ON"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Google Fonts are OFF"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Fonts load from Google"
+msgstr ""
+
+#: build/dashboard.js
+msgid "System fonts are used"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Saving..."
 msgstr ""
 
 #: build/dashboard.js
@@ -454,10 +540,6 @@ msgid "Demos"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Blocks"
-msgstr ""
-
-#: build/dashboard.js
 msgid "Pricing"
 msgstr ""
 
@@ -469,6 +551,10 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
+#: build/dashboard-post-js.js build/index.js
+msgid "Copied Successfully!"
+msgstr ""
+
 #: build/dashboard.js
 msgid "Typing Text Block is a powerful and easy-to-use WordPress block that lets you create realistic typing text animations without any coding. Perfect for hero sections, banners, headlines, and call-to-action areas, it helps you highlight key messages in an engaging and modern way."
 msgstr ""
@@ -477,31 +563,27 @@ msgstr ""
 msgid "Start Now"
 msgstr ""
 
-#: build/dashboard.js
-msgid "Themes"
-msgstr ""
-
-#: build/dashboard.js
+#: build/dashboard.js build/index.js
 msgid "Default"
 msgstr ""
 
-#: build/dashboard.js
+#: build/dashboard.js build/index.js
 msgid "Terminal"
 msgstr ""
 
-#: build/dashboard.js
+#: build/dashboard.js build/index.js
 msgid "Star Flower"
 msgstr ""
 
-#: build/dashboard.js
+#: build/dashboard.js build/index.js
 msgid "Neon Grid"
 msgstr ""
 
-#: build/dashboard.js
+#: build/dashboard.js build/index.js
 msgid "Aurora Glow"
 msgstr ""
 
-#: build/dashboard.js
+#: build/dashboard.js build/index.js
 msgid "Cyber Wave"
 msgstr ""
 
@@ -682,38 +764,6 @@ msgid "Priority support."
 msgstr ""
 
 #: build/dashboard.js
-msgid "See All Demos"
-msgstr ""
-
-#: build/dashboard.js
-msgid "Default Style"
-msgstr ""
-
-#: build/dashboard.js
-msgid "Clean typing animation with the default look."
-msgstr ""
-
-#: build/dashboard.js
-msgid "Command-line terminal look with a blinking block cursor."
-msgstr ""
-
-#: build/dashboard.js
-msgid "Decorative star-flower accents around the typing text."
-msgstr ""
-
-#: build/dashboard.js
-msgid "Glowing neon text over a retro grid backdrop."
-msgstr ""
-
-#: build/dashboard.js
-msgid "Soft aurora gradient glow shifting behind the typing text."
-msgstr ""
-
-#: build/dashboard.js
-msgid "Retro synthwave look with neon cyber tones."
-msgstr ""
-
-#: build/dashboard.js
 msgid "Buy Now"
 msgstr ""
 
@@ -758,6 +808,10 @@ msgid "ShortCode Generator (Build Once, Reuse)"
 msgstr ""
 
 #: build/dashboard.js
+msgid "Custom Colors, Gradients & Background Image"
+msgstr ""
+
+#: build/dashboard.js
 msgid "Responsive Typography"
 msgstr ""
 
@@ -766,7 +820,7 @@ msgid "Reduced-Motion & SEO Friendly"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Optional Icons per Phrase & Icon Size"
+msgid "Optional Icon (3 Themes) & Icon Size"
 msgstr ""
 
 #: build/dashboard.js
@@ -822,10 +876,6 @@ msgid "Premium Typing Themes"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Custom Colors & Gradients"
-msgstr ""
-
-#: build/dashboard.js
 msgid "Custom Cursor Styling (Style, Size, Color)"
 msgstr ""
 
@@ -835,10 +885,6 @@ msgstr ""
 
 #: build/dashboard.js
 msgid "Exclusive Premium Animations"
-msgstr ""
-
-#: build/index.js
-msgid "Copied Successfully!"
 msgstr ""
 
 #: build/index.js
@@ -891,6 +937,10 @@ msgstr ""
 
 #: build/index.js
 msgid "Enable Random Color"
+msgstr ""
+
+#: build/index.js
+msgid "Typing Text Color"
 msgstr ""
 
 #: build/index.js
@@ -958,6 +1008,10 @@ msgid "Heading BG:"
 msgstr ""
 
 #: build/index.js
+msgid "Header Color"
+msgstr ""
+
+#: build/index.js
 msgid "Header Contents Typography:"
 msgstr ""
 
@@ -1018,10 +1072,26 @@ msgid "More Themes"
 msgstr ""
 
 #: build/index.js
-msgid "General"
+msgid "Recommended"
 msgstr ""
 
 #: build/index.js
+msgid "Go for Pro Plan"
+msgstr ""
+
+#: build/index.js
+msgid "See what the Pro version adds."
+msgstr ""
+
+#: build/index.js
+msgid "Get Pro Access"
+msgstr ""
+
+#: build/dashboard.js build/index.js
+msgid "General"
+msgstr ""
+
+#: build/dashboard.js build/index.js
 msgid "Style"
 msgstr ""
 
@@ -1080,17 +1150,65 @@ msgctxt "block keyword"
 msgid "rotating text"
 msgstr ""
 
+#: build/dashboard.js
+msgid "Powered by Freemius"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Dismiss"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Pro"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Unlimited Sites"
+msgstr ""
+
 #. translators: %d: Number of sites.
 msgid "%d Site"
 msgid_plural "%d Sites"
 msgstr[0] ""
 msgstr[1] ""
 
+#: build/dashboard.js
+msgid "Monthly"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Yearly"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Lifetime"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Included"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Feature"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Free"
+msgstr ""
+
 #. translators: %d: Number of features in the free version.
 msgid "Show %d feature Free already has"
 msgid_plural "Show %d features Free already has"
 msgstr[0] ""
 msgstr[1] ""
+
+#: build/dashboard.js
+msgid "Loading the latest pricing…"
+msgstr ""
 
 #. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
 msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
@@ -1116,11 +1234,247 @@ msgid_plural "<strong>%d</strong> demos"
 msgstr[0] ""
 msgstr[1] ""
 
+#: build/dashboard.js
+msgid "Live Demos"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/dashboard.js
+msgid "See the %s in action"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Search demos…"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Clear search"
+msgstr ""
+
+#: build/dashboard.js
+msgid "All"
+msgstr ""
+
+#: build/dashboard.js
+msgid "No demos found"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Try a different search or category."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Open demo"
+msgstr ""
+
+#: build/dashboard.js
+msgid "/mo · billed monthly"
+msgstr ""
+
+#: build/dashboard.js
+msgid "/yr · billed yearly"
+msgstr ""
+
+#: build/dashboard.js
+msgid "one-time"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Compare"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Want the Pro features?"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Get Pro now →"
+msgstr ""
+
+#: build/dashboard.js
+msgid "See what Pro adds to the free plugin."
+msgstr ""
+
 #. translators: %d: Number of Pro-only features.
 msgid "<strong>%d</strong> feature is exclusive to Pro."
 msgid_plural "<strong>%d</strong> features are exclusive to Pro."
 msgstr[0] ""
 msgstr[1] ""
+
+#. translators: %d: Annual savings percentage.
+#: build/dashboard.js
+msgid "Save %d%%"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Free forever — all the essentials to get started."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Everything in Free, plus advanced features and priority support."
+msgstr ""
+
+#: build/dashboard.js
+msgid "forever"
+msgstr ""
+
+#: build/dashboard.js
+msgid "You Already Have It"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Get Pro →"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Feature breakdown"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Filter features…"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Clear filter"
+msgstr ""
+
+#: build/dashboard.js
+msgid "No features match your search."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Pro only"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Not included"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Loading feature comparison…"
+msgstr ""
+
+#: build/dashboard.js
+msgid "/mo"
+msgstr ""
+
+#: build/dashboard.js
+msgid "/yr"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Pick the plan that fits your project"
+msgstr ""
+
+#: build/dashboard.js
+msgid "14 days money back"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Risk-free purchase"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Lifetime updates"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Plugins updates"
+msgstr ""
+
+#: build/dashboard.js
+msgid "On every plan"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Priority support"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Get help when you need it"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Secure checkout"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Can I upgrade my plan later?"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Will I receive updates if I purchase a lifetime license?"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
+msgstr ""
+
+#: build/dashboard.js
+msgid "What happens after my license expires?"
+msgstr ""
+
+#: build/dashboard.js
+msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Do you offer refunds?"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Most Popular"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Single Site"
+msgstr ""
+
+#. translators: %s: Price per site.
+#: build/dashboard.js
+msgid "≈ $%s per site"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Use on every site you build."
+msgstr ""
+
+#. translators: %s: Monthly equivalent price.
+#: build/dashboard.js
+msgid "Billed yearly · $%s/mo"
+msgstr ""
+
+#: build/dashboard.js
+msgid "One-time payment, pay once forever."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Billed monthly, cancel anytime."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Frequently asked questions"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Close"
+msgstr ""
 
 #. translators: %d: Number of plugins. <search /> is replaced with the search term.
 msgid "<strong>%d</strong> plugin matching \"<search />\""
@@ -1133,3 +1487,773 @@ msgid "<strong>%d</strong> plugin"
 msgid_plural "<strong>%d</strong> plugins"
 msgstr[0] ""
 msgstr[1] ""
+
+#: build/dashboard.js
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/dashboard.js build/index.js
+msgid "Contact Support"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Join Our Community"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Join Now →"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/dashboard.js
+msgid "Welcome to %s"
+msgstr ""
+
+#: build/dashboard.js build/index.js
+msgid "Read Documentation"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Same on every plan"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Everything you get, on every license"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
+msgstr ""
+
+#: build/dashboard.js
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: build/dashboard.js
+msgid "For solo creators"
+msgstr ""
+
+#: build/dashboard.js
+msgid "For freelancers"
+msgstr ""
+
+#: build/dashboard.js
+msgid "No plans available right now."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Failed to save setting."
+msgstr ""
+
+#: build/dashboard.js
+msgid "All plugin posts and custom post types"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Layout configuration and meta data"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Taxonomy terms and associations"
+msgstr ""
+
+#: build/dashboard.js
+msgid "All tracking and analytics data"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Manage plugin preferences"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/dashboard.js
+msgid "Control how %s behaves on your site. Destructive options live in their own clearly-marked zone."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Data deletion is enabled"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Your data is protected"
+msgstr ""
+
+#: build/dashboard.js
+msgid "All plugin data will be permanently removed if the plugin is uninstalled."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Danger Zone"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Delete plugin data on uninstall"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/dashboard.js
+msgid "When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled."
+msgstr ""
+
+#: build/dashboard.js
+msgid "What will be permanently deleted:"
+msgstr ""
+
+#: build/dashboard.js
+msgid "This action cannot be undone. Deactivating the plugin alone is non-destructive — your data is only deleted when you also click \"Delete\" on the plugins screen."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Toggle data deletion on uninstall"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Deletion is ON"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Deletion is OFF"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Data will be removed on uninstall"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Data will be preserved on uninstall"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Saving…"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Enable data deletion on uninstall?"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Switching this on means that the next time this plugin is uninstalled, all data, configurations, and settings will be permanently removed from your database."
+msgstr ""
+
+#: build/dashboard.js
+msgid "There is no recovery once data is deleted. Make sure you have a recent backup."
+msgstr ""
+
+#. translators: Keep <code>DELETE</code> untranslated, the user has to type that exact word.
+#: build/dashboard.js
+msgid "Type <code>DELETE</code> to confirm"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Cancel"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Enable deletion"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Getting Started"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
+msgstr ""
+
+#. translators: %s: Getting started tab label.
+#: build/dashboard.js
+msgid "Read the %s Documentation"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Read Documentation →"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Watch Tutorial (opens in a new tab)"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Watch Tutorial"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Request a Feature"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Submit Request →"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Loving This Plugin? ⭐"
+msgstr ""
+
+#: build/dashboard.js
+msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
+msgstr ""
+
+#: build/dashboard.js
+msgid "Leave a Review"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Plugin active"
+msgstr ""
+
+#. translators: %s: Current user's first name.
+#: build/dashboard.js
+msgid "Hi <strong>%s</strong>,"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Watch the quick start video (opens in a new tab)"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/dashboard.js
+msgid "View Demos"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Free Plan"
+msgstr ""
+
+#: build/index.js
+msgid "Background"
+msgstr ""
+
+#: build/index.js
+msgid "Position"
+msgstr ""
+
+#: build/index.js
+msgid "Repeat"
+msgstr ""
+
+#: build/index.js
+msgid "Fixed"
+msgstr ""
+
+#: build/index.js
+msgid "Scroll"
+msgstr ""
+
+#: build/index.js
+msgid "Top Left"
+msgstr ""
+
+#: build/index.js
+msgid "Top Right"
+msgstr ""
+
+#: build/index.js
+msgid "Bottom Left"
+msgstr ""
+
+#: build/index.js
+msgid "Custom"
+msgstr ""
+
+#: build/index.js
+msgid "Auto"
+msgstr ""
+
+#: build/index.js
+msgid "Cover"
+msgstr ""
+
+#: build/index.js
+msgid "Contain"
+msgstr ""
+
+#: build/index.js
+msgid "Gradient"
+msgstr ""
+
+#: build/index.js
+msgid "Image"
+msgstr ""
+
+#: build/index.js
+msgid "Type:"
+msgstr ""
+
+#: build/index.js
+msgid "Color:"
+msgstr ""
+
+#: build/index.js
+msgid "Clear"
+msgstr ""
+
+#: build/index.js
+msgid "Attachment:"
+msgstr ""
+
+#: build/index.js
+msgid "Repeat:"
+msgstr ""
+
+#: build/index.js
+msgid "Size:"
+msgstr ""
+
+#: build/index.js
+msgid "Overlay Color:"
+msgstr ""
+
+#: build/index.js
+msgid "Solid"
+msgstr ""
+
+#: build/index.js
+msgid "Initial"
+msgstr ""
+
+#: build/index.js
+msgid "Local"
+msgstr ""
+
+#: build/index.js
+msgid "No Repeat"
+msgstr ""
+
+#: build/index.js
+msgid "Repeat X"
+msgstr ""
+
+#: build/index.js
+msgid "Repeat Y"
+msgstr ""
+
+#: build/index.js
+msgid "Palette"
+msgstr ""
+
+#: build/index.js
+msgid "Global Colors"
+msgstr ""
+
+#: build/index.js
+msgid "Customize"
+msgstr ""
+
+#: build/index.js
+msgid "Theme Colors"
+msgstr ""
+
+#: build/index.js
+msgid "Reset"
+msgstr ""
+
+#: build/index.js
+msgid "Top-left"
+msgstr ""
+
+#: build/index.js
+msgid "Top-right"
+msgstr ""
+
+#: build/index.js
+msgid "Bottom-right"
+msgstr ""
+
+#: build/index.js
+msgid "Bottom-left"
+msgstr ""
+
+#: build/index.js
+msgid "Style:"
+msgstr ""
+
+#: build/index.js
+msgid "Sides:"
+msgstr ""
+
+#: build/index.js
+msgid "Radius:"
+msgstr ""
+
+#: build/index.js
+msgid "Space:"
+msgstr ""
+
+#: build/index.js
+msgid "Vertical, Horizontal"
+msgstr ""
+
+#: build/index.js
+msgid "Top, Right, Bottom, Left"
+msgstr ""
+
+#: build/index.js
+msgid "Top Bottom:"
+msgstr ""
+
+#: build/index.js
+msgid "Left Right:"
+msgstr ""
+
+#: build/index.js
+msgid "Top:"
+msgstr ""
+
+#: build/index.js
+msgid "Right:"
+msgstr ""
+
+#: build/index.js
+msgid "Bottom:"
+msgstr ""
+
+#: build/index.js
+msgid "Left:"
+msgstr ""
+
+#: build/index.js
+msgid "Help"
+msgstr ""
+
+#: build/index.js
+msgid "Rate Plugin"
+msgstr ""
+
+#: build/index.js
+msgid "Other Plugins"
+msgstr ""
+
+#: build/index.js
+msgid "Enter URL"
+msgstr ""
+
+#: build/index.js
+msgid "Normal"
+msgstr ""
+
+#: build/index.js
+msgid "None"
+msgstr ""
+
+#: build/index.js
+msgid "Google Fonts are off."
+msgstr ""
+
+#: build/index.js
+msgid "This font shows only if your theme or the visitor's device has it."
+msgstr ""
+
+#: build/index.js
+msgid "Turn on Google Fonts"
+msgstr ""
+
+#: build/index.js
+msgid "Ask an administrator to turn on Google Fonts."
+msgstr ""
+
+#: build/index.js
+msgid "Italic"
+msgstr ""
+
+#: build/index.js
+msgid "Oblique"
+msgstr ""
+
+#: build/index.js
+msgid "Capitalize"
+msgstr ""
+
+#: build/index.js
+msgid "Uppercase"
+msgstr ""
+
+#: build/index.js
+msgid "Lowercase"
+msgstr ""
+
+#: build/index.js
+msgid "Underline"
+msgstr ""
+
+#: build/index.js
+msgid "Overline"
+msgstr ""
+
+#: build/index.js
+msgid "Line Through"
+msgstr ""
+
+#: build/index.js
+msgid "Typography:"
+msgstr ""
+
+#: build/index.js
+msgid "Font Family:"
+msgstr ""
+
+#: build/index.js
+msgid "Weight:"
+msgstr ""
+
+#: build/index.js
+msgid "Search Font"
+msgstr ""
+
+#: build/index.js
+msgid "Load Google Font"
+msgstr ""
+
+#: build/index.js
+msgid "Font Size:"
+msgstr ""
+
+#: build/index.js
+msgid "Font Style:"
+msgstr ""
+
+#: build/index.js
+msgid "Text Transform:"
+msgstr ""
+
+#: build/index.js
+msgid "Text Decoration:"
+msgstr ""
+
+#: build/index.js
+msgid "Line Height:"
+msgstr ""
+
+#: build/index.js
+msgid "Letter Spacing:"
+msgstr ""
+
+#: build/index.js
+msgid "Hover"
+msgstr ""
+
+#: build/index.js
+msgid "Dashed"
+msgstr ""
+
+#: build/index.js
+msgid "Dotted"
+msgstr ""
+
+#: build/index.js
+msgid "Double"
+msgstr ""
+
+#: build/index.js
+msgid "Groove"
+msgstr ""
+
+#: build/index.js
+msgid "Inset"
+msgstr ""
+
+#: build/index.js
+msgid "Outset"
+msgstr ""
+
+#: build/index.js
+msgid "Ridge"
+msgstr ""
+
+#: build/index.js
+msgid "All Sides"
+msgstr ""
+
+#: build/index.js
+msgid "Top"
+msgstr ""
+
+#: build/index.js
+msgid "Right"
+msgstr ""
+
+#: build/index.js
+msgid "Bottom"
+msgstr ""
+
+#: build/index.js
+msgid "Left"
+msgstr ""
+
+#: build/index.js
+msgid "Top Bottom"
+msgstr ""
+
+#: build/index.js
+msgid "Top Right Bottom"
+msgstr ""
+
+#: build/index.js
+msgid "Top Right Left"
+msgstr ""
+
+#: build/index.js
+msgid "Top Bottom Left"
+msgstr ""
+
+#: build/index.js
+msgid "Right Bottom"
+msgstr ""
+
+#: build/index.js
+msgid "Right Left"
+msgstr ""
+
+#: build/index.js
+msgid "Right Bottom Left"
+msgstr ""
+
+#: build/index.js
+msgid "Rose Pink"
+msgstr ""
+
+#: build/index.js
+msgid "Sky Blue"
+msgstr ""
+
+#: build/index.js
+msgid "Sunset Orange"
+msgstr ""
+
+#: build/index.js
+msgid "Emerald Green"
+msgstr ""
+
+#: build/index.js
+msgid "Lavender Red"
+msgstr ""
+
+#: build/index.js
+msgid "Violet Purple"
+msgstr ""
+
+#: build/index.js
+msgid "Hidden"
+msgstr ""
+
+#: build/index.js
+msgid "Visible"
+msgstr ""
+
+#: build/index.js
+msgid "Fade Up"
+msgstr ""
+
+#: build/index.js
+msgid "Fade Down"
+msgstr ""
+
+#: build/index.js
+msgid "Fade Left"
+msgstr ""
+
+#: build/index.js
+msgid "Fade Right"
+msgstr ""
+
+#: build/index.js
+msgid "Fade Up Left"
+msgstr ""
+
+#: build/index.js
+msgid "Fade Up Right"
+msgstr ""
+
+#: build/index.js
+msgid "Fade Down Left"
+msgstr ""
+
+#: build/index.js
+msgid "Fade Down Right"
+msgstr ""
+
+#: build/index.js
+msgid "Flip Left"
+msgstr ""
+
+#: build/index.js
+msgid "Flip Right"
+msgstr ""
+
+#: build/index.js
+msgid "Flip Up"
+msgstr ""
+
+#: build/index.js
+msgid "Flip Down"
+msgstr ""
+
+#: build/index.js
+msgid "Zoom In"
+msgstr ""
+
+#: build/index.js
+msgid "Zoom In Up"
+msgstr ""
+
+#: build/index.js
+msgid "Zoom In Down"
+msgstr ""
+
+#: build/index.js
+msgid "Zoom In Left"
+msgstr ""
+
+#: build/index.js
+msgid "Zoom In Right"
+msgstr ""
+
+#: build/index.js
+msgid "Zoom Out"
+msgstr ""
+
+#: build/index.js
+msgid "Zoom Out Up"
+msgstr ""
+
+#: build/index.js
+msgid "Zoom Out Down"
+msgstr ""
+
+#: build/index.js
+msgid "Zoom Out Right"
+msgstr ""
+
+#: build/index.js
+msgid "Zoom Out Left"
+msgstr ""

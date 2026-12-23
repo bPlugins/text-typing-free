@@ -195,6 +195,18 @@ export const welcomeInfo = (adminUrl = "") => ({
   // Release notes, Changelog renders a colored badge from `type`.
   changelogs: [
     {
+      version: "2.2.7",
+      type: "update",
+      list: [
+        "<strong>Tweak:</strong> Removed unused Pro code from the dashboard and the editor panel. The Feature Comparison now lists colors, gradients and background image as free.",
+        "<strong>Tweak:</strong> The block category is added at the end of the inserter list instead of the top.",
+        "<strong>Tweak:</strong> Menu and dashboard styles load with the normal admin styles, and the plugin's script and style names now carry its own prefix.",
+        "<strong>Fix:</strong> The Delete data on uninstall switch returns a proper error when the security check fails.",
+        "<strong>Fix:</strong> The shortcode generator no longer adds public page addresses for its posts.",
+        "<strong>Tweak:</strong> More dashboard and editor texts use the plugin's own translation files, and the language template is up to date.",
+      ],
+    },
+    {
       version: "2.2.6",
       type: "update",
       list: [

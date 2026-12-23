@@ -41,13 +41,16 @@ export default () => ({
           "title": __("ShortCode Generator (Build Once, Reuse)", "text-typing")
         },
         {
+          "title": __("Custom Colors, Gradients & Background Image", "text-typing")
+        },
+        {
           "title": __("Responsive Typography", "text-typing")
         },
         {
           "title": __("Reduced-Motion & SEO Friendly", "text-typing")
         },
         {
-          "title": __("Optional Icons per Phrase & Icon Size", "text-typing")
+          "title": __("Optional Icon (3 Themes) & Icon Size", "text-typing")
         }
       ]
     },
@@ -101,13 +104,16 @@ export default () => ({
           "title": __("ShortCode Generator (Build Once, Reuse)", "text-typing")
         },
         {
+          "title": __("Custom Colors, Gradients & Background Image", "text-typing")
+        },
+        {
           "title": __("Responsive Typography", "text-typing")
         },
         {
           "title": __("Reduced-Motion & SEO Friendly", "text-typing")
         },
         {
-          "title": __("Optional Icons per Phrase & Icon Size", "text-typing")
+          "title": __("Optional Icon (3 Themes) & Icon Size", "text-typing")
         },
         {
           "title": __("Animated Headline Block", "text-typing")
@@ -147,9 +153,6 @@ export default () => ({
         },
         {
           "title": __("Premium Typing Themes", "text-typing")
-        },
-        {
-          "title": __("Custom Colors & Gradients", "text-typing")
         },
         {
           "title": __("Custom Cursor Styling (Style, Size, Color)", "text-typing")
