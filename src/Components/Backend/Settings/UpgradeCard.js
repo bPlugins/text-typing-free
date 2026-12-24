@@ -1,7 +1,7 @@
 import { __ } from "@wordpress/i18n";
 
 import Button from "../../../../../bpl-tools/Components/Button/Button";
-import "../../../../../bpl-tools/ProControls/AdvertiseCard/style.scss";
+import "../../../../../bpl-tools/Components/AdvertiseCard/style.scss";
 
 // Pro pointer at the bottom of the inspector. The free plugin has no "premium" state to show.
 const UpgradeCard = ({ planLink }) => (

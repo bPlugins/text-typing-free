@@ -300,16 +300,6 @@ export const welcomeInfo = (adminUrl = "") => ({
   changelogsLimit: 5,
   changelogsReadMoreLabel: "View Full Changelog",
 
-  // Bullets shown in the "Go Typing Text Pro & Unlock More!" upgrade card (free users only).
-  proFeatures: [
-    __("24 premium blocks including Animated Headline, Rotating Words, Number Counter, and Text Marquee.", "text-typing"),
-    __("Eye-catching text styles: Gradient, Neon, Glitch, Rainbow, and Shine.", "text-typing"),
-    __("Advanced layouts: Circular, Curved, Vertical, Outline, and Text Mask.", "text-typing"),
-    __("Entrance animations: Split-Flap, Scramble, Tracking-In, and Wavy.", "text-typing"),
-    __("3D Tilt, Reflection, and Long Shadow effects.", "text-typing"),
-    __("Sticker, Animated Highlight, and Split text blocks.", "text-typing"),
-    __("Priority support.", "text-typing"),
-  ],
 });
 
 export const pricingInfo = {

@@ -115,7 +115,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                     className="bPlPanelBody"
                     title={__("Theme", "text-typing")}>
                     <SelectControl
-                      className="mt10"
+                      className="bPlMT10"
                       label={__("Choose Themes", "text-typing")}
                       value={theme}
                       options={themePresets}
@@ -130,7 +130,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                     title={__("Texts", "text-typing")}>
                     {theme === "terminal" && (
                       <>
-                        <Label className="mb5">
+                        <Label className="bPlMB5">
                           {__("Terminal Heading Text:", "text-typing")}
                         </Label>
                         <TextControl
@@ -152,7 +152,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                       theme === "cyberWave") && (
                       <>
                         <ToggleControl
-                          className="mt10"
+                          className="bPlMT10"
                           style={{ marginBottom: "10px" }}
                           label={__("Enable Icon", "text-typing")}
                           checked={isIcon}
@@ -163,7 +163,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                           <>
                             <InlineMediaUpload
                               label={__("Upload Image URL", "text-typing")}
-                              className="mb10 mt10"
+                              className="bPlMB10 bPlMT10"
                               value={uploadIconUrl}
                               onChange={(val) => {
                                 const newUploadIcon = produce(
@@ -180,7 +180,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                       </>
                     )}
 
-                    <Label className="mb5 mt5">
+                    <Label className="bPlMB5 bPlMT5">
                       {__("Prefix Text:", "text-typing")}
                     </Label>
                     <TextControl
@@ -191,7 +191,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                     {theme === "auroraGlow" && (
                       <>
                         <ToggleControl
-                          className="mt20"
+                          className="bPlMT20"
                           label={__(
                             "Enable typing Glitch color",
                             "text-typing",
@@ -218,7 +218,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                           theme === "cyberWave") && (
                           <>
                             <ColorControl
-                              className="mt0"
+                              className="bPlMT0"
                               label=""
                               value={content.color}
                               onChange={(val) =>
@@ -231,7 +231,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                         {theme === "auroraGlow" && isRandomColor == false && (
                           <>
                             <ColorControl
-                              className="mt0"
+                              className="bPlMT0"
                               label=""
                               value={content.color}
                               onChange={(val) =>
@@ -282,7 +282,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                     {theme === "starFlower" && (
                       <>
                         <ToggleControl
-                          className="mt20"
+                          className="bPlMT20"
                           label={__("Enable Random Color", "text-typing")}
                           checked={isRandomColor}
                           onChange={(val) =>
@@ -295,7 +295,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                     {theme === "starFlower" && isRandomColor === false && (
                       <>
                         <ColorControl
-                          className="mt0"
+                          className="bPlMT0"
                           label={__("Typing Text Color", "text-typing")}
                           value={color}
                           onChange={(val) => {
@@ -335,7 +335,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                           />
                         </PanelRow>
 
-                        <PanelRow className="mt20">
+                        <PanelRow className="bPlMT20">
                           <Label className="">
                             {__("Start Delay:", "text-typing")}
                           </Label>
@@ -347,7 +347,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                           />
                         </PanelRow>
 
-                        <PanelRow className="mt20">
+                        <PanelRow className="bPlMT20">
                           <Label className="">
                             {__("Back Delay:", "text-typing")}
                           </Label>
@@ -367,7 +367,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                       theme === "auroraGlow" ||
                       theme === "cyberWave") && (
                       <>
-                        <PanelRow className="mt20">
+                        <PanelRow className="bPlMT20">
                           <Label className="">
                             {__("Back Speed:", "text-typing")}
                           </Label>
@@ -384,14 +384,14 @@ const Settings = ({ attributes, setAttributes, device }) => {
                     {theme === "default" && (
                       <>
                         <ToggleControl
-                          className="mt20"
+                          className="bPlMT20"
                           label={__("Enable Shuffle", "text-typing")}
                           checked={isShuffle}
                           onChange={(val) => setAttributes({ isShuffle: val })}
                         />
 
                         <ToggleControl
-                          className="mt20"
+                          className="bPlMT20"
                           label={__("Enable Fade Out Effect", "text-typing")}
                           checked={isFadeOut}
                           onChange={(val) => setAttributes({ isFadeOut: val })}
@@ -419,7 +419,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                     )}
 
                     <ToggleControl
-                      className="mt20"
+                      className="bPlMT20"
                       label={__("Enable Loop", "text-typing")}
                       checked={isLoop}
                       onChange={(val) => setAttributes({ isLoop: val })}
@@ -447,7 +447,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                       theme === "cyberWave") && (
                       <>
                         <ToggleControl
-                          className="mt20"
+                          className="bPlMT20"
                           label={__("Enable Cursor", "text-typing")}
                           checked={isCursor}
                           onChange={(val) => setAttributes({ isCursor: val })}
@@ -488,7 +488,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                         />
 
                         <ColorControl
-                          className="mt0"
+                          className="bPlMT0"
                           label={__("Header Color", "text-typing")}
                           value={terminalHeadingTextColor}
                           onChange={(val) => {
@@ -527,7 +527,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                     {(theme === "neonGrid" || theme === "cyberWave") && (
                       <>
                         <ToggleControl
-                          className="mt10"
+                          className="bPlMT10"
                           label={__("Use Custom Background", "text-typing")}
                           checked={isCustomBG}
                           onChange={(val) => setAttributes({ isCustomBG: val })}
@@ -546,7 +546,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                     )}
 
                     <BorderControl
-                      className="mt10"
+                      className="bPlMT10"
                       label={__("Border:", "text-typing")}
                       value={border}
                       onChange={(val) => setAttributes({ border: val })}
@@ -560,14 +560,14 @@ const Settings = ({ attributes, setAttributes, device }) => {
                       theme === "cyberWave") && (
                       <>
                         <PanelRow>
-                          <Label className="mb5">
+                          <Label className="bPlMB5">
                             {__("Width:", "text-typing")}
                           </Label>
                           <Device />
                         </PanelRow>
 
                         <UnitControl
-                          className="mb5"
+                          className="bPlMB5"
                           value={animatedSize?.width[device]}
                           onChange={(val) =>
                             setAttributes({
@@ -593,14 +593,14 @@ const Settings = ({ attributes, setAttributes, device }) => {
                       <>
                         {/* Height options */}
                         <PanelRow>
-                          <Label className="mb5">
+                          <Label className="bPlMB5">
                             {__("Max Height:", "text-typing")}
                           </Label>
                           <Device />
                         </PanelRow>
 
                         <UnitControl
-                          className="mb5"
+                          className="bPlMB5"
                           value={animatedSize?.height[device]}
                           onChange={(val) =>
                             setAttributes({
@@ -620,7 +620,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                     )}
 
                     <SpaceControl
-                      className="mt20"
+                      className="bPlMT20"
                       label={__("Padding:", "text-typing")}
                       value={padding}
                       onChange={(val) => setAttributes({ padding: val })}
@@ -633,14 +633,14 @@ const Settings = ({ attributes, setAttributes, device }) => {
                       isIcon == true && (
                         <>
                           <PanelRow>
-                            <Label className="mb5">
+                            <Label className="bPlMB5">
                               {__("Icon Size:", "text-typing")}
                             </Label>
                             <Device />
                           </PanelRow>
 
                           <UnitControl
-                            className="mb5"
+                            className="bPlMB5"
                             value={iconSize?.width[device]}
                             onChange={(val) =>
                               setAttributes({

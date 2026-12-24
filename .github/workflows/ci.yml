@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: bPlugins/bpl-tools
-          ref: v3.1.2
+          ref: v3.2.0
           path: bpl-tools
       - uses: actions/setup-node@v4
         with:
@@ -41,7 +41,7 @@ jobs:
       - name: Build the plugin
         run: |
           mv bpl-tools ../bpl-tools
-          (cd ../bpl-tools && npm install)
+          (cd ../bpl-tools && npm ci)
           npm ci
           npm run build
       - uses: wordpress/plugin-check-action@v1

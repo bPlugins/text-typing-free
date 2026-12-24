@@ -15,6 +15,9 @@ import GoogleFontsSetting from "./GoogleFontsSetting";
 import Layout from "./Layout/Layout";
 import Welcome from "./Pages/Welcome";
 import { pricingInfo } from "./utils/data";
+import getProduct from "./utils/product";
+
+const product = getProduct();
 
 const App = (props) => {
   return (
@@ -30,13 +33,13 @@ const App = (props) => {
           <Route
             path="pricing"
             element={
-              <Pricing pricingInfo={pricingInfo} options={{}} {...props} />
+              <Pricing product={product} pricingInfo={pricingInfo} options={{}} {...props} />
             }
           />
 
           <Route
             path="feature-comparison"
-            element={<FeatureCompare plans={["free", "pro"]} {...props} />}
+            element={<FeatureCompare product={product} plans={["free", "pro"]} {...props} />}
           />
 
 
