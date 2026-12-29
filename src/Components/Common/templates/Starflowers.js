@@ -1,6 +1,6 @@
 import { sanitizeTypedHtml } from '../../../utils/sanitizeTypedHtml';
 import { useEffect, useRef } from "react";
-import { prefix } from "../../../utils/data";
+import { names, prefix, themeClass } from "../../../utils/data";
 import './themeStyles/StarFlower.css';
 
 const colors = [
@@ -53,7 +53,7 @@ const wrapLetter = (letter, wrappers) =>
     return wrapper;
   }, letter);
 
-const Starflower = ({ attributes }) => {
+const Starflower = ({ attributes, still }) => {
   const { typingContents, textAlignment, themes = {}, prefixText, suffixText, backDelay, startDelay, loopCount, isLoop, isRandomColor = true, typeSpeed } = attributes;
   const { theme } = themes;
 
@@ -64,6 +64,25 @@ const Starflower = ({ attributes }) => {
     const letters = JSON.parse(lines).map(toLetterTokens);
     if (!letters.some((tokens) => tokens.length)) return;
 
+    let letterIndex = 0;
+    const addLetter = ({ br, char, wrappers }) => {
+      if (br) {
+        textRef.current.appendChild(document.createElement("br"));
+        return;
+      }
+      const letter = document.createElement("span");
+      letter.textContent = char === " " ? "\u00A0" : char;
+      if (isRandomColor) letter.style.color = colors[letterIndex++ % colors.length].main;
+      textRef.current.appendChild(wrapLetter(letter, wrappers));
+      if (!still) animateLetterIn(letter);
+    };
+
+    textRef.current.innerHTML = "";
+    if (still) {
+      letters[0].forEach(addLetter);
+      return;
+    }
+
     let timer;
     const wait = (callback, delay) => {
       timer = setTimeout(callback, delay);
@@ -72,20 +91,11 @@ const Starflower = ({ attributes }) => {
     const typeLine = (index, round) => {
       const tokens = letters[index];
       textRef.current.innerHTML = "";
-      let letterIndex = 0;
+      letterIndex = 0;
 
       const typeLetter = (i) => {
         if (i < tokens.length) {
-          const { br, char, wrappers } = tokens[i];
-          if (br) {
-            textRef.current.appendChild(document.createElement("br"));
-          } else {
-            const letter = document.createElement("span");
-            letter.textContent = char === " " ? "\u00A0" : char;
-            if (isRandomColor) letter.style.color = colors[letterIndex++ % colors.length].main;
-            textRef.current.appendChild(wrapLetter(letter, wrappers));
-            animateLetterIn(letter);
-          }
+          addLetter(tokens[i]);
           wait(() => typeLetter(i + 1), typeSpeed);
           return;
         }
@@ -102,7 +112,7 @@ const Starflower = ({ attributes }) => {
     wait(() => typeLine(0, 1), startDelay);
 
     return () => clearTimeout(timer);
-  }, [lines, typeSpeed, startDelay, backDelay, isLoop, loopCount, isRandomColor]);
+  }, [still, lines, typeSpeed, startDelay, backDelay, isLoop, loopCount, isRandomColor]);
 
   const animateLetterIn = (letter) => {
     const yOffset = (0.5 + Math.random() * 0.5) * 50;
@@ -173,14 +183,14 @@ const Starflower = ({ attributes }) => {
   };
 
   return (
-    <div className={`${prefix} ${theme}`}>
-      <div className="starFlower-inline">
+    <div className={`${prefix} ${themeClass(theme)}`}>
+      <div className={names("starFlower-inline")}>
         {prefixText && (
-          <span className="prefixText" dangerouslySetInnerHTML={{ __html: sanitizeTypedHtml(prefixText) + " " }} />
+          <span className={names("prefixText")} dangerouslySetInnerHTML={{ __html: sanitizeTypedHtml(prefixText) + " " }} />
         )}
-        <span ref={textRef} className="bpttb-textAnimate textAnimate" style={{ textAlign: textAlignment }} />
+        <span ref={textRef} className={names("textAnimate")} style={{ textAlign: textAlignment }} />
         {suffixText && (
-          <span className="suffixText" style={{ marginTop: '5px' }} dangerouslySetInnerHTML={{ __html: " " + sanitizeTypedHtml(suffixText) }} />
+          <span className={names("suffixText")} style={{ marginTop: '5px' }} dangerouslySetInnerHTML={{ __html: " " + sanitizeTypedHtml(suffixText) }} />
         )}
       </div>
     </div>

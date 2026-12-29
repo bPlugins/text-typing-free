@@ -1,4 +1,4 @@
-.wp-block-ttb-text-typing .cyberWave {
+.bpttb-cyberWave {
   position: relative;
   color: #fff;
   padding: 40px;
@@ -7,7 +7,7 @@
   margin: 0 auto;
   box-sizing: border-box;
 }
-.wp-block-ttb-text-typing .cyberWave::after {
+.bpttb-cyberWave::after {
   content: "";
   position: absolute;
   top: 0;
@@ -43,9 +43,10 @@
   }
 }
 
-.wp-block-ttb-text-typing .cyberWave-icon img {
+.bpttb-cyberWave-icon img {
   width: 70px;
   height: 70px;
+  object-fit: contain;
   margin-bottom: 15px;
   filter: drop-shadow(0 0 12px #0ff) drop-shadow(0 0 25px #ff00ff);
   animation: bpttbPulseIcon 2s infinite alternate;
@@ -61,7 +62,7 @@
   }
 }
 
-.wp-block-ttb-text-typing .cyberWave-typing {
+.bpttb-cyberWave-typing {
   font-size: 30px;
   font-weight: bold;
   min-height: 45px;
@@ -78,8 +79,8 @@
     background-position: 100% 50%;
   }
 }
-.wp-block-ttb-text-typing .cyberWave-typing span::before,
-.wp-block-ttb-text-typing .cyberWave-typing span::after {
+.bpttb-cyberWave-typing span::before,
+.bpttb-cyberWave-typing span::after {
   content: attr(data-text);
   position: absolute;
   left: 0;
@@ -88,12 +89,12 @@
   clip: rect(0, 900px, 0, 0);
 }
 
-.wp-block-ttb-text-typing .cyberWave-typing span::before {
+.bpttb-cyberWave-typing span::before {
   animation: bpttbGlitchTop 2.5s infinite linear alternate-reverse;
   color: #ff00ff;
 }
 
-.wp-block-ttb-text-typing .cyberWave-typing span::after {
+.bpttb-cyberWave-typing span::after {
   animation: bpttbGlitchBottom 3s infinite linear alternate-reverse;
   color: #00ffff;
 }

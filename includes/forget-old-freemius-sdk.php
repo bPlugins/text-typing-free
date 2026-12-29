@@ -27,7 +27,8 @@ if ( is_admin() && ! get_option( 'bpttb_sdk_cleanup_done' ) ) {
 }
 
 // Freemius lite (2.2.6 and older) also left its own options. Remove this plugin's
-// part only; the shared options go when no other plugin has data in them.
+// part only; the shared account list goes when no other plugin has data in it. The site id
+// (fs_lite_unique_id) stays, because another plugin with the old SDK may still use it.
 if ( is_admin() && ! get_option( 'bpttb_sdk_cleanup_done' ) ) {
 	delete_option( 'text-typing-redirect' );
 	$bpttb_accounts = get_option( 'fs_lite_accounts' );
@@ -44,7 +45,6 @@ if ( is_admin() && ! get_option( 'bpttb_sdk_cleanup_done' ) ) {
 				update_option( 'fs_lite_accounts', $bpttb_accounts );
 			} else {
 				delete_option( 'fs_lite_accounts' );
-				delete_option( 'fs_lite_unique_id' );
 			}
 		}
 	}

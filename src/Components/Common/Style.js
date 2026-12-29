@@ -14,10 +14,11 @@ import { prefix } from "../../utils/data";
 import { sanitizeStyleTag } from '../../utils/sanitizeStyleTag';
 import { cssSafeAttributes } from '../../utils/cssSafeAttributes';
 import { cssSafeId } from '../../utils/cssSafeId';
+import { isGoogleFontsOn } from '../../utils/googleFonts';
 
 // Google Fonts load only after the site owner turns them on in the dashboard.
 const googleFontLink = (typo) =>
-  window.bpttbGoogleFonts ? getTypoCSS("", typo)?.googleFontLink || "" : "";
+  isGoogleFontsOn() ? getTypoCSS("", typo)?.googleFontLink || "" : "";
 
 const Style = ({ attributes: savedAttributes, id }) => {
   const {
@@ -45,28 +46,28 @@ const Style = ({ attributes: savedAttributes, id }) => {
   const terminalThemeSl = `${textTypingSl}.bpttb-terminal`;
   const terminalHeaderSl = `${terminalThemeSl} .bpttb-terminal-header`;
   const terminalHeadTextSl = `${terminalHeaderSl} .bpttb-title`;
-  const starFlowerThemeSl = `${textTypingSl}.starFlower`;
-  const starFlowInlineSl = `${starFlowerThemeSl} .starFlower-inline`;
+  const starFlowerThemeSl = `${textTypingSl}.bpttb-starFlower`;
+  const starFlowInlineSl = `${starFlowerThemeSl} .bpttb-starFlower-inline`;
 
-  const themeThreeSl = `${textTypingSl}.neonGrid`;
-  const themeThreeIconSl = `${themeThreeSl} .neonGrid-icon`;
+  const themeThreeSl = `${textTypingSl}.bpttb-neonGrid`;
+  const themeThreeIconSl = `${themeThreeSl} .bpttb-neonGrid-icon`;
 
-  const themeThreePrefixSl = `${themeThreeSl} .neonGrid-prefix`;
-  const themeThreeTypingSl = `${themeThreeSl} .neonGrid-typing`;
-  const themeThreeSuffixSl = `${themeThreeSl} .neonGrid-suffix`;
+  const themeThreePrefixSl = `${themeThreeSl} .bpttb-neonGrid-prefix`;
+  const themeThreeTypingSl = `${themeThreeSl} .bpttb-neonGrid-typing`;
+  const themeThreeSuffixSl = `${themeThreeSl} .bpttb-neonGrid-suffix`;
 
-  const themeFourSl = `${textTypingSl}.auroraGlow`;
-  const themeFourIconSl = `${themeFourSl} .auroraGlow-icon`;
-  const themeFourPrefixSl = `${themeFourSl} .auroraGlow-prefix`;
-  const themeFourTypingSl = `${themeFourSl} .auroraGlow-typing`;
-  const themeFourSuffixSl = `${themeFourSl} .auroraGlow-suffix`;
+  const themeFourSl = `${textTypingSl}.bpttb-auroraGlow`;
+  const themeFourIconSl = `${themeFourSl} .bpttb-auroraGlow-icon`;
+  const themeFourPrefixSl = `${themeFourSl} .bpttb-auroraGlow-prefix`;
+  const themeFourTypingSl = `${themeFourSl} .bpttb-auroraGlow-typing`;
+  const themeFourSuffixSl = `${themeFourSl} .bpttb-auroraGlow-suffix`;
 
-  const themeFiveSl = `${textTypingSl}.cyberWave`;
-  const themeFiveFrameSl = `${themeFiveSl} .cyberWave`;
-  const themeFiveIconSl = `${themeFiveFrameSl} .cyberWave-icon`;
-  const themeFivePrefixSl = `${themeFiveFrameSl} .cyberWave-prefix`;
-  const themeFiveTypingSl = `${themeFiveFrameSl} .cyberWave-typing`;
-  const themeFiveSuffixSl = `${themeFiveFrameSl} .cyberWave-suffix`;
+  const themeFiveSl = `${textTypingSl}.bpttb-cyberWave`;
+  const themeFiveFrameSl = `${themeFiveSl} .bpttb-cyberWave`;
+  const themeFiveIconSl = `${themeFiveFrameSl} .bpttb-cyberWave-icon`;
+  const themeFivePrefixSl = `${themeFiveFrameSl} .bpttb-cyberWave-prefix`;
+  const themeFiveTypingSl = `${themeFiveFrameSl} .bpttb-cyberWave-typing`;
+  const themeFiveSuffixSl = `${themeFiveFrameSl} .bpttb-cyberWave-suffix`;
 
   const bgStyle = isCustomBG
     ? getBackgroundCSS(background) // eta asbe "background: rgba(...)"
@@ -106,14 +107,14 @@ const Style = ({ attributes: savedAttributes, id }) => {
 		${googleFontLink(suffixTypo)}
 		@keyframes bpttbCursorBlink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
 
-		${getTypoCSS(`${textTypingSl} .prefixText`, prefixTypo)?.styles}
+		${getTypoCSS(`${textTypingSl} .bpttb-prefixText`, prefixTypo)?.styles}
 		${
       getTypoCSS(
-        `${textTypingSl} .typingContents, ${textTypingSl} .typed-cursor`,
+        `${textTypingSl} .bpttb-typingContents, ${textTypingSl} .typed-cursor`,
         typingContentsTypo,
       )?.styles
     }
-		${getTypoCSS(`${textTypingSl} .suffixText`, suffixTypo)?.styles}
+		${getTypoCSS(`${textTypingSl} .bpttb-suffixText`, suffixTypo)?.styles}
 		${getTypoCSS(`${terminalHeadTextSl}`, terminalHeadTypo)?.styles}
 		${getTypoCSS(`${starFlowInlineSl} .bpttb-textAnimate`, typingContentsTypo)?.styles}
 		${getTypoCSS(`${themeThreePrefixSl}`, prefixTypo)?.styles}
@@ -156,11 +157,11 @@ const Style = ({ attributes: savedAttributes, id }) => {
 			${isValidCSS("padding", getSpaceCSS(padding))}
 			${getBorderCSS(border)}
 		}
-		${textTypingSl} .prefixText{
+		${textTypingSl} .bpttb-prefixText{
 			${isValidCSS("color", prefixColor)}
 			margin: 0;
 		}
-		${textTypingSl} .suffixText{
+		${textTypingSl} .bpttb-suffixText{
 			${isValidCSS("color", suffixColor)}
 			margin: 0;
 		}

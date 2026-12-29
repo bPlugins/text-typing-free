@@ -1,0 +1,5 @@
+// A card grows with its text, so a long text never squeezes the button.
+.bPlDashboardWelcome .contentRow .bPlDashboardWelcomeInfo .infoCard.bPlDashboardCard {
+	height: auto;
+	min-height: 180px;
+}

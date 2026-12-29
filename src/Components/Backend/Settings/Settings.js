@@ -41,6 +41,7 @@ import {
 import { withSelect } from "@wordpress/data";
 import { produce } from "immer";
 import { themeSwitch } from "../../../utils/function";
+import { decodeEntities } from "../../../utils/decodeEntities";
 import { knownTheme, pricingUrl } from "../../../utils/data";
 import { generalStyleTabs, themePresets } from "../../../utils/options";
 import ThemeSwitcher from "../../../utils/panel/ThemeSwitcher";
@@ -132,7 +133,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                   </PanelBody>
 
                   <PanelBody
-                    className="bPlPanelBody addRemoveItems"
+                    className="bPlPanelBody"
                     title={__("Texts", "text-typing")}>
                     {theme === "terminal" && (
                       <>
@@ -140,7 +141,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                           {__("Terminal Heading Text:", "text-typing")}
                         </Label>
                         <TextControl
-                          value={headerText}
+                          value={decodeEntities(headerText)}
                           onChange={(val) =>
                             setAttributes({
                               terminal: {
@@ -591,7 +592,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                         {/* Height options */}
                         <PanelRow>
                           <Label className="bPlMB5">
-                            {__("Max Height:", "text-typing")}
+                            {__("Height:", "text-typing")}
                           </Label>
                           <Device />
                         </PanelRow>

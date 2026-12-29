@@ -1,6 +1,6 @@
 import { useBlockProps } from '@wordpress/block-editor';
 import { withSelect } from "@wordpress/data";
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { tabController } from '../../../../bpl-tools/utils/functions';
 
@@ -22,10 +22,10 @@ const Edit = props => {
 	const isBlockEditor = window?.wp?.blockEditor;
 
 	const id = `${prefix}-${clientId}`;
-	const safe = safeAttributes(attributes);
+	const safe = useMemo(() => safeAttributes(attributes), [attributes]);
 
 	return <>
-		<Settings attributes={attributes} setAttributes={setAttributes} device={device} setDevice={setDevice} clientId={clientId} />
+		<Settings attributes={safe} setAttributes={setAttributes} device={device} setDevice={setDevice} clientId={clientId} />
 
 		<div {...useBlockProps()} id={id}>
 			<Style attributes={safe} id={id} />

@@ -44,3 +44,16 @@
     transition: none !important;
   }
 }
+
+// The text from the server, until the script draws the theme.
+.bpttb-static {
+  font-size: var(--bpttb-size-desktop);
+
+  @media (max-width: 1024px) {
+    font-size: var(--bpttb-size-tablet);
+  }
+
+  @media (max-width: 640px) {
+    font-size: var(--bpttb-size-mobile);
+  }
+}

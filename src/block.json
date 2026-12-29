@@ -260,7 +260,8 @@
   },
   "example": {
     "attributes": {
-      "preview": true
+      "prefixText": "We create ",
+      "typingContents": [{ "text": "WordPress Plugins", "color": "#52c41a" }]
     }
   },
   "editorScript": [

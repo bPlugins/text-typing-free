@@ -1,10 +1,10 @@
-.ttbTextTyping.starFlower {
+.ttbTextTyping.bpttb-starFlower {
   position: relative;
   display: flex;
   box-sizing: border-box;
 }
 
-.ttbTextTyping.starFlower .bpttb-textAnimate {
+.ttbTextTyping.bpttb-starFlower .bpttb-textAnimate {
   position: relative;
   display: flex;
   justify-content: center;
@@ -16,24 +16,24 @@
   text-align: center;
 }
 
-.ttbTextTyping.starFlower .starFlower-inline {
+.ttbTextTyping.bpttb-starFlower .bpttb-starFlower-inline {
   display: inline-flex;
   align-items: center;
 }
 
-.ttbTextTyping.starFlower .prefixText,
-.ttbTextTyping.starFlower .bpttb-textAnimate,
-.ttbTextTyping.starFlower .suffixText {
+.ttbTextTyping.bpttb-starFlower .bpttb-prefixText,
+.ttbTextTyping.bpttb-starFlower .bpttb-textAnimate,
+.ttbTextTyping.bpttb-starFlower .bpttb-suffixText {
   display: inline-block;
   white-space: pre;
 }
 
-.ttbTextTyping.starFlower .bpttb-textAnimate span {
+.ttbTextTyping.bpttb-starFlower .bpttb-textAnimate span {
   font-size: inherit;
 }
 
 @media (max-width: 768px) {
-  .ttbTextTyping.starFlower .bpttb-textAnimate {
+  .ttbTextTyping.bpttb-starFlower .bpttb-textAnimate {
     font-size: 2rem;
   }
 }

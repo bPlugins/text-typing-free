@@ -59,7 +59,7 @@ const CopyShortcode = ({ shortcode }) => {
         </button>
       </div>
       <span className="bpttb-shortcode-label">
-        {__("Copy the shortcode and use it anywhere.", "text-typing")}
+        {__("Copy the shortcode and use it anywhere. It shows the typing blocks of this item, no other blocks.", "text-typing")}
       </span>
     </div>
   );

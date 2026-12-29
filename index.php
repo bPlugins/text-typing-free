@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Text Typing - Block
+ * Plugin Name: Text Typing – grab attention with animated typing headlines
  * Plugin URI: https://bplugins.com/
  * Description: Adds an animated typing effect to headings and text.
  * Version: 2.2.7
@@ -21,6 +21,10 @@ if ( !defined( 'ABSPATH' ) ) {
 // Do nothing while the Pro plugin is active, and switch this one off.
 $bpttb_pro_active = ( static function ( $self ) {
 	$pro     = array_diff( array( 'text-typing-pro/index.php', 'text-typing/index.php' ), array( $self ) );
+	// A Pro folder deleted by hand stays in the list of active plugins.
+	$pro     = array_filter( $pro, static function ( $file ) {
+		return file_exists( WP_PLUGIN_DIR . '/' . $file );
+	} );
 	$network = is_multisite() ? array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) : array();
 	if ( array_intersect( $pro, $network ) ) {
 		return 'off';
@@ -61,8 +65,8 @@ if ( 'off' === $bpttb_pro_active ) {
 			return;
 		}
 		$message = $bpttb_just_activated
-			? __( 'Text Typing - Block was not activated because Text Typing Pro is active. Your typing blocks and shortcodes keep working with Pro.', 'text-typing' )
-			: __( 'Text Typing - Block was turned off because Text Typing Pro is active. Your typing blocks and shortcodes keep working with Pro.', 'text-typing' );
+			? __( 'Text Typing was not activated because Text Typing Pro is active. Your typing blocks and shortcodes keep working with Pro.', 'text-typing' )
+			: __( 'Text Typing was turned off because Text Typing Pro is active. Your typing blocks and shortcodes keep working with Pro.', 'text-typing' );
 		echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( $message ) . '</p></div>';
 	} );
 	return;
@@ -75,7 +79,9 @@ define( 'BPTTB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
 // Clears this plugin's old entry from the fs_active_plugins option.
 require_once BPTTB_DIR_PATH . 'includes/options.php';
+require_once BPTTB_DIR_PATH . 'includes/rest-controller.php';
 require_once BPTTB_DIR_PATH . 'includes/forget-old-freemius-sdk.php';
+require_once BPTTB_DIR_PATH . 'includes/static-text.php';
 require_once __DIR__ . '/includes/plugin-links.php';
 require_once __DIR__ . '/includes/block-category.php';
 
@@ -89,47 +95,11 @@ require_once BPTTB_DIR_PATH . 'includes/review-notice.php';
 require_once BPTTB_DIR_PATH . 'includes/Pricing.php';
 new BPTTB\Pricing();
 
-// Inline tags allowed in the static text.
-function bpttb_free_inline_tags() {
-	$allowed = array();
-	foreach ( array( 'b', 'strong', 'i', 'em', 'u', 's', 'strike', 'del', 'mark', 'small', 'sub', 'sup', 'br', 'span' ) as $tag ) {
-		$allowed[ $tag ] = array();
-	}
-	return $allowed;
-}
-
-// Icon addresses: web addresses, relative paths and image data URIs only.
-function bpttb_free_safe_icon_url( $url ) {
-	if ( ! is_string( $url ) ) {
-		return '';
-	}
-	$check = preg_replace( '/[\x00-\x20]/', '', $url );
-	if ( preg_match( '/^([a-z][a-z0-9+.\-]*):/i', $check, $scheme ) ) {
-		$name = strtolower( $scheme[1] );
-		if ( ! in_array( $name, array( 'http', 'https' ), true ) && ! ( 'data' === $name && 0 === stripos( $check, 'data:image/' ) ) ) {
-			return '';
-		}
-	}
-	return $url;
-}
-
-// Static text printed inside the block, so it shows without JavaScript. Escape it with bpttb_free_inline_tags() when printing.
-function bpttb_free_static_text( $attributes ) {
-	$lines = isset( $attributes['typingContents'] ) && is_array( $attributes['typingContents'] ) ? $attributes['typingContents'] : array();
-	$first = isset( $lines[0]['text'] ) && is_string( $lines[0]['text'] ) ? $lines[0]['text'] : '';
-	$parts = array(
-		isset( $attributes['prefixText'] ) && is_string( $attributes['prefixText'] ) ? $attributes['prefixText'] : '',
-		$first,
-		isset( $attributes['suffixText'] ) && is_string( $attributes['suffixText'] ) ? $attributes['suffixText'] : '',
-	);
-	$parts = array_filter( array_map( 'trim', $parts ), 'strlen' );
-	return implode( ' ', $parts );
-}
-
 
 class BPTTB_Free_Plugin {
 	function __construct(){
 		add_action( 'enqueue_block_assets', [$this, 'enqueueBlockAssets'] );
+		add_filter( 'block_type_metadata', [$this, 'setBlockVersion'] );
 		add_action( 'init', [$this, 'onInit'] );
 
 		// sub menu function hooks
@@ -241,16 +211,17 @@ class BPTTB_Free_Plugin {
 			return $this->displayContent($post);
 		}
 
-		public function displayContent($post) {
-			// The first block that prints a typing text, which may sit inside a Group or Columns block.
+		// Only typing blocks, also those inside a Group or Columns block.
+		private function renderTypingBlocks( $blocks ) {
 			$html = '';
-			foreach (parse_blocks($post->post_content) as $item) {
-				$html = render_block($item);
-				if (false !== strpos($html, 'wp-block-ttb-text-typing')) {
-					break;
-				}
-				$html = '';
+			foreach ( $blocks as $block ) {
+				$html .= 'ttb/text-typing' === $block['blockName'] ? render_block( $block ) : $this->renderTypingBlocks( $block['innerBlocks'] );
 			}
+			return $html;
+		}
+
+		public function displayContent($post) {
+			$html = $this->renderTypingBlocks( parse_blocks( $post->post_content ) );
 
 			// The block's render.php already escapes all dynamic data (esc_attr).
 			// Restrict the returned markup to the wrapper div + the data attribute
@@ -263,11 +234,8 @@ class BPTTB_Free_Plugin {
 					'data-attributes' => true,
 				),
 			);
-			foreach ( array( 'b', 'strong', 'i', 'em', 'u', 's', 'strike', 'del', 'mark', 'small', 'sub', 'sup', 'br', 'span' ) as $tag ) {
-				$allowed_html[ $tag ] = array();
-			}
 
-			return wp_kses( $html, $allowed_html );
+			return wp_kses( $html, $allowed_html + bpttb_free_inline_tags() );
 		}
 
 		// Custom Post Type function calls
@@ -295,6 +263,7 @@ class BPTTB_Free_Plugin {
 					'public' => false,
 					'show_ui' => true,
 					'show_in_rest' => true,
+					'rest_controller_class' => BPTTB\Rest_Controller::class,
 					'rewrite' => false,
 					'query_var' => false,
 					'menu_icon' =>  'data:image/svg+xml;base64,' . base64_encode($menuIcon),
@@ -352,22 +321,40 @@ class BPTTB_Free_Plugin {
 
 	function onInit() {
 		$block = register_block_type( __DIR__ . '/build' );
-		$flag  = self::googleFontsFlag();
-		if ( $block ) {
-			// The editor also gets where the setting is, for the note in the Typography control.
-			$editor = $flag;
-			if ( current_user_can( 'manage_options' ) ) {
-				$editor .= 'window.bpttbGoogleFontsUrl=' . wp_json_encode( admin_url( 'edit.php?post_type=text-typing&page=ttb_demo_page#/settings' ) ) . ';';
-				$editor .= 'window.bpttbPricingUrl=' . wp_json_encode( admin_url( 'edit.php?post_type=text-typing&page=ttb_demo_page#/pricing' ) ) . ';';
-			}
-
-			// Only editor screens and pages that load the block scripts get these.
-			foreach ( array( array( $block->editor_script_handles, $editor ), array( $block->view_script_handles, $flag ) ) as list( $handles, $script ) ) {
-				if ( ! empty( $handles[0] ) && $script ) {
-					wp_add_inline_script( $handles[0], $script, 'before' );
-				}
-			}
+		if ( ! $block || ! is_admin() || empty( $block->editor_script_handles[0] ) ) {
+			return;
 		}
+
+		// The editor also gets where the setting is, for the note in the Typography control.
+		$script = self::googleFontsFlag();
+		if ( current_user_can( 'manage_options' ) ) {
+			$script .= 'window.bpttbGoogleFontsUrl=' . wp_json_encode( admin_url( 'edit.php?post_type=text-typing&page=ttb_demo_page#/settings' ) ) . ';';
+			$script .= 'window.bpttbPricingUrl=' . wp_json_encode( admin_url( 'edit.php?post_type=text-typing&page=ttb_demo_page#/pricing' ) ) . ';';
+		}
+		if ( $script ) {
+			wp_add_inline_script( $block->editor_script_handles[0], $script, 'before' );
+		}
+	}
+
+	// Called by render.php, so only a page that shows the block reads the setting.
+	public static function addGoogleFontsFlag( $block_type ) {
+		static $done = false;
+		if ( $done || empty( $block_type->view_script_handles[0] ) ) {
+			return;
+		}
+		$done = true;
+		$flag = self::googleFontsFlag();
+		if ( $flag ) {
+			wp_add_inline_script( $block_type->view_script_handles[0], $flag, 'before' );
+		}
+	}
+
+	// The block's CSS files get the plugin version, so browsers load the new ones after an update.
+	function setBlockVersion( $metadata ) {
+		if ( 'ttb/text-typing' === ( $metadata['name'] ?? '' ) ) {
+			$metadata['version'] = BPTTB_PLUGIN_VERSION;
+		}
+		return $metadata;
 	}
 
 	/**

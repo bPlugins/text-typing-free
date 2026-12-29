@@ -14,7 +14,7 @@ add_filter( 'plugin_action_links_' . plugin_basename( dirname( __DIR__ ) . '/ind
 		return $links;
 	}
 
-	$links['ttb-dashboard'] = sprintf(
+	$links['bpttb-dashboard'] = sprintf(
 		'<a href="%s" target="_blank" rel="noopener" style="font-weight:700;color:#f18500;">%s</a>',
 		esc_url( admin_url( 'edit.php?post_type=text-typing&page=ttb_demo_page' ) ),
 		esc_html__( 'Dashboard!', 'text-typing' )

@@ -1,6 +1,7 @@
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
 const path = require('path');
+const { prefixNames } = require('./scripts/prefix-names');
 
 const plugins = defaultConfig.plugins.filter(p => {
 	if (Object.values(p).length === 2 && Object.values(p)?.[1]['filename'] && Object.values(p)?.[1]['filename'] === '[name]-rtl.css') {
@@ -41,7 +42,7 @@ const dropProOnlyStyles = {
 // popover, items panel, help tooltip, date picker, unused spacing, extra pricing and dashboard
 // parts). None of these class names appear in the built scripts or in the PHP files.
 const UNUSED_BPL =
-  /\.(bPlAutoTab|bPlColorPopover|bPlCustomPopover\w*|bPlDashboardButtons|bPlDashboardContainer|bPlDashboardDemosGallery|bPlInspectorInfo|bPlMediaArea|bPlMediaPlaceholder|bPlNowEditing|bPlToolbar|bPlUrlInput|bplItemTitle|bplMediaAreaErrorMessage|duplicateItem|fcPlanPro|flex[1-6]|helpTooltip|itemAction|mediaAreaContainer|mediaButton|mediaDelete|mediaImage|mediaPlusBtn\w+|pricingFeatureCheck|pricingLicenseBtn|pricingLicenseSwitcher|pricingMultiPlanFeatures|bPlGap(?:0|3|5|10|15|20|35)|bPlMT(?:3|30|35)|bPlMB(?:3|20|30|35)|bPlML(?:0|3|10|15|20|30|35)|bPlMR(?:0|3|5|10|15|20|30|35)|rateUs|removeItem|helpItem|planBadge\.isPro|css-[a-z0-9]+-\w+|bPlButton[^\s,]*\.(?:variant-(?:secondary|danger)|outline|white|size-(?:small|medium))|CalendarDay\w*|DayPickerNavigation\w*)(?![\w-])/;
+  /\.(bPlAutoTab|bPlColorPopover|bPlCustomPopover\w*|bPlDashboardButtons|bPlDashboardContainer|bPlDashboardDemosGallery|bPlInspectorInfo|bPlMediaArea|bPlMediaPlaceholder|bPlNowEditing|bPlToolbar|bPlUrlInput|bPlTabPanel\.mini|bplItemTitle|bplMediaAreaErrorMessage|duplicateItem|fcPlanPro|flex[1-6]|helpTooltip|itemAction|mediaAreaContainer|mediaButton|mediaDelete|mediaImage|mediaPlusBtn\w+|pricingFeatureCheck|pricingLicenseBtn|pricingLicenseSwitcher|pricingMultiPlanFeatures|bPlDashboardPricingLoading|bPlDashboardFeatureCompareLoading|pricingLoadingSpinner|fcSpinner|videoBtn|components-(?:datetime|checkbox-control|radio-control|form-token-field|notice)\w*|bPlGap(?:0|3|5|10|15|20|35)|bPlMT(?:3|15|30|35)|bPlMB(?:0|3|15|20|30|35)|bPlML(?:0|3|5|10|15|20|30|35)|bPlMR(?:0|3|5|10|15|20|30|35)|rateUs|removeItem|helpItem|planBadge\.isPro|css-[a-z0-9]+-[\w-]+|bPlButton[^\s,]*\.(?:variant-(?:secondary|danger)|outline|white|size-(?:small|medium))|CalendarDay\w*|DayPickerNavigation\w*)(?![\w-])/;
 const dropUnusedBplStyles = {
   postcssPlugin: "drop-unused-bpl-styles",
   Rule(rule) {
@@ -74,6 +75,31 @@ const keepUpgradeArrowOutlined = {
   },
 };
 
+// The shared styles carry this plugin's names, see scripts/prefix-names.js.
+const prefixStyles = {
+  postcssPlugin: "prefix-styles",
+  OnceExit(root) {
+    root.walkRules((rule) => {
+      rule.selector = prefixNames(rule.selector).replace(/(AdvertiseCard .*)\.badge\b/g, "$1.bpttb-badge");
+    });
+    root.walkDecls((decl) => {
+      decl.prop = prefixNames(decl.prop);
+      decl.value = prefixNames(decl.value);
+    });
+    root.walkAtRules("keyframes", (atRule) => {
+      atRule.params = prefixNames(atRule.params);
+    });
+    // Animations of the parts that were left out above.
+    const used = [];
+    root.walkDecls(/^animation/, (decl) => used.push(decl.value));
+    root.walkAtRules("keyframes", (atRule) => {
+      if (atRule.params.startsWith("bpttbPl") || atRule.params.startsWith("bpttbBpl")) {
+        if (!used.some((value) => value.includes(atRule.params))) atRule.remove();
+      }
+    });
+  },
+};
+
 const withFontImportsDropped = (loader) => {
   if (typeof loader !== "object" || !loader.loader?.includes("postcss-loader")) {
     return loader;
@@ -85,7 +111,7 @@ const withFontImportsDropped = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, dropProOnlyStyles, dropUnusedBplStyles, keepUpgradeArrowOutlined],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, dropProOnlyStyles, dropUnusedBplStyles, keepUpgradeArrowOutlined, prefixStyles],
       },
     },
   };
@@ -96,7 +122,7 @@ const rules = [
     Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withFontImportsDropped) } : rule,
   ),
   {
-    test: /bpl-tools[\\/].*\.jsx?$/,
+    test: /\.jsx?$/,
     exclude: /node_modules/,
     enforce: "pre",
     use: path.resolve(__dirname, "scripts/wording-loader.js"),

@@ -7,7 +7,7 @@ export default () => ({
     {
       "id": "33452",
       "name": "free",
-      "title": "Free",
+      "title": __("Free", "text-typing"),
       "features": [
         {
           "title": __("Typing Text Block: Type & Delete Animation", "text-typing")
@@ -56,7 +56,7 @@ export default () => ({
     {
       "id": "33453",
       "name": "pro",
-      "title": "Pro",
+      "title": __("Pro", "text-typing"),
       "pricing": [
         {
           "licenses": 1,

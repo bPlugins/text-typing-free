@@ -18,7 +18,7 @@ const ALLOWED_TAGS = new Set([
   'MARK', 'SMALL', 'SUB', 'SUP', 'BR', 'SPAN',
 ]);
 
-const sanitizeNode = (sourceNode, doc) => {
+const sanitizeNode = (sourceNode, doc, tags) => {
   const out = [];
   sourceNode.childNodes.forEach((child) => {
     if (child.nodeType === Node.TEXT_NODE) {
@@ -29,8 +29,8 @@ const sanitizeNode = (sourceNode, doc) => {
       // Comments, processing instructions, etc. — drop entirely.
       return;
     }
-    const sanitizedChildren = sanitizeNode(child, doc);
-    if (ALLOWED_TAGS.has(child.tagName)) {
+    const sanitizedChildren = sanitizeNode(child, doc, tags);
+    if (tags.has(child.tagName)) {
       const clean = doc.createElement(child.tagName);
       sanitizedChildren.forEach((n) => clean.appendChild(n));
       out.push(clean);
@@ -42,7 +42,7 @@ const sanitizeNode = (sourceNode, doc) => {
   return out;
 };
 
-export const sanitizeTypedHtml = (html) => {
+export const sanitizeTypedHtml = (html, tags = ALLOWED_TAGS) => {
   if (!html) return '';
   if (typeof window === 'undefined' || typeof DOMParser === 'undefined') {
     // No DOM available (shouldn't happen in view.js/Edit.js, but fail safe).
@@ -50,7 +50,7 @@ export const sanitizeTypedHtml = (html) => {
   }
   const parsed = new DOMParser().parseFromString(String(html), 'text/html');
   const wrapper = document.createElement('div');
-  sanitizeNode(parsed.body, document).forEach((n) => wrapper.appendChild(n));
+  sanitizeNode(parsed.body, document, tags).forEach((n) => wrapper.appendChild(n));
   return wrapper.innerHTML;
 };
 

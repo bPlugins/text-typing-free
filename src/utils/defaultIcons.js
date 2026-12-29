@@ -31,7 +31,8 @@ const safeIconUrl = (url) => {
   return name === "http" || name === "https" || isImageData ? url : undefined;
 };
 
-export const iconSrc = (url = "") => {
+export const iconSrc = (saved) => {
+  const url = "string" === typeof saved ? saved : "";
   const key = Object.keys(legacy).find((path) => url.endsWith(path));
-  return key ? legacy[key] : safeIconUrl(String(url));
+  return key ? legacy[key] : safeIconUrl(url);
 };

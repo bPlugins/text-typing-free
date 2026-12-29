@@ -25,9 +25,9 @@ export const themeSwitch = (theme = "default", attributes) =>
         draft["backDelay"] = 500;
         draft["background"]["color"] = "transparent";
         draft["typingContentsTypo"]["fontSize"] = {
-          desktop: "22",
-          tablet: "20",
-          mobile: "18",
+          desktop: "22px",
+          tablet: "20px",
+          mobile: "18px",
         };
         draft["padding"] = { vertical: "10px", horizontal: "15px" };
         draft["animatedSize"]["width"] = {
@@ -41,9 +41,9 @@ export const themeSwitch = (theme = "default", attributes) =>
           mobile: "",
         };
         draft["prefixTypo"]["fontSize"] = {
-          desktop: "22",
-          tablet: "20",
-          mobile: "18",
+          desktop: "22px",
+          tablet: "20px",
+          mobile: "18px",
         };
         draft["border"] = {
           radius: "0px",
@@ -61,9 +61,9 @@ export const themeSwitch = (theme = "default", attributes) =>
         draft["backDelay"] = 500;
         draft["background"]["color"] = "#fff";
         draft["typingContentsTypo"]["fontSize"] = {
-          desktop: "20",
-          tablet: "18",
-          mobile: "16",
+          desktop: "20px",
+          tablet: "18px",
+          mobile: "16px",
         };
         draft["padding"] = { vertical: "10px", horizontal: "15px" };
         draft["animatedSize"]["width"] = {
@@ -77,9 +77,9 @@ export const themeSwitch = (theme = "default", attributes) =>
           mobile: "",
         };
         draft["prefixTypo"]["fontSize"] = {
-          desktop: "22",
-          tablet: "20",
-          mobile: "18",
+          desktop: "22px",
+          tablet: "20px",
+          mobile: "18px",
         };
         draft["prefixTypo"]["fontWeight"] = 400;
         draft["border"] = {
@@ -98,9 +98,9 @@ export const themeSwitch = (theme = "default", attributes) =>
         draft["backDelay"] = 1500;
         draft["background"]["color"] = "#22292C";
         draft["typingContentsTypo"]["fontSize"] = {
-          desktop: "30",
-          tablet: "25",
-          mobile: "20",
+          desktop: "30px",
+          tablet: "25px",
+          mobile: "20px",
         };
         draft["padding"] = { vertical: "10px", horizontal: "15px" };
         draft["animatedSize"]["width"] = {
@@ -114,9 +114,9 @@ export const themeSwitch = (theme = "default", attributes) =>
           mobile: "",
         };
         draft["prefixTypo"]["fontSize"] = {
-          desktop: "22",
-          tablet: "20",
-          mobile: "18",
+          desktop: "22px",
+          tablet: "20px",
+          mobile: "18px",
         };
         draft["prefixTypo"]["fontWeight"] = 400;
         draft["border"] = {
@@ -135,9 +135,9 @@ export const themeSwitch = (theme = "default", attributes) =>
         draft["backDelay"] = 1000;
         draft["background"]["color"] = "transparent";
         draft["typingContentsTypo"]["fontSize"] = {
-          desktop: "30",
-          tablet: "25",
-          mobile: "20",
+          desktop: "30px",
+          tablet: "25px",
+          mobile: "20px",
         };
         draft["padding"] = { vertical: "30px", horizontal: "15px" };
         draft["animatedSize"]["width"] = {
@@ -151,9 +151,9 @@ export const themeSwitch = (theme = "default", attributes) =>
           mobile: "",
         };
         draft["prefixTypo"]["fontSize"] = {
-          desktop: "24",
-          tablet: "20",
-          mobile: "18",
+          desktop: "24px",
+          tablet: "20px",
+          mobile: "18px",
         };
         draft["prefixTypo"]["fontWeight"] = 600;
         draft["iconList"]["uploadIconUrl"] = treeIcon;
@@ -174,9 +174,9 @@ export const themeSwitch = (theme = "default", attributes) =>
         draft["background"]["color"] =
           "linear-gradient(135deg, #0a0a0f 0%, #141427 100%)";
         draft["typingContentsTypo"]["fontSize"] = {
-          desktop: "30",
-          tablet: "25",
-          mobile: "20",
+          desktop: "30px",
+          tablet: "25px",
+          mobile: "20px",
         };
         draft["padding"] = { vertical: "30px", horizontal: "15px" };
         draft["animatedSize"]["width"] = {
@@ -190,9 +190,9 @@ export const themeSwitch = (theme = "default", attributes) =>
           mobile: "",
         };
         draft["prefixTypo"]["fontSize"] = {
-          desktop: "24",
-          tablet: "20",
-          mobile: "18",
+          desktop: "24px",
+          tablet: "20px",
+          mobile: "18px",
         };
         draft["prefixTypo"]["fontWeight"] = 600;
         draft["iconList"]["uploadIconUrl"] = rocketIcon;
@@ -213,9 +213,9 @@ export const themeSwitch = (theme = "default", attributes) =>
         draft["backDelay"] = 1000;
         draft["background"]["color"] = "#0000";
         draft["typingContentsTypo"]["fontSize"] = {
-          desktop: "30",
-          tablet: "25",
-          mobile: "20",
+          desktop: "30px",
+          tablet: "25px",
+          mobile: "20px",
         };
         draft["padding"] = { vertical: "30px", horizontal: "15px" };
         draft["animatedSize"]["width"] = {
@@ -229,9 +229,9 @@ export const themeSwitch = (theme = "default", attributes) =>
           mobile: "",
         };
         draft["prefixTypo"]["fontSize"] = {
-          desktop: "24",
-          tablet: "20",
-          mobile: "18",
+          desktop: "24px",
+          tablet: "20px",
+          mobile: "18px",
         };
         draft["prefixTypo"]["fontWeight"] = 600;
         draft["iconList"]["uploadIconUrl"] = chartIcon;
@@ -244,6 +244,11 @@ export const themeSwitch = (theme = "default", attributes) =>
         draft["suffixTypo"]["textTransform"] = "capitalize";
         draft["textAlign"] = "center";
         break;
+    }
+
+    // No preset sets the suffix size, and the block default has no unit.
+    if (Object.values(attributes.suffixTypo?.fontSize || {}).every((size) => typeof size === "number")) {
+      draft["suffixTypo"]["fontSize"] = { ...draft["prefixTypo"]["fontSize"] };
     }
 
     // With an own prefix, an empty suffix is a choice too.

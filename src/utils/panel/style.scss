@@ -19,8 +19,9 @@ $brand: #146ef5;
     grid-template-columns: repeat(4, 1fr);
     gap: 14px;
 
-    .theme-card {
+    .bpttb-theme-card {
       cursor: pointer;
+      font: inherit;
       border-radius: 12px;
       padding: 12px 10px 10px;
       background: linear-gradient(180deg, #ffffff, #f9fafb);
@@ -29,21 +30,22 @@ $brand: #146ef5;
       text-align: center;
       position: relative;
 
-      &:hover {
+      &:hover,
+      &:focus-visible {
         transform: translateY(-3px);
         border-color: $brand;
         background: linear-gradient(180deg, #e9f1fe, #ffffff);
         box-shadow: 0 12px 24px rgba($brand, 0.18);
       }
 
-      &.active {
+      &.bpttb-active {
         border-color: $brand;
         background: linear-gradient(180deg, #e9f1fe, #ffffff);
         box-shadow:
           0 0 0 2px rgba($brand, 0.25),
           0 10px 22px rgba($brand, 0.15);
       }
-      .theme-preview {
+      .bpttb-theme-preview {
         height: 44px;
         border-radius: 8px;
         background: linear-gradient(135deg, #e5e7eb, #f3f4f6);
@@ -55,7 +57,7 @@ $brand: #146ef5;
         overflow: hidden;
         box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
 
-        .preview-sample {
+        .bpttb-preview-sample {
           font-size: 18px;
           font-weight: 800;
           line-height: 1;
@@ -63,7 +65,7 @@ $brand: #146ef5;
         }
       }
 
-      .theme-name {
+      .bpttb-theme-name {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -88,25 +90,25 @@ $brand: #146ef5;
     position: relative;
 
     // Keep the theme name the same color on hover/focus (no WP blue recolor)
-    &.components-button:not(.active):hover,
-    &.components-button:not(.active):focus {
+    &.components-button:not(.bpttb-active):hover,
+    &.components-button:not(.bpttb-active):focus {
       color: #1e1e1e;
     }
 
-    &.active {
+    &.bpttb-active {
       background: $brand;
       color: #fff;
     }
 
-    &.active.components-button:hover,
-    &.active.components-button:focus {
+    &.bpttb-active.components-button:hover,
+    &.bpttb-active.components-button:focus {
       color: #fff;
       background: $brand;
     }
   }
 
   // "More Themes" trigger button
-  .theme-trigger.components-button {
+  .bpttb-theme-trigger.components-button {
     color: $brand;
     box-shadow: inset 0 0 0 1px $brand;
 

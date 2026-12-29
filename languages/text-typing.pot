@@ -2,21 +2,21 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Text Typing - Block 2.2.7\n"
+"Project-Id-Version: Text Typing – grab attention with animated typing headlines 2.2.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/text-typing\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-29T03:25:17+00:00\n"
+"POT-Creation-Date: 2026-12-29T07:56:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: text-typing\n"
 
 #. Plugin Name of the plugin
 #: index.php
-msgid "Text Typing - Block"
+msgid "Text Typing – grab attention with animated typing headlines"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -36,10 +36,10 @@ msgid "bPlugins"
 msgstr ""
 
 #: includes/block-category.php:15
-#: index.php:282
-#: index.php:284
-#: index.php:285
-#: index.php:286
+#: index.php:250
+#: index.php:252
+#: index.php:253
+#: index.php:254
 #: build/index.js
 msgid "Text Typing"
 msgstr ""
@@ -221,46 +221,46 @@ msgid "Call-to-action band"
 msgstr ""
 
 #: includes/patterns.php:354
-msgid "A full-width band in the Cyber Wave theme to close a landing page, with one button."
+msgid "A dark band in the Cyber Wave theme to close a landing page, with one button."
 msgstr ""
 
 #: includes/patterns.php:360
 msgid "Ready to "
 msgstr ""
 
-#: includes/patterns.php:363
+#: includes/patterns.php:364
 msgid "see it running?"
 msgstr ""
 
-#: includes/patterns.php:367
+#: includes/patterns.php:368
 msgid "talk it through?"
 msgstr ""
 
-#: includes/patterns.php:371
+#: includes/patterns.php:372
 msgid "get started?"
 msgstr ""
 
-#: includes/patterns.php:387
+#: includes/patterns.php:388
 msgid "Book a demo"
 msgstr ""
 
-#: includes/patterns.php:399
+#: includes/patterns.php:400
 msgid "typing"
 msgstr ""
 
-#: includes/patterns.php:400
+#: includes/patterns.php:401
 msgid "typing text"
 msgstr ""
 
-#: includes/patterns.php:401
+#: includes/patterns.php:402
 msgid "text typing"
 msgstr ""
 
-#: includes/patterns.php:402
+#: includes/patterns.php:403
 msgid "headlines"
 msgstr ""
 
-#: includes/patterns.php:403
+#: includes/patterns.php:404
 msgid "animated text"
 msgstr ""
 
@@ -285,6 +285,12 @@ msgstr ""
 msgid "Upgrade"
 msgstr ""
 
+#: includes/rest-controller.php:31
+#: index.php:283
+#: index.php:304
+msgid "You do not have permission to perform this action."
+msgstr ""
+
 #. translators: %s: plugin name
 #: includes/review-notice.php:162
 msgid "Enjoying %s?"
@@ -306,76 +312,71 @@ msgstr ""
 msgid "I already did / don't show again"
 msgstr ""
 
-#: index.php:64
-msgid "Text Typing - Block was not activated because Text Typing Pro is active. Your typing blocks and shortcodes keep working with Pro."
+#: index.php:68
+msgid "Text Typing was not activated because Text Typing Pro is active. Your typing blocks and shortcodes keep working with Pro."
 msgstr ""
 
-#: index.php:65
-msgid "Text Typing - Block was turned off because Text Typing Pro is active. Your typing blocks and shortcodes keep working with Pro."
+#: index.php:69
+msgid "Text Typing was turned off because Text Typing Pro is active. Your typing blocks and shortcodes keep working with Pro."
 msgstr ""
 
-#: index.php:209
+#: index.php:179
 msgid "ShortCode"
 msgstr ""
 
-#: index.php:210
+#: index.php:180
 msgid "Date"
 msgstr ""
 
-#: index.php:219
+#: index.php:189
 msgid "ShortCode, press Enter to copy"
 msgstr ""
 
-#: index.php:220
+#: index.php:190
 #: build/index.js
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: index.php:287
+#: index.php:255
 #: build/dashboard.js
 msgid "ShortCode Generator"
 msgstr ""
 
-#: index.php:288
-#: index.php:289
+#: index.php:256
+#: index.php:257
 msgid "Add New ShortCode"
 msgstr ""
 
-#: index.php:290
+#: index.php:258
 msgid "Edit ShortCode"
 msgstr ""
 
-#: index.php:291
+#: index.php:259
 msgid "No typing text yet. Add your first one."
 msgstr ""
 
-#: index.php:292
+#: index.php:260
 msgid "Published"
 msgstr ""
 
-#: index.php:293
+#: index.php:261
 msgid "Updated"
 msgstr ""
 
-#: index.php:310
-#: index.php:331
+#: index.php:279
+#: index.php:300
 msgid "Invalid security token."
 msgstr ""
 
-#: index.php:314
-#: index.php:335
-msgid "You do not have permission to perform this action."
-msgstr ""
-
-#: index.php:323
+#: index.php:292
 msgid "Setting saved successfully."
 msgstr ""
 
-#: index.php:388
+#: index.php:375
 msgid "Help & Demo"
 msgstr ""
 
-#: index.php:389
+#: index.php:376
 msgid "Help & Demos"
 msgstr ""
 
@@ -560,7 +561,7 @@ msgid "Copied Successfully!"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Typing Text Block is a powerful and easy-to-use WordPress block that lets you create realistic typing text animations without any coding. Perfect for hero sections, banners, headlines, and call-to-action areas, it helps you highlight key messages in an engaging and modern way."
+msgid "Text Typing is a powerful and easy-to-use WordPress block that lets you create realistic typing text animations without any coding. Perfect for hero sections, banners, headlines, and call-to-action areas, it helps you highlight key messages in an engaging and modern way."
 msgstr ""
 
 #: build/dashboard.js
@@ -608,11 +609,11 @@ msgid "New Post"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Insert the Typing Text Block"
+msgid "Insert the Text Typing Block"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Click the <strong>+</strong> inserter and search <strong>Typing Text</strong>, then drop it into your content."
+msgid "Click the <strong>+</strong> inserter and search <strong>Text Typing</strong>, then drop it into your content."
 msgstr ""
 
 #: build/dashboard.js
@@ -740,7 +741,15 @@ msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with t
 msgstr ""
 
 #: build/dashboard.js
+msgid "View Full Changelog"
+msgstr ""
+
+#: build/dashboard.js
 msgid "Buy Now"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Free"
 msgstr ""
 
 #: build/dashboard.js
@@ -800,6 +809,10 @@ msgid "Optional Icon (3 Themes) & Icon Size"
 msgstr ""
 
 #: build/dashboard.js
+msgid "Pro"
+msgstr ""
+
+#: build/dashboard.js
 msgid "Animated Headline Block"
 msgstr ""
 
@@ -848,7 +861,7 @@ msgid "Reflection Text Block"
 msgstr ""
 
 #: build/index.js
-msgid "Copy the shortcode and use it anywhere."
+msgid "Copy the shortcode and use it anywhere. It shows the typing blocks of this item, no other blocks."
 msgstr ""
 
 #: build/index.js
@@ -992,7 +1005,7 @@ msgid "Width:"
 msgstr ""
 
 #: build/index.js
-msgid "Max Height:"
+msgid "Height:"
 msgstr ""
 
 #: build/index.js
@@ -1045,6 +1058,18 @@ msgstr ""
 
 #: build/index.js
 msgid "Get Pro Access"
+msgstr ""
+
+#: build/index.js
+msgid "Desktop"
+msgstr ""
+
+#: build/index.js
+msgid "Tablet"
+msgstr ""
+
+#: build/index.js
+msgid "Mobile"
 msgstr ""
 
 #: build/dashboard.js build/index.js
@@ -1110,21 +1135,9 @@ msgctxt "block keyword"
 msgid "rotating text"
 msgstr ""
 
-#. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
-msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
-msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
 #. translators: 1: Number of demos, 2: Demo category name.
 msgid "<strong>%1$d</strong> demo in %2$s"
 msgid_plural "<strong>%1$d</strong> demos in %2$s"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of demos. <search /> is replaced with the search term.
-msgid "<strong>%d</strong> demo matching \"<search />\""
-msgid_plural "<strong>%d</strong> demos matching \"<search />\""
 msgstr[0] ""
 msgstr[1] ""
 
@@ -1208,7 +1221,7 @@ msgid "Want the Pro features?"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgid "The Pro plugin adds the blocks marked Pro above, future updates, and priority support — backed by a 14 days money-back guarantee."
 msgstr ""
 
 #: build/dashboard.js
@@ -1267,14 +1280,6 @@ msgid "Feature"
 msgstr ""
 
 #: build/dashboard.js
-msgid "Free"
-msgstr ""
-
-#: build/dashboard.js
-msgid "Pro"
-msgstr ""
-
-#: build/dashboard.js
 msgid "No features match your search."
 msgstr ""
 
@@ -1294,18 +1299,6 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#. translators: %d: Number of plugins. <search /> is replaced with the search term.
-msgid "<strong>%d</strong> plugin matching \"<search />\""
-msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %d: Number of plugins.
-msgid "<strong>%d</strong> plugin"
-msgid_plural "<strong>%d</strong> plugins"
-msgstr[0] ""
-msgstr[1] ""
-
 #: build/dashboard.js
 msgid "/mo"
 msgstr ""
@@ -1316,6 +1309,10 @@ msgstr ""
 
 #: build/dashboard.js
 msgid "Pick the plan that fits your project"
+msgstr ""
+
+#: build/dashboard.js
+msgid "Same powerful features on every plan — just choose how many sites you need."
 msgstr ""
 
 #: build/dashboard.js
@@ -1371,6 +1368,10 @@ msgid "Can I upgrade my plan later?"
 msgstr ""
 
 #: build/dashboard.js
+msgid "Yes. You can upgrade any time from your account."
+msgstr ""
+
+#: build/dashboard.js
 msgid "Will I receive updates if I purchase a lifetime license?"
 msgstr ""
 
@@ -1383,7 +1384,7 @@ msgid "What happens after my license expires?"
 msgstr ""
 
 #: build/dashboard.js
-msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
+msgid "The plugin keeps working forever. Updates and support stop unless you renew."
 msgstr ""
 
 #: build/dashboard.js
@@ -1750,6 +1751,10 @@ msgstr ""
 
 #: build/index.js
 msgid "Image"
+msgstr ""
+
+#: build/index.js
+msgid "See what the Pro version adds."
 msgstr ""
 
 #: build/index.js

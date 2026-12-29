@@ -1,3 +1,4 @@
+import './Welcome.scss';
 import Welcome from "../../../bpl-tools/Admin/Welcome";
 
 import { welcomeInfo } from "../utils/data";

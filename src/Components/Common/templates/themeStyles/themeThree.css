@@ -1,4 +1,4 @@
-.wp-block-ttb-text-typing .neonGrid {
+.bpttb-neonGrid {
   color: #fff;
   text-align: center;
   height: auto;
@@ -8,7 +8,7 @@
   font-family: "Segoe UI", sans-serif;
   box-sizing: border-box;
 }
-.wp-block-ttb-text-typing .neonGrid::before {
+.bpttb-neonGrid::before {
   content: "";
   position: absolute;
   top: 0;
@@ -21,40 +21,40 @@
   z-index: 0;
 }
 
-.wp-block-ttb-text-typing .neonGrid-icon {
+.bpttb-neonGrid-icon {
   z-index: 1;
   position: relative;
 }
 
-.wp-block-ttb-text-typing .neonGrid-icon img {
+.bpttb-neonGrid-icon img {
   object-fit: contain;
   filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.3));
 }
 
-.wp-block-ttb-text-typing .neonGrid-prefix {
+.bpttb-neonGrid-prefix {
   z-index: 1;
   position: relative;
 }
 
-.wp-block-ttb-text-typing .neonGrid-typing {
+.bpttb-neonGrid-typing {
   z-index: 1;
   position: relative;
 }
 
-.wp-block-ttb-text-typing .neonGrid-typing span {
+.bpttb-neonGrid-typing span {
   text-shadow: 0px 0px 8px rgba(0, 255, 200, 0.7), -2px -2px 8px rgba(255, 0, 255, 0.7);
   line-height: 1;
   vertical-align: middle;
 }
 
-.wp-block-ttb-text-typing .neonGrid-typing .typed-cursor {
+.bpttb-neonGrid-typing .typed-cursor {
   display: inline-block;
   vertical-align: middle;
   font-weight: bold;
   font-size: inherit;
 }
 
-.wp-block-ttb-text-typing .neonGrid-suffix {
+.bpttb-neonGrid-suffix {
   margin-top: 15px;
   font-size: 20px;
   opacity: 0.85;

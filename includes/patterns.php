@@ -35,7 +35,7 @@ function bpttb_pattern_block( $attrs = array() ) {
 		$attrs
 	);
 
-	return '<!-- wp:ttb/text-typing ' . wp_json_encode( $attrs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . ' /-->';
+	return '<!-- wp:ttb/text-typing ' . serialize_block_attributes( $attrs ) . ' /-->';
 }
 
 /**
@@ -351,13 +351,14 @@ function bpttb_register_patterns() {
 	/* Call-to-action band ------------------------------------------------ */
 	$patterns['cta-band'] = array(
 		'title'       => __( 'Call-to-action band', 'text-typing' ),
-		'description' => __( 'A full-width band in the Cyber Wave theme to close a landing page, with one button.', 'text-typing' ),
+		'description' => __( 'A dark band in the Cyber Wave theme to close a landing page, with one button.', 'text-typing' ),
 		'keywords'    => array( 'cta', 'call to action', 'banner', 'footer' ),
 		'content'     => bpttb_pattern_group(
 			bpttb_pattern_block(
 				array(
 					'themes'             => array( 'theme' => 'cyberWave' ),
 					'prefixText'         => __( 'Ready to ', 'text-typing' ),
+					'prefixColor'        => '#ffffff',
 					'typingContents'     => array(
 						array(
 							'text'  => __( 'see it running?', 'text-typing' ),

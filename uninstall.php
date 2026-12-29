@@ -14,12 +14,12 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 // Pro uses the same posts and options, and so does a second copy of this plugin.
-// Keep everything while another plugin with this text domain is installed, whatever its folder is called.
+// Keep everything while Pro or another plugin with this text domain is installed.
 if ( ! function_exists( 'get_plugins' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
 foreach ( get_plugins() as $bpttb_file => $bpttb_data ) {
-	if ( WP_UNINSTALL_PLUGIN !== $bpttb_file && in_array( $bpttb_data['TextDomain'] ?? '', array( 'text-typing' ), true ) ) {
+	if ( WP_UNINSTALL_PLUGIN !== $bpttb_file && ( 'text-typing-pro/index.php' === $bpttb_file || 'text-typing' === ( $bpttb_data['TextDomain'] ?? '' ) ) ) {
 		return;
 	}
 }

@@ -131,7 +131,7 @@ As many times as you like. You can also save a typing text and reuse it anywhere
 
 = Does it respect reduced-motion settings? =
 
-Yes. If a visitor has reduced motion turned on in their device, the block shows the first typing line as plain text with no animation.
+Yes. If a visitor has reduced motion turned on in their device, the block shows the first typing line in its theme with no animation.
 
 = Where can I get support? =
 
@@ -144,12 +144,12 @@ Please report security bugs found in the source code of the Text Typing plugin t
 == Screenshots ==
 
 1. Gutenberg Setting
-2. Default layout
-3. Terminal
-4. Star Flower
-5. Neon Grid
-6. Aurora Glow
-7. Cyber Wave
+2. Terminal
+3. Star Flower
+4. Neon Grid
+5. Aurora Glow
+6. Cyber Wave
+7. Default layout
 
 == Build Process ==
 
@@ -157,7 +157,7 @@ This plugin uses a build process to generate the production assets (JS/CSS) loca
 
 The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.1). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
-From version 2.2.7 on, every release is tagged in the repository as vX.Y.Z, and the tag with the same number as the Stable tag is the source of that version.
+Releases up to 2.2.6 are not all tagged with their exact code; that code is in the WordPress.org SVN tags. From version 2.2.7 on, every release is tagged in the repository as vX.Y.Z, and the tag with the same number as the Stable tag is the source of that version.
 
 To build the plugin from source:
 1. Clone the plugin repository: https://github.com/bPlugins/text-typing-free and check out the tag of the version you want, for example `git checkout v2.2.7`
@@ -190,7 +190,7 @@ This plugin uses the following third-party libraries:
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in `public/fonts` for the plugin's admin screens)
 * [Twemoji](https://github.com/jdecked/twemoji) graphics - CC-BY 4.0, by Twitter/X and contributors (the tree, rocket and chart icons of the Neon Grid, Aurora Glow and Cyber Wave themes, built into the plugin scripts)
 * [React Router](https://github.com/remix-run/react-router) 7.18.8 - MIT License (compiled into the Help & Demos page script).
-* [Immer](https://github.com/immerjs/immer) 11.2.16 - MIT License (compiled into the block editor script).
+* [Immer](https://github.com/immerjs/immer) 11.2.26 - MIT License (compiled into the block editor script).
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
@@ -202,8 +202,9 @@ This plugin uses the following third-party libraries:
 
 = 2.2.7 =
 - **Security**: Text typed into block markup can no longer add its own CSS to the page.
-- **Security**: Block style settings are checked before they are written into the page style, so a value that is not a plain color, size or font cannot break out of its rule.
-- **New**: With reduced motion turned on in the visitor's device, the block shows plain text instead of the typing animation.
+- **Security**: Block style settings are checked before they are written into the page style, so a value that is not a plain color, size or font cannot break out of its rule or remove the rules after it.
+- **Security**: A typing text item can be read over the REST API only by users who can write posts.
+- **New**: With reduced motion turned on in the visitor's device, the block shows its first line without the typing animation, in the chosen theme.
 - **Fix**: The text shows even when JavaScript is off or fails, and one broken block no longer stops the others.
 - **Fix**: The animation starts when a speed plugin loads the scripts late.
 - **Fix**: Changing the theme keeps your own prefix text, suffix text and icon.
@@ -212,6 +213,13 @@ This plugin uses the following third-party libraries:
 - **Fix**: A block without a known theme shows the Default theme instead of nothing.
 - **Fix**: An emptied number field goes back to its default value.
 - **Fix**: A block saved with a wrong value type no longer stops the block from loading.
+- **Fix**: A background image address with "&" in it loads.
+- **Fix**: Choosing a theme writes font sizes with their unit, so the new sizes take effect. Blocks you already saved keep their look.
+- **Fix**: Square brackets in your text show as typed instead of running as a shortcode.
+- **Fix**: The shortcode prints the typing blocks of its item only.
+- **Fix**: Two blocks with the same id are styled and animated separately.
+- **Fix**: The theme cards in the toolbar can be used with the keyboard.
+- **Fix**: The plugin works again after the Pro plugin folder is deleted by hand.
 - **Fix**: The width set for tablet and mobile works in the Default and Neon Grid themes.
 - **Fix**: Theme styles apply only inside the typing block, so they cannot change other parts of the page.
 - **Fix**: Typing Text Color shows only in Star Flower, the one theme it applies to.
@@ -233,7 +241,7 @@ This plugin uses the following third-party libraries:
 - **Tweak**: The block category is added at the end of the inserter list instead of the top.
 - **Tweak**: More editor, menu and dashboard texts can be translated.
 - **Tweak**: The dashboard menu stays in one row on laptop screens.
-- **Tweak**: Updated typed.js to 3.0.0, React Router to 7.18.8 and Immer to 11.2.16. Removed unused styles and code.
+- **Tweak**: Updated typed.js to 3.0.0, React Router to 7.18.8 and Immer to 11.2.26. Removed unused styles and code.
 
 = 2.2.6 - 20 December 2026 =
 - **Tweak**: Added an offers page to the plugin menu.
@@ -258,7 +266,7 @@ This plugin uses the following third-party libraries:
 
 = 2.2.0 =
 - **New - six ready-made sections.** The block used to arrive from the inserter as a single typing line on an empty page, which is a long way from the hero or launch screen most people came here to build. Six patterns now ship under **Typing Text & Headlines** in the inserter: Agency hero with rotating services, Developer terminal hero, SaaS hero with gradient headline, Coming soon screen, Section heading with rotating focus, and a Call-to-action band.
-- Each one arrives finished - heading, typing line, supporting copy and buttons, sized and coloured - rather than as a default block to build out by hand. Every built-in theme is used by at least one of them, so the six themes are discoverable by inserting a section instead of by reading the settings panel.
+- Each one arrives finished - heading, typing line, supporting copy and buttons, sized and coloured - rather than as a default block to build out by hand. Five of the six built-in themes are used, so they are discoverable by inserting a section instead of by reading the settings panel.
 - The patterns switch the decorative icon **off**. It is on by default and points at an image on a third-party host, so a pattern that left it alone would have put an outbound request on the page before you had chosen anything.
 
 = 2.1.0 =

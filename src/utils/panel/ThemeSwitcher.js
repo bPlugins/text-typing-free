@@ -23,7 +23,7 @@ const ThemeSwitcher = ({
     return (
       <Tooltip text={isTooltip ? theme?.tooltip : null}>
         <ToolbarButton
-          className={`bpttb_theme_picker-btn ${isActive ? "active" : ""}`}
+          className={`bpttb_theme_picker-btn ${isActive ? "bpttb-active" : ""}`}
           onClick={() => handleSelect(theme?.value)}>
           <span>{theme?.label}</span>
         </ToolbarButton>
@@ -42,7 +42,7 @@ const ThemeSwitcher = ({
         <>
           <ToolbarButton
             icon={<Dashicon icon="admin-appearance" />}
-            className="theme-trigger"
+            className="bpttb-theme-trigger"
             aria-expanded={open}
             onClick={() => setOpen((prev) => !prev)}
             style={{ marginLeft: "1em" }}>
@@ -55,28 +55,30 @@ const ThemeSwitcher = ({
               className="bpttb_theme_picker_popover"
               onClose={() => setOpen(false)}
               onFocusOutside={() => setOpen(false)}
-              focusOnMount={false}>
+              focusOnMount="firstElement">
               <div className="bpttb_theme_picker_popover-grid">
                 {existingThemes?.map((theme) => {
                   const isActive = value === theme?.value;
 
                   return (
-                    <div
+                    <button
+                      type="button"
                       key={theme?.value}
-                      className={`theme-card ${isActive ? "active" : ""}`}
+                      aria-pressed={isActive}
+                      className={`bpttb-theme-card ${isActive ? "bpttb-active" : ""}`}
                       onClick={() => {
                         handleSelect(theme?.value);
                         setOpen(false);
                       }}>
                       <div
-                        className="theme-preview"
+                        className="bpttb-theme-preview"
                         style={
                           theme?.preview
                             ? { background: theme.preview.bg }
                             : undefined
                         }>
                         <span
-                          className="preview-sample"
+                          className="bpttb-preview-sample"
                           style={
                             theme?.preview
                               ? { color: theme.preview.color }
@@ -86,8 +88,8 @@ const ThemeSwitcher = ({
                         </span>
                       </div>
 
-                      <span className="theme-name">{theme?.label}</span>
-                    </div>
+                      <span className="bpttb-theme-name">{theme?.label}</span>
+                    </button>
                   );
                 })}
               </div>

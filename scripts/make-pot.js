@@ -12,6 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { WORDING } = require('./wording-loader');
 
 const name = process.argv[2];
 if (!name) {
@@ -120,7 +121,10 @@ const unescapePo = (lines) => {
 	const joined = lines.map((l) => l.replace(/^"/, '').replace(/"$/, '')).join('');
 	return unescapeJs(joined);
 };
-const entries = fs.readFileSync(pot, 'utf8').split(/\r?\n\r?\n/);
+// The build changes a few texts of bpl-tools (scripts/wording-loader.js), so the template does too.
+const reworded = Object.entries(WORDING).reduce((out, [from, to]) => out.split(from).join(to), fs.readFileSync(pot, 'utf8'));
+const allBuilt = built.map((f) => fs.readFileSync(path.join(root, f), 'utf8')).join('\n');
+const entries = reworded.split(/\r?\n\r?\n/);
 let matched = 0;
 let fallback = 0;
 let dropped = 0;
@@ -153,11 +157,11 @@ const out = entries.map((entry) => {
 		kept.splice(at < 0 ? kept.length : at, 0, '#: ' + [...files].join(' '));
 	} else {
 		fallback++;
-		// A plain string that no built file uses and no PHP file uses is dead. Plural and
-		// context strings are kept: their text is not the literal before the domain.
+		// A string that no built file and no PHP file uses is dead. The text of plural and
+		// context strings is not the literal before the domain, so it is looked up as it is.
 		const hasOther = kept.some((l) => l.startsWith('#: '));
 		const special = lines.some((l) => l.startsWith('msgid_plural ') || l.startsWith('msgctxt '));
-		if (!hasOther && !special) {
+		if (!hasOther && !(special && allBuilt.includes(text.replace(/"/g, BS + '"')))) {
 			dropped++;
 			return null;
 		}

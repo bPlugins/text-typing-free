@@ -1,4 +1,4 @@
-.wp-block-ttb-text-typing .auroraGlow {
+.bpttb-auroraGlow {
   padding: 50px;
   margin: 0 auto;
   position: relative;
@@ -6,7 +6,7 @@
   color: #fff;
   box-sizing: border-box;
 }
-.wp-block-ttb-text-typing .auroraGlow::before {
+.bpttb-auroraGlow::before {
   content: "";
   position: absolute;
   top: -50%;
@@ -26,22 +26,22 @@
   }
 }
 
-.wp-block-ttb-text-typing .auroraGlow-frame {
+.bpttb-auroraGlow-frame {
   position: relative;
   z-index: 2;
   border-radius: 16px;
   padding: 30px;
 }
 
-.wp-block-ttb-text-typing .auroraGlow-icon img {
+.bpttb-auroraGlow-icon img {
   margin-bottom: 10px;
 }
 
-.wp-block-ttb-text-typing .auroraGlow-prefix {
+.bpttb-auroraGlow-prefix {
   margin-bottom: 12px;
 }
 
-.wp-block-ttb-text-typing .auroraGlow-typing {
+.bpttb-auroraGlow-typing {
   letter-spacing: 2px;
   color: transparent;
   background: linear-gradient(90deg, #ff00ff, #00ffff, #00ff6a, #ffae00);
@@ -64,11 +64,11 @@
   }
 }
 
-.wp-block-ttb-text-typing .auroraGlow-suffix {
+.bpttb-auroraGlow-suffix {
   margin-top: 8px;
   opacity: 0.9;
 }
-.wp-block-ttb-text-typing .auroraGlow .typed-cursor {
+.bpttb-auroraGlow .typed-cursor {
   font-weight: 100;
   color: #0ff;
   animation: bpttbPulseGlow 1s infinite;

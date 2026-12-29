@@ -7,6 +7,6 @@ export const pricingUrl = window.bpttbPricingUrl || 'https://bplugins.com/produc
 const THEMES = ['default', 'terminal', 'starFlower', 'neonGrid', 'auroraGlow', 'cyberWave'];
 export const knownTheme = (theme) => (THEMES.includes(theme) ? theme : 'default');
 
-// The plugin styles these two by the prefixed name. The old name stays for users' own CSS.
-const PREFIXED_THEMES = { default: 'bpttb-default default', terminal: 'bpttb-terminal terminal' };
-export const themeClass = (theme) => PREFIXED_THEMES[theme] || theme || '';
+// Every class name gets the plugin's prefix. The old name stays beside it for users' own CSS.
+export const names = (...list) => list.map((name) => `bpttb-${name} ${name}`).join(' ');
+export const themeClass = (theme) => names(knownTheme(theme));
