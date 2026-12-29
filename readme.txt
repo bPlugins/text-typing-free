@@ -139,7 +139,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = Where do I report security bugs found in this plugin? =
 
-Please report security bugs found in the source code of the Typing Text plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fc6ad-dcc3-49a7-a4d5-340a982f51ea). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
+Please report security bugs found in the source code of the Text Typing plugin through the [Patchstack Vulnerability Disclosure Program](https://patchstack.com/database/vdp/9e5fc6ad-dcc3-49a7-a4d5-340a982f51ea). The Patchstack team will assist you with verification, CVE assignment, and notify the developers of this plugin.
 
 == Screenshots ==
 
@@ -176,7 +176,7 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * Terms: [Google Terms of Service](https://policies.google.com/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 
 = Plugin dashboard (Help & Demos) =
-They make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
+The dashboard pages make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
 * **Live demos** (`https://bblockswp.com`): only after you click a demo on the **Demos** tab, or the **View Demos** button on the Welcome tab. The demo page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
 * **Documentation, pricing and support** (`https://bplugins.com`): only when you click a Documentation, Pricing, Support or upgrade link in the dashboard or the block settings. The page opens in a new browser tab. [Privacy Policy](https://bplugins.com/privacy-policy/).
 * **Facebook group** (`https://facebook.com`): only when you click the community link on the Welcome tab. The group opens in a new browser tab. [Terms](https://www.facebook.com/terms.php), [Privacy Policy](https://www.facebook.com/privacy/policy/).
