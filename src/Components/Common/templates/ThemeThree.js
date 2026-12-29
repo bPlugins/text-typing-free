@@ -87,7 +87,7 @@ const ThemeThree = ({ attributes }) => {
       {
         isIcon && <>
           <div className="neonGrid-icon">
-            {uploadIconUrl && <img src={iconSrc(uploadIconUrl)} alt="icon" />}
+            {uploadIconUrl && <img src={iconSrc(uploadIconUrl)} alt="" />}
           </div>
         </>
       }

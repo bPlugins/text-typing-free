@@ -26,7 +26,7 @@ if ( is_admin() && ! get_option( 'bpttb_sdk_cleanup_done' ) ) {
 	unset( $bpttb_sdk_path, $bpttb_fs );
 }
 
-// Freemius lite (2.2.5 and older) also left its own options. Remove this plugin's
+// Freemius lite (2.2.6 and older) also left its own options. Remove this plugin's
 // part only; the shared options go when no other plugin has data in them.
 if ( is_admin() && ! get_option( 'bpttb_sdk_cleanup_done' ) ) {
 	delete_option( 'text-typing-redirect' );

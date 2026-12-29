@@ -86,7 +86,7 @@ const ThemeFive = ({ attributes }) => {
       <div className="cyberWave">
         {isIcon && uploadIconUrl && (
           <div className="cyberWave-icon">
-            <img src={iconSrc(uploadIconUrl)} alt="icon" />
+            <img src={iconSrc(uploadIconUrl)} alt="" />
           </div>
         )}
         {prefixText && (

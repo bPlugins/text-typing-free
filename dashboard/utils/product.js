@@ -149,18 +149,6 @@ export default () => ({
         },
         {
           "title": __("Reflection Text Block", "text-typing")
-        },
-        {
-          "title": __("Premium Typing Themes", "text-typing")
-        },
-        {
-          "title": __("Custom Cursor Styling (Style, Size, Color)", "text-typing")
-        },
-        {
-          "title": __("Text Shadow Effects", "text-typing")
-        },
-        {
-          "title": __("Exclusive Premium Animations", "text-typing")
         }
       ]
     }

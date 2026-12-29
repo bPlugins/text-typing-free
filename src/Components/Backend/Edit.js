@@ -18,7 +18,7 @@ const Edit = props => {
 	useEffect(() => tabController(), [isSelected]);
 	const [device, setDevice] = useState('Desktop');
 
-	const shortcode = `[bpttb_text_typing id=${currentPostId}]`;
+	const shortcode = `[text-typing id=${currentPostId}]`;
 	const isBlockEditor = window?.wp?.blockEditor;
 
 	const id = `${prefix}-${clientId}`;

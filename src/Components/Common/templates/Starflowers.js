@@ -1,5 +1,5 @@
 import { sanitizeTypedHtml } from '../../../utils/sanitizeTypedHtml';
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { prefix } from "../../../utils/data";
 import './themeStyles/StarFlower.css';
 
@@ -15,6 +15,12 @@ const colors = [
 
 const shapes = ["■", "▲", "▼", "◆", "◢", "◣", "◤", "◥", "★"];
 
+// Emoji and joined letters (Bangla, Arabic) are made of several characters and must stay together.
+const splitLetters = (text) =>
+  window.Intl?.Segmenter
+    ? Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text), ({ segment }) => segment)
+    : Array.from(text);
+
 // Star Flower animates one letter at a time, so a typing line is split into
 // letters (each remembering its <b>/<i>/... wrappers) and line breaks. The line
 // goes through the same allowlist as the other themes first, so <br> and simple
@@ -24,7 +30,7 @@ const toLetterTokens = (text) => {
   const walk = (node, wrappers) => {
     node.childNodes.forEach((child) => {
       if (child.nodeType === Node.TEXT_NODE) {
-        child.textContent.split("").forEach((char) => tokens.push({ char, wrappers }));
+        splitLetters(child.textContent).forEach((char) => tokens.push({ char, wrappers }));
       } else if (child.nodeType === Node.ELEMENT_NODE) {
         if ("BR" === child.tagName) {
           tokens.push({ br: true });
@@ -48,113 +54,55 @@ const wrapLetter = (letter, wrappers) =>
   }, letter);
 
 const Starflower = ({ attributes }) => {
-  const { typingContents, textAlignment, themes = {}, color, prefixText, suffixText, backDelay, startDelay, loopCount, isLoop, isRandomColor = true, typeSpeed } = attributes;
+  const { typingContents, textAlignment, themes = {}, prefixText, suffixText, backDelay, startDelay, loopCount, isLoop, isRandomColor = true, typeSpeed } = attributes;
   const { theme } = themes;
 
   const textRef = useRef(null);
-  const offscreenTextRef = useRef(null);
-  const lettersRef = useRef([]);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [completedLoops, setCompletedLoops] = useState(0);
-
+  const lines = JSON.stringify(typingContents.map(({ text }) => text));
 
   useEffect(() => {
-    if (!typingContents || typingContents.length === 0) return;
+    const letters = JSON.parse(lines).map(toLetterTokens);
+    if (!letters.some((tokens) => tokens.length)) return;
 
-    const timer = setTimeout(() => {
-      animateFullText(typingContents[0].text);
-    }, startDelay);
+    let timer;
+    const wait = (callback, delay) => {
+      timer = setTimeout(callback, delay);
+    };
+
+    const typeLine = (index, round) => {
+      const tokens = letters[index];
+      textRef.current.innerHTML = "";
+      let letterIndex = 0;
+
+      const typeLetter = (i) => {
+        if (i < tokens.length) {
+          const { br, char, wrappers } = tokens[i];
+          if (br) {
+            textRef.current.appendChild(document.createElement("br"));
+          } else {
+            const letter = document.createElement("span");
+            letter.textContent = char === " " ? "\u00A0" : char;
+            if (isRandomColor) letter.style.color = colors[letterIndex++ % colors.length].main;
+            textRef.current.appendChild(wrapLetter(letter, wrappers));
+            animateLetterIn(letter);
+          }
+          wait(() => typeLetter(i + 1), typeSpeed);
+          return;
+        }
+
+        if (index < letters.length - 1) {
+          wait(() => typeLine(index + 1, round), backDelay);
+        } else if (isLoop && (loopCount === 0 || round < loopCount)) {
+          wait(() => typeLine(0, round + 1), backDelay);
+        }
+      };
+      typeLetter(0);
+    };
+
+    wait(() => typeLine(0, 1), startDelay);
 
     return () => clearTimeout(timer);
-  }, []);
-
-  // currentIndex change হলে animate হবে
-  useEffect(() => {
-    if (!typingContents || typingContents.length === 0) return;
-    if (currentIndex === 0 && completedLoops === 0) return;
-
-    // ✅ Stop condition (loopCount != 0 হলে)
-    if (!isLoop) return;
-    if (loopCount !== 0 && completedLoops >= loopCount) return;
-
-    animateFullText(typingContents[currentIndex].text);
-  }, [currentIndex, completedLoops]);
-
-  useEffect(() => {
-    if (textAlignment && textRef.current) {
-      textRef.current.style.textAlign = textAlignment;
-    }
-  }, [textAlignment]);
-
-  const animateFullText = (text) => {
-    if (!text || isAnimating) return;
-
-    setIsAnimating(true);
-    lettersRef.current = [];
-    textRef.current.innerHTML = "";
-    offscreenTextRef.current.innerHTML = "";
-
-    const tokens = toLetterTokens(text);
-    if (!tokens.length) {
-      setIsAnimating(false);
-      return;
-    }
-    let letterIndex = 0;
-
-    tokens.forEach((token, i) => {
-      setTimeout(() => {
-        if (token.br) {
-          textRef.current?.appendChild(document.createElement("br"));
-          offscreenTextRef.current?.appendChild(document.createElement("br"));
-        } else {
-          const formattedChar = token.char === " " ? "\u00A0" : token.char;
-          const letter = document.createElement("span");
-          const oLetter = document.createElement("span");
-          letter.textContent = formattedChar;
-          oLetter.textContent = formattedChar;
-
-          const colorValue = isRandomColor ? colors[letterIndex % colors.length] : color;
-          letterIndex++;
-          letter.style.color = colorValue.main;
-
-          if (textRef.current) {
-            textRef.current.appendChild(wrapLetter(letter, token.wrappers));
-          }
-
-          if (offscreenTextRef.current) {
-            offscreenTextRef.current.appendChild(wrapLetter(oLetter, token.wrappers));
-          }
-
-          lettersRef.current.push({ onScreen: letter, offScreen: oLetter, char: formattedChar });
-
-          animateLetterIn(letter);
-        }
-
-        if (i === tokens.length - 1) {
-          setTimeout(() => {
-            setIsAnimating(false);
-
-            // ✅ Next Index
-            if (currentIndex === typingContents.length - 1) {
-              // এক রাউন্ড শেষ
-              setCompletedLoops(prev => prev + 1);
-
-              // Infinity হলে আবার 0
-              if (loopCount === 0 || completedLoops + 1 < loopCount) {
-                setCurrentIndex(0);
-              }
-            } else {
-              // পরের index এ যাবে
-              setCurrentIndex(prev => prev + 1);
-            }
-
-          }, backDelay);
-        }
-      }, i * typeSpeed);
-    });
-  };
-
+  }, [lines, typeSpeed, startDelay, backDelay, isLoop, loopCount, isRandomColor]);
 
   const animateLetterIn = (letter) => {
     const yOffset = (0.5 + Math.random() * 0.5) * 50;
@@ -201,7 +149,8 @@ const Starflower = ({ attributes }) => {
       confetti.style.fontSize = "25px";
       confetti.style.pointerEvents = "none";
       confetti.style.zIndex = "9999";
-      confetti.classList.add('noornabi_shapes');
+      confetti.className = "bpttb-shape";
+      confetti.setAttribute("aria-hidden", "true");
 
       ownerDoc.body.appendChild(confetti);
 
@@ -229,8 +178,7 @@ const Starflower = ({ attributes }) => {
         {prefixText && (
           <span className="prefixText" dangerouslySetInnerHTML={{ __html: sanitizeTypedHtml(prefixText) + " " }} />
         )}
-        <span ref={offscreenTextRef} className="bpttb-offscreen-text offscreen-text" />
-        <span ref={textRef} className="bpttb-textAnimate textAnimate" />
+        <span ref={textRef} className="bpttb-textAnimate textAnimate" style={{ textAlign: textAlignment }} />
         {suffixText && (
           <span className="suffixText" style={{ marginTop: '5px' }} dangerouslySetInnerHTML={{ __html: " " + sanitizeTypedHtml(suffixText) }} />
         )}

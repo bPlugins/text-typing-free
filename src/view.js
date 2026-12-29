@@ -9,9 +9,9 @@ import { safeAttributes } from './utils/safeAttributes';
 
 syncGoogleFonts();
 
-document.addEventListener('DOMContentLoaded', () => {
-	const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const start = () => {
 	document.querySelectorAll('.wp-block-ttb-text-typing').forEach(typingEl => {
 		// A block that has already started has no data attribute left.
 		if (!typingEl.dataset.attributes) {
@@ -34,4 +34,20 @@ document.addEventListener('DOMContentLoaded', () => {
 			typingEl.removeAttribute('data-attributes');
 		}
 	});
-});
+};
+
+// A speed plugin may load the scripts late or in another order, so wait for the typing
+// library (up to 10 seconds). Until then the static text from the server stays.
+const startWhenReady = (tries = 100) => {
+	if (window.Typed || reduceMotion) {
+		start();
+	} else if (tries) {
+		setTimeout(() => startWhenReady(tries - 1), 100);
+	}
+};
+
+if ('loading' === document.readyState) {
+	document.addEventListener('DOMContentLoaded', () => startWhenReady());
+} else {
+	startWhenReady();
+}

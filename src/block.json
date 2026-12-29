@@ -265,11 +265,11 @@
   },
   "editorScript": [
     "file:./index.js",
-    "typedJS",
+    "bpttb-typed",
     "wp-block-editor"
   ],
   "editorStyle": "file:./index.css",
   "style": ["file:./view.css"],
   "render": "file:./render.php",
-  "viewScript": ["file:./view.js", "typedJS"]
+  "viewScript": ["file:./view.js", "bpttb-typed"]
 }

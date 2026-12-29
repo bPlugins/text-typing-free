@@ -41,7 +41,7 @@ import {
 import { withSelect } from "@wordpress/data";
 import { produce } from "immer";
 import { themeSwitch } from "../../../utils/function";
-import { pricingUrl } from "../../../utils/data";
+import { knownTheme, pricingUrl } from "../../../utils/data";
 import { generalStyleTabs, themePresets } from "../../../utils/options";
 import ThemeSwitcher from "../../../utils/panel/ThemeSwitcher";
 
@@ -84,7 +84,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
     border = {},
   } = attributes;
 
-  const { theme } = themes;
+  const theme = knownTheme(themes.theme);
   const { headerText } = terminal;
   const { uploadIconUrl } = iconList;
 
@@ -92,6 +92,12 @@ const Settings = ({ attributes, setAttributes, device }) => {
     setAttributes({
       typingContents: updateData(typingContents, val, index, type),
     });
+  };
+
+  // An emptied field goes back to the block's own default.
+  const setNumber = (name, val) => {
+    const number = parseInt(val, 10);
+    setAttributes({ [name]: Number.isNaN(number) ? undefined : number });
   };
 
   return (
@@ -328,10 +334,9 @@ const Settings = ({ attributes, setAttributes, device }) => {
                             {__("Type Speed:", "text-typing")}
                           </Label>
                           <NumberControl
+                            min={0}
                             value={typeSpeed}
-                            onChange={(val) =>
-                              setAttributes({ typeSpeed: parseInt(val) })
-                            }
+                            onChange={(val) => setNumber("typeSpeed", val)}
                           />
                         </PanelRow>
 
@@ -340,10 +345,9 @@ const Settings = ({ attributes, setAttributes, device }) => {
                             {__("Start Delay:", "text-typing")}
                           </Label>
                           <NumberControl
+                            min={0}
                             value={startDelay}
-                            onChange={(val) =>
-                              setAttributes({ startDelay: parseInt(val) })
-                            }
+                            onChange={(val) => setNumber("startDelay", val)}
                           />
                         </PanelRow>
 
@@ -352,10 +356,9 @@ const Settings = ({ attributes, setAttributes, device }) => {
                             {__("Back Delay:", "text-typing")}
                           </Label>
                           <NumberControl
+                            min={0}
                             value={backDelay}
-                            onChange={(val) =>
-                              setAttributes({ backDelay: parseInt(val) })
-                            }
+                            onChange={(val) => setNumber("backDelay", val)}
                           />
                         </PanelRow>
                       </>
@@ -372,16 +375,15 @@ const Settings = ({ attributes, setAttributes, device }) => {
                             {__("Back Speed:", "text-typing")}
                           </Label>
                           <NumberControl
+                            min={0}
                             value={backSpeed}
-                            onChange={(val) =>
-                              setAttributes({ backSpeed: parseInt(val) })
-                            }
+                            onChange={(val) => setNumber("backSpeed", val)}
                           />
                         </PanelRow>
                       </>
                     )}
 
-                    {theme === "default" && (
+                    {theme !== "starFlower" && (
                       <>
                         <ToggleControl
                           className="bPlMT20"
@@ -408,10 +410,9 @@ const Settings = ({ attributes, setAttributes, device }) => {
                               {__("Fade Out Delay:", "text-typing")}
                             </Label>
                             <NumberControl
+                              min={0}
                               value={fadeOutDelay}
-                              onChange={(val) =>
-                                setAttributes({ fadeOutDelay: parseInt(val) })
-                              }
+                              onChange={(val) => setNumber("fadeOutDelay", val)}
                             />
                           </PanelRow>
                         )}
@@ -431,20 +432,16 @@ const Settings = ({ attributes, setAttributes, device }) => {
                             {__("Loop Count:", "text-typing")}
                           </Label>
                           <NumberControl
+                            min={0}
                             value={loopCount}
-                            onChange={(val) =>
-                              setAttributes({ loopCount: parseInt(val) })
-                            }
+                            onChange={(val) => setNumber("loopCount", val)}
                           />
                         </PanelRow>
                         <small>{__("Loop count 0 to infinity", "text-typing")}</small>
                       </>
                     )}
 
-                    {(theme === "default" ||
-                      theme === "terminal" ||
-                      theme === "auroraGlow" ||
-                      theme === "cyberWave") && (
+                    {theme !== "starFlower" && (
                       <>
                         <ToggleControl
                           className="bPlMT20"
@@ -568,7 +565,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
 
                         <UnitControl
                           className="bPlMB5"
-                          value={animatedSize?.width[device]}
+                          value={animatedSize?.width?.[device]}
                           onChange={(val) =>
                             setAttributes({
                               animatedSize: updateData(
@@ -582,7 +579,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                           beforeIcon="grid-view"
                           step={1}
                           max={
-                            animatedSize?.width[device].includes("%") ? 100 : ""
+                            String(animatedSize?.width?.[device] ?? "").includes("%") ? 100 : ""
                           }
                           min={1}
                         />
@@ -601,7 +598,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
 
                         <UnitControl
                           className="bPlMB5"
-                          value={animatedSize?.height[device]}
+                          value={animatedSize?.height?.[device]}
                           onChange={(val) =>
                             setAttributes({
                               animatedSize: updateData(
@@ -641,7 +638,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
 
                           <UnitControl
                             className="bPlMB5"
-                            value={iconSize?.width[device]}
+                            value={iconSize?.width?.[device]}
                             onChange={(val) =>
                               setAttributes({
                                 iconSize: updateData(
@@ -746,8 +743,8 @@ const Settings = ({ attributes, setAttributes, device }) => {
 };
 
 export default withSelect((select) => {
-  // The Widgets screen has no core/editor store.
+  // The Widgets screen has no core/editor store, so it always edits the desktop size.
   return {
-    device: select("core/editor")?.getDeviceType?.()?.toLowerCase(),
+    device: select("core/editor")?.getDeviceType?.()?.toLowerCase() || "desktop",
   };
 })(Settings);

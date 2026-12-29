@@ -1,9 +1,20 @@
 import { produce } from "immer";
-import { treeIcon, rocketIcon, chartIcon } from "./defaultIcons";
+import { treeIcon, rocketIcon, chartIcon, iconSrc } from "./defaultIcons";
+
+// Texts and icons that come from the block or a preset. Anything else was written or
+// picked by the user and stays when the theme changes.
+const PRESET_PREFIXES = ["We create", "We create super"];
+const PRESET_SUFFIXES = ["", "for your business", "for your business.", "four your business", "four your business."];
+const PRESET_ICONS = [treeIcon, rocketIcon, chartIcon];
+const isPreset = (list, text = "") => list.includes(String(text ?? "").trim());
 
 export const themeSwitch = (theme = "default", attributes) =>
   produce(attributes, (draft) => {
-    draft["themes"]["theme"] = theme;
+    const { prefixText, suffixText, iconList } = attributes;
+    draft["themes"] = { ...attributes.themes, theme };
+    // Set by some presets only, so they must not carry over to the next theme.
+    delete draft["prefixTypo"]["fontWeight"];
+    delete draft["suffixTypo"]["textTransform"];
 
     switch (theme) {
       case "default":
@@ -233,5 +244,13 @@ export const themeSwitch = (theme = "default", attributes) =>
         draft["suffixTypo"]["textTransform"] = "capitalize";
         draft["textAlign"] = "center";
         break;
+    }
+
+    // With an own prefix, an empty suffix is a choice too.
+    const ownPrefix = !isPreset(PRESET_PREFIXES, prefixText);
+    if (ownPrefix) draft["prefixText"] = prefixText;
+    if (ownPrefix || !isPreset(PRESET_SUFFIXES, suffixText)) draft["suffixText"] = suffixText;
+    if (iconList?.uploadIconUrl && !PRESET_ICONS.includes(iconSrc(iconList.uploadIconUrl))) {
+      draft["iconList"]["uploadIconUrl"] = iconList.uploadIconUrl;
     }
   });

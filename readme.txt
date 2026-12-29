@@ -53,7 +53,7 @@ The free plugin is fully functional on its own.
 4. Adjust speed, delays, loop, cursor, typography, colors, and layout from the block sidebar.
 5. Preview on different devices, then publish.
 
-**Reuse with the Shortcode Generator:** Go to **Text Typing > ShortCode Generator** in the WordPress admin, create a saved typing text, and paste the generated `[bpttb_text_typing id="123"]` shortcode anywhere on your site.
+**Reuse with the Shortcode Generator:** Go to **Text Typing > ShortCode Generator** in the WordPress admin, create a saved typing text, and paste the generated `[text-typing id="123"]` shortcode anywhere on your site.
 
 [**Demo**](https://bplugins.com/products/text-typing/#demos)
 
@@ -111,7 +111,7 @@ The free plugin includes the animated **Text Typing** block. A separate plugin, 
 
 = Can I reuse a typing text with a shortcode? =
 
-Yes. Go to **Text Typing > ShortCode Generator** in the admin, create a saved typing text, and paste the generated `[bpttb_text_typing id="123"]` shortcode anywhere on your site.
+Yes. Go to **Text Typing > ShortCode Generator** in the admin, create a saved typing text, and paste the generated `[text-typing id="123"]` shortcode anywhere on your site.
 
 = Will the typing animation slow down my website? =
 
@@ -155,13 +155,13 @@ Please report security bugs found in the source code of the Typing Text plugin t
 
 This plugin uses a build process to generate the production assets (JS/CSS) located in the `build/` directory. The human-readable source code (the `src/` and `dashboard/` directories) is published in the public GitHub repository linked below.
 
-The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.0). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
+The plugin imports shared components from the bpl-tools repository (https://github.com/bPlugins/bpl-tools, version 3.2.1). Clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder.
 
-Every release is tagged in the repository as vX.Y.Z, so the source of an installed version is the tag with the same number as its Stable tag.
+From version 2.2.7 on, every release is tagged in the repository as vX.Y.Z, and the tag with the same number as the Stable tag is the source of that version.
 
 To build the plugin from source:
-1. Clone the plugin repository: https://github.com/bPlugins/text-typing-free and check out the tag of the version you want, for example `git checkout v2.2.6`
-2. Clone bpl-tools next to it, check out its tag with `git checkout v3.2.0`, and run `npm install` in the `bpl-tools` folder
+1. Clone the plugin repository: https://github.com/bPlugins/text-typing-free and check out the tag of the version you want, for example `git checkout v2.2.7`
+2. Clone bpl-tools next to it, check out its tag with `git checkout v3.2.1`, and run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`
 
@@ -172,13 +172,14 @@ Build Tools Used: Webpack, Babel, PostCSS.
 Nothing is sent anywhere when you install or activate the plugin. The admin fonts, theme icons and typing scripts ship with the plugin.
 
 = Google Fonts =
-* (`https://fonts.googleapis.com`, `https://fonts.gstatic.com`): used to display a Google font you pick in the block's typography settings. It is off by default. Nothing is requested from Google until an administrator turns on "Load Google Fonts for typography" on the dashboard Settings page. With it on, the visitor's browser (and the editor, for the author) loads the font from Google when a block that uses one is shown, and Google receives the visitor's IP address and browser details. With it off, the chosen font family falls back to the system fonts.
+* (`https://fonts.googleapis.com`, `https://fonts.gstatic.com`): used to display a Google font you pick in the block's typography settings. It is off by default. Nothing is requested from Google until an administrator turns on the "Google Fonts" switch on the dashboard Settings page. With it on, the visitor's browser (and the editor, for the author) loads the font from Google when a block that uses one is shown, and Google receives the visitor's IP address and browser details. With it off, the chosen font family falls back to the system fonts.
 * Terms: [Google Terms of Service](https://policies.google.com/terms). Privacy: [Google Privacy Policy](https://policies.google.com/privacy).
 
 = Plugin dashboard (Help & Demos) =
 They make no requests on their own: the plans and features on the Pricing pages ship with the plugin. The sites below are opened only when you click a link to them. No data about your site is sent.
 * **Live demos** (`https://bblockswp.com`): only after you click a demo on the **Demos** tab, or the **View Demos** button on the Welcome tab. The demo page opens in a new browser tab on bPlugins' demo site. [Privacy Policy](https://bplugins.com/privacy-policy/).
 * **Documentation, pricing and support** (`https://bplugins.com`): only when you click a Documentation, Pricing, Support or upgrade link in the dashboard or the block settings. The page opens in a new browser tab. [Privacy Policy](https://bplugins.com/privacy-policy/).
+* **Facebook group** (`https://facebook.com`): only when you click the community link on the Welcome tab. The group opens in a new browser tab. [Terms](https://www.facebook.com/terms.php), [Privacy Policy](https://www.facebook.com/privacy/policy/).
 * **Freemius checkout** (`https://checkout.freemius.com`): only when you click a Buy or Get Pro button on the **Pricing** or **Feature Comparison** tab. The checkout opens from Freemius, and what you enter there goes to Freemius. That page loads Freemius scripts and may use Google Analytics, set by Freemius. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 
 == Third-Party Libraries ==
@@ -200,41 +201,42 @@ This plugin uses the following third-party libraries:
 == Changelog ==
 
 = 2.2.7 =
-- **Tweak**: Removed unused Pro code from the dashboard and the editor panel. The Feature Comparison now lists colors, gradients and background image as free.
-- **Tweak**: The block category is added at the end of the inserter list instead of the top.
-- **Tweak**: Menu and dashboard styles load with the normal admin styles, and the plugin's script and style names now carry its own prefix.
-- **Fix**: The Delete data on uninstall switch returns a proper error when the security check fails.
-- **Fix**: The shortcode generator no longer adds public page addresses for its posts.
-- **Tweak**: More dashboard and editor texts use the plugin's own translation files, and the language template is up to date.
 - **Security**: Text typed into block markup can no longer add its own CSS to the page.
-- **Fix**: A theme preset no longer writes "four your business" into the suffix text.
-- **Fix**: Deleting the plugin with data removal on now removes trashed posts too.
-- **Fix**: More editor and dashboard texts can be translated.
-- **Tweak**: The dashboard menu stays in one row on laptop screens.
-- **Tweak**: Removed unused styles and code.
-- **Tweak**: Updated the Immer library to 11.2.16.
-- **Fix**: The Help link in the editor opens the documentation for this block.
-- **Tweak**: Removed the Blocks dashboard page, which had nothing to switch off.
-- **Fix**: Theme styles now apply only inside the typing block, so they cannot change other parts of the page.
-- **Fix**: A block saved with a wrong value type no longer stops the block from loading.
-- **Fix**: The icon address accepts only web addresses, relative paths and image data.
-- **Fix**: The width set for tablet and mobile now works in the Default and Neon Grid themes.
-- **Fix**: Typing Text Color shows only in Star Flower, the one theme it applies to.
-- **Fix**: The block no longer fails in the Widgets editor, and the theme picker sits in a proper toolbar group.
-- **Tweak**: Updated the typed.js typing library to 3.0.0 and React Router to 7.18.8.
-- **Tweak**: The Demos page has a card for every theme and Pro block demo, each with its own icon, plus search and filter.
-- **Tweak**: The Google Fonts setting is now a switch inside the Settings page.
-
-= 2.2.6 - 2 December 2026 =
-- **Security**: Block style settings are checked before they are written into the page style, so a value that is not a plain colour, size or font cannot break out of its rule.
-- **Fix**: A chosen Google Font loads again once Google Fonts are turned on in the dashboard Settings.
-- **Fix**: Custom CSS written for the older Terminal and Star Flower class names works as before.
-- **Fix**: Google Fonts are no longer announced on every page and admin screen. The setting is only added where the block scripts load, and only when it is on.
-- **Tweak**: Saved settings now use longer names (bpttb_) and old values are copied over once, so nothing is lost. Class names of the Default and Terminal themes and of the Terminal and Star Flower parts also start with bpttb-. The old shortcode name no longer replaces one that another plugin already has.
-- **Tweak**: Admin menu and list texts can be translated, the translation template is cleaned up, and the editor and Help & Demos styles drop unused shared styles.
-- **Fix**: The text now shows even when JavaScript is off or fails, and one broken block no longer stops the others.
+- **Security**: Block style settings are checked before they are written into the page style, so a value that is not a plain color, size or font cannot break out of its rule.
 - **New**: With reduced motion turned on in the visitor's device, the block shows plain text instead of the typing animation.
-- **Tweak**: Removed the bundled Freemius SDK, so there is no opt-in screen.
+- **Fix**: The text shows even when JavaScript is off or fails, and one broken block no longer stops the others.
+- **Fix**: The animation starts when a speed plugin loads the scripts late.
+- **Fix**: Changing the theme keeps your own prefix text, suffix text and icon.
+- **Fix**: Star Flower: an empty line no longer stops the animation, every line is typed when Loop is off, and emoji and joined letters stay whole.
+- **Fix**: The block works in the Widgets editor, and the theme picker sits in a proper toolbar group.
+- **Fix**: A block without a known theme shows the Default theme instead of nothing.
+- **Fix**: An emptied number field goes back to its default value.
+- **Fix**: A block saved with a wrong value type no longer stops the block from loading.
+- **Fix**: The width set for tablet and mobile works in the Default and Neon Grid themes.
+- **Fix**: Theme styles apply only inside the typing block, so they cannot change other parts of the page.
+- **Fix**: Typing Text Color shows only in Star Flower, the one theme it applies to.
+- **Fix**: A theme preset no longer writes "four your business" into the suffix text.
+- **Fix**: The icon address accepts only web addresses, relative paths and image data. The theme icons ship with the plugin.
+- **Fix**: The shortcode generator no longer adds public page addresses for its posts.
+- **Fix**: The shortcode in the list can be copied with the keyboard.
+- **Fix**: On a multisite network, the Pro plugin on one site no longer turns this plugin off on the other sites.
+- **Fix**: Deleting the plugin with data removal on also removes trashed posts, and on a multisite network it cleans every site that has the setting on.
+- **Fix**: The Delete data on uninstall switch returns a proper error when the security check fails.
+- **Fix**: The Help link in the editor opens the documentation for this block.
+- **Tweak**: Google Fonts are off until you turn them on in the dashboard Settings page.
+- **Tweak**: Shuffle, Fade Out and Cursor controls show in every theme that uses them.
+- **Tweak**: Removed the bundled Freemius SDK and its opt-in screen, the offers page and the sale notice.
+- **Tweak**: Removed the Blocks dashboard page, which had nothing to switch off.
+- **Tweak**: Settings, scripts, styles and class names use the plugin's own prefix. Old settings are copied once, and custom CSS for the older class names works as before.
+- **Tweak**: The Demos page has a card for every theme and Pro block demo, plus search and filter.
+- **Tweak**: The Feature Comparison lists colors, gradients and background image as free, and names only the features Pro adds.
+- **Tweak**: The block category is added at the end of the inserter list instead of the top.
+- **Tweak**: More editor, menu and dashboard texts can be translated.
+- **Tweak**: The dashboard menu stays in one row on laptop screens.
+- **Tweak**: Updated typed.js to 3.0.0, React Router to 7.18.8 and Immer to 11.2.16. Removed unused styles and code.
+
+= 2.2.6 - 20 December 2026 =
+- **Tweak**: Added an offers page to the plugin menu.
 
 = 2.2.5 - 1 December 2026 =
 - **Fix**: Plugins screen: the free plugin's action links no longer appear on the Pro plugin's row.

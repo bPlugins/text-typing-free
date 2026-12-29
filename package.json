@@ -1,7 +1,7 @@
 {
   "name": "text-typing",
   "version": "1.0.0",
-  "description": "Make your text in amazing typing effect.",
+  "description": "Adds an animated typing effect to headings and text.",
   "author": "Wasek Bellah",
   "license": "GPL-3.0-or-later",
   "main": "build/index.js",

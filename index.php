@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Text Typing - Block
  * Plugin URI: https://bplugins.com/
- * Description: Make your text in amazing typing effect.
+ * Description: Adds an animated typing effect to headings and text.
  * Version: 2.2.6
  * Requires at least: 6.5
  * Requires PHP: 7.4
@@ -20,15 +20,23 @@ if ( !defined( 'ABSPATH' ) ) {
 
 // Do nothing while the Pro plugin is active, and switch this one off.
 $bpttb_pro_active = ( static function ( $self ) {
-	$pro    = array_diff( array( 'text-typing-pro/index.php', 'text-typing/index.php' ), array( $self ) );
-	$active = (array) get_option( 'active_plugins', array() );
-	if ( is_multisite() ) {
-		$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+	$pro     = array_diff( array( 'text-typing-pro/index.php', 'text-typing/index.php' ), array( $self ) );
+	$network = is_multisite() ? array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) : array();
+	if ( array_intersect( $pro, $network ) ) {
+		return 'off';
 	}
-	return (bool) array_intersect( $pro, $active );
+	if ( array_intersect( $pro, (array) get_option( 'active_plugins', array() ) ) ) {
+		// On for the whole network: stay out of the way here, the other sites still need it.
+		return in_array( $self, $network, true ) ? 'skip' : 'off';
+	}
+	return '';
 } )( plugin_basename( __FILE__ ) );
 
-if ( $bpttb_pro_active ) {
+if ( 'skip' === $bpttb_pro_active ) {
+	return;
+}
+
+if ( 'off' === $bpttb_pro_active ) {
 	// Switched on a moment ago: remember it, so the page after WordPress's redirect can say so.
 	add_action( 'activated_plugin', static function ( $plugin ) {
 		if ( plugin_basename( __FILE__ ) === $plugin ) {
@@ -53,8 +61,8 @@ if ( $bpttb_pro_active ) {
 			return;
 		}
 		$message = $bpttb_just_activated
-			? __( 'Text Typing - Block was not activated because its Pro version is active and already includes all of its features.', 'text-typing' )
-			: __( 'Text Typing - Block was turned off because its Pro version is active and already includes all of its features.', 'text-typing' );
+			? __( 'Text Typing - Block was not activated because Text Typing Pro is active. Your typing blocks and shortcodes keep working with Pro.', 'text-typing' )
+			: __( 'Text Typing - Block was turned off because Text Typing Pro is active. Your typing blocks and shortcodes keep working with Pro.', 'text-typing' );
 		echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( $message ) . '</p></div>';
 	} );
 	return;
@@ -139,8 +147,8 @@ class BPTTB_Free_Plugin {
 		add_action('init', array($this, 'ttb_text_typing_post_type'));
 
 		// shortcode type function hooks 
+		// [text-typing] is the tag to copy: the Pro plugin has it too, so pages keep working after a switch.
 		add_shortcode('bpttb_text_typing', [$this, 'ttb_shortcode_handler']);
-		// Old tag, kept so existing pages keep working.
 		if ( ! shortcode_exists( 'text-typing' ) ) {
 			add_shortcode('text-typing', [$this, 'ttb_shortcode_handler']);
 		}
@@ -208,8 +216,8 @@ class BPTTB_Free_Plugin {
 	{
 		if ($column_name == 'shortcode') {
 			echo '<div class="bpttb-admin-shortcode" id="bpttb-admin-shortcode-' . esc_attr($post_ID) . '">
-		 <input value="[bpttb_text_typing id=' . esc_attr($post_ID) . ']" onclick="bpttbCopyShortcode(\'' . esc_attr($post_ID) . '\')" readonly>
-		 <span class="bpttb-tooltip">' . esc_html__( 'Copy To Clipboard', 'text-typing' ) . '</span>
+		 <input value="[text-typing id=' . esc_attr($post_ID) . ']" aria-label="' . esc_attr__( 'ShortCode, press Enter to copy', 'text-typing' ) . '" onclick="bpttbCopyShortcode(\'' . esc_attr($post_ID) . '\')" onkeydown="if(\'Enter\'===event.key){event.preventDefault();this.click()}" readonly>
+		 <span class="bpttb-tooltip" role="status">' . esc_html__( 'Copy To Clipboard', 'text-typing' ) . '</span>
 	 </div>';
 		}
 	}
@@ -220,23 +228,28 @@ class BPTTB_Free_Plugin {
 				return '';
 			}
 			$post = get_post($post_id);
-			if (!$post || 'text-typing' !== $post->post_type || 'publish' !== $post->post_status || post_password_required($post)) {
+			if (!$post || 'text-typing' !== $post->post_type || !in_array($post->post_status, array('publish', 'private', 'draft', 'pending', 'future'), true)) {
 				return '';
+			}
+			// Unpublished items show only to people who may read them.
+			if ('publish' !== $post->post_status && !current_user_can('read_post', $post_id)) {
+				return '';
+			}
+			if (post_password_required($post)) {
+				return get_the_password_form($post);
 			}
 			return $this->displayContent($post);
 		}
 
 		public function displayContent($post) {
-			$blocks = parse_blocks($post->post_content);
-			$block = null;
-			foreach ($blocks as $item) {
-				if (isset($item['blockName']) && 'ttb/text-typing' === $item['blockName']) {
-					$block = $item;
+			// The first block that prints a typing text, which may sit inside a Group or Columns block.
+			$html = '';
+			foreach (parse_blocks($post->post_content) as $item) {
+				$html = render_block($item);
+				if (false !== strpos($html, 'wp-block-ttb-text-typing')) {
 					break;
 				}
-			}
-			if (!$block) {
-				return '';
+				$html = '';
 			}
 
 			// The block's render.php already escapes all dynamic data (esc_attr).
@@ -254,7 +267,7 @@ class BPTTB_Free_Plugin {
 				$allowed_html[ $tag ] = array();
 			}
 
-			return wp_kses( render_block( $block ), $allowed_html );
+			return wp_kses( $html, $allowed_html );
 		}
 
 		// Custom Post Type function calls
@@ -274,8 +287,8 @@ class BPTTB_Free_Plugin {
 						'all_items' => __( 'ShortCode Generator', 'text-typing' ),
 						'add_new' => __( 'Add New ShortCode', 'text-typing' ),
 						'add_new_item' => __( 'Add New ShortCode', 'text-typing' ),
-						'edit_item' => __( 'Edit Animated', 'text-typing' ),
-						'not_found' => __( 'There is no please add one', 'text-typing' ),
+						'edit_item' => __( 'Edit ShortCode', 'text-typing' ),
+						'not_found' => __( 'No typing text yet. Add your first one.', 'text-typing' ),
 						'item_published' => __( 'Published', 'text-typing' ),
 						'item_updated' => __( 'Updated', 'text-typing' )
 					],
@@ -334,7 +347,7 @@ class BPTTB_Free_Plugin {
 		}
 
 	function enqueueBlockAssets(){
-		wp_register_script( 'typedJS', BPTTB_DIR_URL . 'public/js/typed.min.js', [], '3.0.0', true );
+		wp_register_script( 'bpttb-typed', BPTTB_DIR_URL . 'public/js/typed.min.js', [], '3.0.0', true );
 	}
 
 	function onInit() {

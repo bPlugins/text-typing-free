@@ -32,11 +32,6 @@
   font-size: inherit;
 }
 
-.ttbTextTyping.starFlower .bpttb-offscreen-text {
-  position: absolute;
-  visibility: hidden;
-}
-
 @media (max-width: 768px) {
   .ttbTextTyping.starFlower .bpttb-textAnimate {
     font-size: 2rem;

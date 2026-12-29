@@ -28,7 +28,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 function bpttb_pattern_block( $attrs = array() ) {
 	$attrs = array_merge(
 		array(
-			// Default is true, pointing at a remote image. Patterns never do that.
 			'isIcon'        => false,
 			// Explicit per-line colours only mean something with this off.
 			'isRandomColor' => false,

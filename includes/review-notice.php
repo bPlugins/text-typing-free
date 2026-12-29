@@ -28,8 +28,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 function bpttb_free_review_config() {
 	return array(
 		'name'    => 'Text Typing',
-		// Optional: name of a function that is true for licensed (paying) sites, which are never asked.
-		'is_premium' => '',
 		'slug'    => 'text-typing', // WordPress.org plugin slug.
 		'option'  => 'bpttb_review_state',
 		'param'   => 'bpttb_review',
@@ -132,9 +130,6 @@ function bpttb_free_review_notice() {
 	}
 
 	$cfg = bpttb_free_review_config();
-	if ( ! empty( $cfg['is_premium'] ) && is_callable( $cfg['is_premium'] ) && call_user_func( $cfg['is_premium'] ) ) {
-		return;
-	}
 
 	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 	if ( ! $screen || ! in_array( $screen->id, $cfg['screens'], true ) ) {

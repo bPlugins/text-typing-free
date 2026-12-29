@@ -12,6 +12,11 @@
     color: #fff;
     padding: 4px 10px;
     border-radius: 3px;
+
+    &:focus-visible {
+      outline: 2px solid #1b2e4b;
+      outline-offset: 2px;
+    }
   }
 
   .bpttb-tooltip {
@@ -43,7 +48,8 @@
     }
   }
 
-  &:hover .bpttb-tooltip {
+  &:hover .bpttb-tooltip,
+  &:focus-within .bpttb-tooltip {
     visibility: visible;
     opacity: 1;
   }

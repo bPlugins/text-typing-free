@@ -89,7 +89,7 @@ const ThemeFour = ({ attributes }) => {
         {
           isIcon && <>
             <div className="auroraGlow-icon">
-              {uploadIconUrl && <img src={iconSrc(uploadIconUrl)} alt="icon" />}
+              {uploadIconUrl && <img src={iconSrc(uploadIconUrl)} alt="" />}
             </div>
           </>
         }
@@ -101,7 +101,7 @@ const ThemeFour = ({ attributes }) => {
             background: "linear-gradient(90deg, #ff00ff, #00ffff, #00ff6a, #ffae00)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
-            animation: "ttbGradientMove 3s linear infinite",
+            animation: "bpttbGradientMove 3s linear infinite",
           }
             : {}
         }>
