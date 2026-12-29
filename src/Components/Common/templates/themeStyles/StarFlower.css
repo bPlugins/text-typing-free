@@ -25,7 +25,7 @@
 .ttbTextTyping.bpttb-starFlower .bpttb-textAnimate,
 .ttbTextTyping.bpttb-starFlower .bpttb-suffixText {
   display: inline-block;
-  white-space: pre;
+  white-space: pre-wrap;
 }
 
 .ttbTextTyping.bpttb-starFlower .bpttb-textAnimate span {

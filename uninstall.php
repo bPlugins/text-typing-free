@@ -46,12 +46,12 @@ function bpttb_free_uninstall_site() {
 	$options = array(
 		'bpttb_delete_data_on_uninstall',
 		'bpttb_google_fonts',
-		'bpttb_disabled_blocks',
 		'bpttb_review_state',
 		'bpttb_activation_redirect',
 		'bpttb_redirected_once',
 		'bpttb_schema',
 		'bpttb_sdk_cleanup_done',
+		'bpttb_own_class_names',
 		// Names used before the bpttb_ prefix.
 		'ttb_delete_data_on_uninstall',
 		'ttb_google_fonts',
@@ -65,6 +65,9 @@ function bpttb_free_uninstall_site() {
 	foreach ( $options as $option ) {
 		delete_option( $option );
 	}
+
+	// Who closed the sale notice of 2.2.6.
+	delete_metadata( 'user', 0, 'bpl_bfcm2026_text_typing_dismissed', '', true );
 }
 
 if ( is_multisite() ) {

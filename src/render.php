@@ -7,7 +7,12 @@ $bpttb_id = wp_unique_id( 'ttbTextTyping-' );
 if ( isset( $attributes['iconList']['uploadIconUrl'] ) ) {
 	$attributes['iconList']['uploadIconUrl'] = bpttb_free_safe_icon_url( $attributes['iconList']['uploadIconUrl'] );
 }
-BPTTB_Free_Plugin::addGoogleFontsFlag( $block->block_type );
+// Saved by older versions, nothing reads them.
+unset( $attributes['effects'], $attributes['content'], $attributes['repeat'] );
+if ( is_array( $attributes['iconList'] ?? null ) ) {
+	unset( $attributes['iconList']['size'] );
+}
+BPTTB_Free_Plugin::addBlockFlags( $block->block_type );
 ?>
 
 <div

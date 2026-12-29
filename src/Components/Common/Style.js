@@ -105,6 +105,7 @@ const Style = ({ attributes: savedAttributes, id }) => {
 		${googleFontLink(prefixTypo)}
 		${googleFontLink(typingContentsTypo)}
 		${googleFontLink(suffixTypo)}
+		${'terminal' === savedAttributes.themes?.theme ? googleFontLink(terminalHeadTypo) : ''}
 		@keyframes bpttbCursorBlink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
 
 		${getTypoCSS(`${textTypingSl} .bpttb-prefixText`, prefixTypo)?.styles}

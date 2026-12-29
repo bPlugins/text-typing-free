@@ -38,7 +38,7 @@ The free plugin is fully functional on its own.
 - **Responsive Width:** Set the width separately for desktop, tablet, and mobile.
 - **Shortcode Generator:** Build a saved typing text and reuse it anywhere with a simple shortcode.
 - **Optimized Script Loading:** Scripts load only when the block is used, keeping pages fast.
-- **Clean Uninstall Option:** Optionally remove all plugin data when you delete the plugin.
+- **Clean Uninstall Option:** Optionally delete your saved typing texts and this plugin's settings when you delete the plugin.
 - **Translation Ready:** Fully compatible with multilingual websites.
 
 ### Text Typing Pro
@@ -220,6 +220,10 @@ This plugin uses the following third-party libraries:
 - **Fix**: Two blocks with the same id are styled and animated separately.
 - **Fix**: The theme cards in the toolbar can be used with the keyboard.
 - **Fix**: The plugin works again after the Pro plugin folder is deleted by hand.
+- **Fix**: A second copy of the plugin in another folder no longer stops the site.
+- **Fix**: Star Flower: a long line wraps on small screens instead of running out of the block.
+- **Fix**: The Google font chosen for the Terminal heading loads when Google Fonts are on.
+- **Fix**: The account details an older version saved for its opt-in are removed when no other plugin uses them.
 - **Fix**: The width set for tablet and mobile works in the Default and Neon Grid themes.
 - **Fix**: Theme styles apply only inside the typing block, so they cannot change other parts of the page.
 - **Fix**: Typing Text Color shows only in Star Flower, the one theme it applies to.
@@ -235,7 +239,7 @@ This plugin uses the following third-party libraries:
 - **Tweak**: Shuffle, Fade Out and Cursor controls show in every theme that uses them.
 - **Tweak**: Removed the bundled Freemius SDK and its opt-in screen, the offers page and the sale notice.
 - **Tweak**: Removed the Blocks dashboard page, which had nothing to switch off.
-- **Tweak**: Settings, scripts, styles and class names use the plugin's own prefix. Old settings are copied once, and custom CSS for the older class names works as before.
+- **Tweak**: Settings, scripts, styles and class names use the plugin's own prefix. Old settings are copied once, and custom CSS for the older class names works as before. New sites get only the prefixed class names.
 - **Tweak**: The Demos page has a card for every theme and Pro block demo, plus search and filter.
 - **Tweak**: The Feature Comparison lists colors, gradients and background image as free, and names only the features Pro adds.
 - **Tweak**: The block category is added at the end of the inserter list instead of the top.
@@ -327,3 +331,8 @@ This plugin uses the following third-party libraries:
 
 = 1.0.0 =
 * Initial Release.
+
+== Upgrade Notice ==
+
+= 2.2.7 =
+Security and bug fixes. Google Fonts are now off until you turn them on under Text Typing > Help & Demos > Settings. The width you saved for tablet and mobile now also works in the Default and Neon Grid themes.

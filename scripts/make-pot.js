@@ -161,7 +161,7 @@ const out = entries.map((entry) => {
 		// context strings is not the literal before the domain, so it is looked up as it is.
 		const hasOther = kept.some((l) => l.startsWith('#: '));
 		const special = lines.some((l) => l.startsWith('msgid_plural ') || l.startsWith('msgctxt '));
-		if (!hasOther && !(special && allBuilt.includes(text.replace(/"/g, BS + '"')))) {
+		if (!hasOther && !(special && (allBuilt.includes(text) || allBuilt.includes(text.replace(/"/g, BS + '"'))))) {
 			dropped++;
 			return null;
 		}

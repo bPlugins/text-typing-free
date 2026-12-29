@@ -25,7 +25,8 @@ const dropGoogleFontImports = {
 
 // Pro badge and upgrade button styles from bpl-tools have no markup in
 // the free plugin, so they are left out of the CSS.
-const PRO_ONLY = /\.planBadge\.isPro|\.bPlButton\.upgrade|\.(pricingSave|pricingCycle|fcSave|fcCycle)(?![\w-])/;
+// The same goes for the buttons beside the demo search.
+const PRO_ONLY = /\.toolbar \.actions(?![\w-])|\.planBadge\.isPro|\.bPlButton\.upgrade|\.(pricingSave|pricingCycle|fcSave|fcCycle)(?![\w-])/;
 const dropProOnlyStyles = {
   postcssPlugin: "drop-pro-only-styles",
   Rule(rule) {

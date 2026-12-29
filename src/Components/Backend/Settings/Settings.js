@@ -141,6 +141,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                           {__("Terminal Heading Text:", "text-typing")}
                         </Label>
                         <TextControl
+                          aria-label={__("Terminal Heading Text:", "text-typing")}
                           value={decodeEntities(headerText)}
                           onChange={(val) =>
                             setAttributes({
@@ -191,6 +192,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                       {__("Prefix Text:", "text-typing")}
                     </Label>
                     <TextControl
+                      aria-label={__("Prefix Text:", "text-typing")}
                       value={prefixText}
                       onChange={(val) => setAttributes({ prefixText: val })}
                     />
@@ -215,6 +217,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                     {typingContents.map((content, index) => (
                       <PanelRow key={index}>
                         <TextControl
+                          aria-label={`${__("Typing Contents:", "text-typing")} ${index + 1}`}
                           value={content.text}
                           onChange={(val) => updateContents(index, "text", val)}
                         />
@@ -254,6 +257,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                             placement="top"
                             position="top">
                             <Button
+                              aria-label={__("Remove this text", "text-typing")}
                               onClick={(e) => {
                                 e.preventDefault();
                                 setAttributes({
@@ -314,6 +318,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
 
                     <Label>{__("Suffix Text:", "text-typing")}</Label>
                     <TextControl
+                      aria-label={__("Suffix Text:", "text-typing")}
                       value={suffixText}
                       onChange={(val) => setAttributes({ suffixText: val })}
                     />
@@ -725,7 +730,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
       <BlockControls>
         <AlignmentToolbar
           value={textAlign}
-          onChange={(val) => setAttributes({ textAlign: val })}
+          onChange={(val) => setAttributes({ textAlign: val || "center" })}
         />
 
         <ToolbarGroup>

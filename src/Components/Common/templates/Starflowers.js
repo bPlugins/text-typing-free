@@ -61,6 +61,7 @@ const Starflower = ({ attributes, still }) => {
   const lines = JSON.stringify(typingContents.map(({ text }) => text));
 
   useEffect(() => {
+    textRef.current.innerHTML = "";
     const letters = JSON.parse(lines).map(toLetterTokens);
     if (!letters.some((tokens) => tokens.length)) return;
 
@@ -71,13 +72,12 @@ const Starflower = ({ attributes, still }) => {
         return;
       }
       const letter = document.createElement("span");
-      letter.textContent = char === " " ? "\u00A0" : char;
+      letter.textContent = char;
       if (isRandomColor) letter.style.color = colors[letterIndex++ % colors.length].main;
       textRef.current.appendChild(wrapLetter(letter, wrappers));
       if (!still) animateLetterIn(letter);
     };
 
-    textRef.current.innerHTML = "";
     if (still) {
       letters[0].forEach(addLetter);
       return;

@@ -1,0 +1,340 @@
+<?php
+/**
+ * The plugin's hooks. Not in index.php: PHP declares a class there while it reads the file,
+ * so a second copy of the plugin would stop the site before index.php can return.
+ *
+ * @package TTB
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+class BPTTB_Free_Plugin {
+	function __construct(){
+		add_action( 'enqueue_block_assets', [$this, 'enqueueBlockAssets'] );
+		add_filter( 'block_type_metadata', [$this, 'setBlockVersion'] );
+		add_action( 'init', [$this, 'onInit'] );
+
+		// sub menu function hooks
+		add_action('admin_menu', [$this, 'addSubmenu']);
+		add_action('admin_enqueue_scripts', [$this, 'highlightHelpDemoMenu']);
+		add_action('admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
+
+		// dashboard settings: delete data on uninstall
+		add_action('wp_ajax_bpttbSaveUninstallOption', [$this, 'ttbSaveUninstallOption']);
+
+		// dashboard settings: Google Fonts opt-in
+		add_action('wp_ajax_bpttbSaveGoogleFonts', [$this, 'ttbSaveGoogleFonts']);
+
+		// Post Type function hooks 
+		add_action('init', array($this, 'ttb_text_typing_post_type'));
+
+		// shortcode type function hooks 
+		// [text-typing] is the tag to copy: the Pro plugin has it too, so pages keep working after a switch.
+		add_shortcode('bpttb_text_typing', [$this, 'ttb_shortcode_handler']);
+		if ( ! shortcode_exists( 'text-typing' ) ) {
+			add_shortcode('text-typing', [$this, 'ttb_shortcode_handler']);
+		}
+
+		//manage column 
+		add_filter('manage_text-typing_posts_columns', [$this, 'textTypingManageColumns'], 10);
+
+		// Custom manage column
+		add_action('manage_text-typing_posts_custom_column', [$this, 'textTypingManageCustomColumns'], 10, 2);
+
+		// Redirect to the Help & Demo page on first activation.
+		register_activation_hook( BPTTB_DIR_PATH . 'index.php', [ $this, 'onActivation' ] );
+		add_action( 'admin_init', [ $this, 'maybeRedirectAfterActivation' ] );
+	}
+
+	/**
+	 * Set a flag so we know a redirect is needed on the next admin page load.
+	 */
+	function onActivation( $network_wide = false ) {
+		// Only the first single-site activation redirects.
+		if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) || bpttb_free_get_option( 'bpttb_redirected_once' ) ) {
+			return;
+		}
+		update_option( 'bpttb_activation_redirect', true );
+	}
+
+	/**
+	 * Redirect to the Help & Demos dashboard page once after activation.
+	 */
+	function maybeRedirectAfterActivation() {
+		if ( ! get_option( 'bpttb_activation_redirect', false ) ) {
+			return;
+		}
+
+		// Wait for a real admin page load, so a background request cannot use up the redirect.
+		if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || is_network_admin() ) {
+			return;
+		}
+
+		delete_option( 'bpttb_activation_redirect' );
+		update_option( 'bpttb_redirected_once', true );
+
+		// Don't redirect on bulk activate or WP-CLI.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
+		if ( ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
+			return;
+		}
+
+		wp_safe_redirect( admin_url( 'edit.php?post_type=text-typing&page=ttb_demo_page' ) );
+		exit;
+	}
+
+	//manage column
+	function textTypingManageColumns($defaults)
+	{
+		unset($defaults['date']);
+		$defaults['shortcode'] = __( 'ShortCode', 'text-typing' );
+		$defaults['date'] = __( 'Date', 'text-typing' );
+		return $defaults;
+	}
+
+	// custom manage column
+	function textTypingManageCustomColumns($column_name, $post_ID)
+	{
+		if ($column_name == 'shortcode') {
+			echo '<div class="bpttb-admin-shortcode" id="bpttb-admin-shortcode-' . esc_attr($post_ID) . '">
+		 <input value="[text-typing id=' . esc_attr($post_ID) . ']" aria-label="' . esc_attr__( 'ShortCode, press Enter to copy', 'text-typing' ) . '" onclick="bpttbCopyShortcode(\'' . esc_attr($post_ID) . '\')" onkeydown="if(\'Enter\'===event.key){event.preventDefault();this.click()}" readonly>
+		 <span class="bpttb-tooltip" role="status">' . esc_html__( 'Copy To Clipboard', 'text-typing' ) . '</span>
+	 </div>';
+		}
+	}
+
+	public function ttb_shortcode_handler($atts) {
+			$post_id = isset($atts['id']) ? absint($atts['id']) : 0;
+			if (!$post_id) {
+				return '';
+			}
+			$post = get_post($post_id);
+			if (!$post || 'text-typing' !== $post->post_type || !in_array($post->post_status, array('publish', 'private', 'draft', 'pending', 'future'), true)) {
+				return '';
+			}
+			// Unpublished items show only to people who may read them.
+			if ('publish' !== $post->post_status && !current_user_can('read_post', $post_id)) {
+				return '';
+			}
+			if (post_password_required($post)) {
+				return get_the_password_form($post);
+			}
+			return $this->displayContent($post);
+		}
+
+		// Only typing blocks, also those inside a Group or Columns block.
+		private function renderTypingBlocks( $blocks ) {
+			$html = '';
+			foreach ( $blocks as $block ) {
+				$html .= 'ttb/text-typing' === $block['blockName'] ? render_block( $block ) : $this->renderTypingBlocks( $block['innerBlocks'] );
+			}
+			return $html;
+		}
+
+		public function displayContent($post) {
+			$html = $this->renderTypingBlocks( parse_blocks( $post->post_content ) );
+
+			// The block's render.php already escapes all dynamic data (esc_attr).
+			// Restrict the returned markup to the wrapper div + the data attribute
+			// the front-end script reads, so shortcode output is explicitly escaped.
+			$allowed_html = array(
+				'div' => array(
+					'class'           => true,
+					'id'              => true,
+					'style'           => true,
+					'data-attributes' => true,
+				),
+			);
+
+			return wp_kses( $html, $allowed_html + bpttb_free_inline_tags() );
+		}
+
+		// Custom Post Type function calls
+		function ttb_text_typing_post_type()
+		{
+
+			$menuIcon = '<svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" height="3em" width="3em" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 4v3h5v12h3V7h5V4h-13zm19 5h-9v3h3v7h3v-7h3V9z"></path></svg>';
+
+			register_post_type(
+				'text-typing',
+				array(
+					'label' => __( 'Text Typing', 'text-typing' ),
+					'labels' => [
+						'name' => __( 'Text Typing', 'text-typing' ),
+						'singular_name' => __( 'Text Typing', 'text-typing' ),
+						'menu_name' => __( 'Text Typing', 'text-typing' ),
+						'all_items' => __( 'ShortCode Generator', 'text-typing' ),
+						'add_new' => __( 'Add New ShortCode', 'text-typing' ),
+						'add_new_item' => __( 'Add New ShortCode', 'text-typing' ),
+						'edit_item' => __( 'Edit ShortCode', 'text-typing' ),
+						'not_found' => __( 'No typing text yet. Add your first one.', 'text-typing' ),
+						'item_published' => __( 'Published', 'text-typing' ),
+						'item_updated' => __( 'Updated', 'text-typing' )
+					],
+					'public' => false,
+					'show_ui' => true,
+					'show_in_rest' => true,
+					'rest_controller_class' => BPTTB\Rest_Controller::class,
+					'rewrite' => false,
+					'query_var' => false,
+					'menu_icon' =>  'data:image/svg+xml;base64,' . base64_encode($menuIcon),
+					'template' => [['ttb/text-typing']],
+				)
+			);
+		}
+
+		// Save the "delete data on uninstall" preference from the dashboard Settings page.
+		function ttbSaveUninstallOption() {
+			$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : null;
+			if ( ! wp_verify_nonce( $nonce, 'bpttb_uninstall' ) ) {
+				wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'text-typing' ) ], 403 );
+			}
+
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'text-typing' ) ], 403 );
+			}
+
+			$raw     = isset( $_POST['enabled'] ) ? sanitize_text_field( wp_unslash( $_POST['enabled'] ) ) : '';
+			$enabled = in_array( $raw, array( 'true', '1' ), true );
+			bpttb_free_update_option( 'bpttb_delete_data_on_uninstall', $enabled );
+
+			wp_send_json_success( [
+				'enabled' => $enabled,
+				'message' => __( 'Setting saved successfully.', 'text-typing' ),
+			] );
+		}
+
+		// Google Fonts stay off until the site owner turns them on in the dashboard Settings page.
+		function ttbSaveGoogleFonts() {
+			$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+			if ( ! wp_verify_nonce( $nonce, 'bpttb_google_fonts' ) ) {
+				wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'text-typing' ) ], 403 );
+			}
+
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'text-typing' ) ], 403 );
+			}
+
+			$enabled = isset( $_POST['enabled'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
+			bpttb_free_update_option( 'bpttb_google_fonts', $enabled );
+
+			wp_send_json_success( [ 'enabled' => $enabled ] );
+		}
+
+		// Script that tells the block (editor and frontend) that Google Fonts may be loaded, and
+		// on a new site that the class names of older versions are not needed.
+		public static function blockFlags() {
+			return ( bpttb_free_get_option( 'bpttb_google_fonts', false ) ? 'window.bpttbGoogleFonts=true;' : '' )
+				. ( get_option( 'bpttb_own_class_names' ) ? 'window.bpttbOwnClassNames=true;' : '' );
+		}
+
+	function enqueueBlockAssets(){
+		wp_register_script( 'bpttb-typed', BPTTB_DIR_URL . 'public/js/typed.min.js', [], '3.0.0', true );
+	}
+
+	function onInit() {
+		$block = register_block_type( BPTTB_DIR_PATH . 'build' );
+		if ( ! $block || ! is_admin() || empty( $block->editor_script_handles[0] ) ) {
+			return;
+		}
+
+		// The editor also gets where the setting is, for the note in the Typography control.
+		$script = self::blockFlags();
+		if ( current_user_can( 'manage_options' ) ) {
+			$script .= 'window.bpttbGoogleFontsUrl=' . wp_json_encode( admin_url( 'edit.php?post_type=text-typing&page=ttb_demo_page#/settings' ) ) . ';';
+			$script .= 'window.bpttbPricingUrl=' . wp_json_encode( admin_url( 'edit.php?post_type=text-typing&page=ttb_demo_page#/pricing' ) ) . ';';
+		}
+		if ( $script ) {
+			wp_add_inline_script( $block->editor_script_handles[0], $script, 'before' );
+		}
+	}
+
+	// Called by render.php, so only a page that shows the block reads the settings.
+	public static function addBlockFlags( $block_type ) {
+		static $done = false;
+		if ( $done || empty( $block_type->view_script_handles[0] ) ) {
+			return;
+		}
+		$done = true;
+		$flags = self::blockFlags();
+		if ( $flags ) {
+			wp_add_inline_script( $block_type->view_script_handles[0], $flags, 'before' );
+		}
+	}
+
+	// The block's CSS files get the plugin version, so browsers load the new ones after an update.
+	function setBlockVersion( $metadata ) {
+		if ( 'ttb/text-typing' === ( $metadata['name'] ?? '' ) ) {
+			$metadata['version'] = BPTTB_PLUGIN_VERSION;
+		}
+		return $metadata;
+	}
+
+	/**
+	 * Color the "Help & Demos" submenu link so it stands out in the sidebar, the same
+	 * treatment Image Gallery and Testimonials Block give theirs. The sidebar persists
+	 * across every admin screen, so the rule rides on the core admin menu stylesheet.
+	 */
+	function highlightHelpDemoMenu() {
+		wp_add_inline_style(
+			'admin-menu',
+			'#adminmenu a[href$="page=ttb_demo_page"],#adminmenu a[href$="page=ttb_demo_page"] *,#adminmenu li.current a[href$="page=ttb_demo_page"] *{color:#f18500 !important;}'
+		);
+	}
+
+	function addSubmenu() {
+			add_submenu_page(
+				'edit.php?post_type=text-typing',
+				__( 'Help & Demo', 'text-typing' ),
+				__( 'Help & Demos', 'text-typing' ),
+				'manage_options',
+				'ttb_demo_page',
+				[$this, 'ttb_render_demo_page']
+			);
+		}
+
+		function ttb_render_demo_page() {
+			?>
+			<div id="bpttbDashboard"
+					data-info="<?php echo esc_attr(wp_json_encode([
+						'version'=>BPTTB_PLUGIN_VERSION,
+						'adminUrl' => admin_url(),
+						'logo' => BPTTB_DIR_URL . 'public/icon.svg',
+						'uninstallNonce' => wp_create_nonce( 'bpttb_uninstall' ),
+						'deleteDataOnUninstall' => (bool) bpttb_free_get_option( 'bpttb_delete_data_on_uninstall', false ),
+						'googleFonts' => (bool) bpttb_free_get_option( 'bpttb_google_fonts', false ),
+						'googleFontsNonce' => wp_create_nonce( 'bpttb_google_fonts' )
+					]))?>"
+					>
+			</div>
+			<?php
+	}
+
+		function adminEnqueueScripts()
+		{
+			$screen = get_current_screen();
+
+			if (isset($screen->post_type) && $screen->post_type === 'text-typing') {
+				// dashboard shortcode copy function
+				wp_enqueue_style('bpttb-dashboard-post-css', BPTTB_DIR_URL . 'build/dashboard-post-css.css', [], BPTTB_PLUGIN_VERSION);
+				$post_asset = include BPTTB_DIR_PATH . 'build/dashboard-post-js.asset.php';
+				wp_enqueue_script('bpttb-dashboard-post-js', BPTTB_DIR_URL . 'build/dashboard-post-js.js', $post_asset['dependencies'], $post_asset['version'], true);
+				wp_set_script_translations('bpttb-dashboard-post-js', 'text-typing', BPTTB_DIR_PATH . 'languages');
+			}
+
+			// The dashboard page.
+			if (isset($screen->base) && false !== strpos($screen->base, 'text-typing_page_ttb_demo_page')) {
+				// wp-util gives wp.ajax, which the Settings page uses.
+				$asset = include BPTTB_DIR_PATH . 'build/dashboard.asset.php';
+				wp_enqueue_script('bpttb-dashboard', BPTTB_DIR_URL . 'build/dashboard.js', array_merge($asset['dependencies'], ['wp-util']), $asset['version'], true);
+				wp_register_style( 'bpttb-admin-fonts', BPTTB_DIR_URL . 'public/admin-fonts.css', [], BPTTB_PLUGIN_VERSION );
+				wp_enqueue_style( 'bpttb-dashboard-style', BPTTB_DIR_URL . 'build/dashboard.css', ['bpttb-admin-fonts','wp-components','wp-edit-blocks','wp-block-editor'], BPTTB_PLUGIN_VERSION );
+				wp_set_script_translations('bpttb-dashboard', 'text-typing', BPTTB_DIR_PATH . 'languages');
+			}
+		}
+
+	}
+	new BPTTB_Free_Plugin();
