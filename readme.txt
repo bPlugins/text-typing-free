@@ -1,8 +1,8 @@
-=== Text Typing - Block ===
+=== Text Typing – grab attention with animated typing headlines ===
 Contributors: abuhayat, bplugins, himur98
 Tags: block, typing text, typing effect, text animation, animated headline
 Tested up to: 7.2
-Stable tag: 2.2.6
+Stable tag: 2.2.7
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat

@@ -3,7 +3,7 @@
  * Plugin Name: Text Typing - Block
  * Plugin URI: https://bplugins.com/
  * Description: Adds an animated typing effect to headings and text.
- * Version: 2.2.6
+ * Version: 2.2.7
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -69,7 +69,7 @@ if ( 'off' === $bpttb_pro_active ) {
 }
 
 // Constant
-define( 'BPTTB_PLUGIN_VERSION', '2.2.6' );
+define( 'BPTTB_PLUGIN_VERSION', '2.2.7' );
 define( 'BPTTB_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'BPTTB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
