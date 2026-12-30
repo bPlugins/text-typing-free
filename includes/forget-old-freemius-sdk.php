@@ -32,7 +32,8 @@ if ( is_admin() && (int) get_option( 'bpttb_sdk_cleanup_done' ) < 2 ) {
  * is in it. The site id (fs_lite_unique_id) stays, another plugin may still use it.
  */
 function bpttb_free_forget_sdk_account() {
-	if ( wp_doing_ajax() || (int) get_option( 'bpttb_sdk_cleanup_done' ) >= 2 ) {
+	// bpttb_schema is set after options.php has looked for these traces.
+	if ( wp_doing_ajax() || (int) get_option( 'bpttb_schema' ) < 1 || (int) get_option( 'bpttb_sdk_cleanup_done' ) >= 2 ) {
 		return;
 	}
 	delete_option( 'text-typing-redirect' );
@@ -44,7 +45,7 @@ function bpttb_free_forget_sdk_account() {
 				unset( $kept[ $key ]['text-typing'] );
 			}
 		}
-		if ( empty( $kept['sites'] ) && empty( $kept['plugin_data'] ) ) {
+		if ( empty( $kept['sites'] ) && empty( $kept['plugin_data'] ) && empty( $kept['admin_notices'] ) ) {
 			delete_option( 'fs_lite_accounts' );
 		} elseif ( $kept !== $accounts ) {
 			update_option( 'fs_lite_accounts', $kept );

@@ -30,7 +30,7 @@ The free plugin is fully functional on its own.
 - **Animated Typing Text Block:** A clean, fully responsive typing animation anywhere in the block editor.
 - **Built-in Themes:** Six ready-made themes included free - Default, Terminal, Star Flower, Neon Grid, Aurora Glow, and Cyber Wave.
 - **Prefix & Suffix Text:** Add static text before and after the animated typing lines.
-- **Multiple Typing Lines:** Add unlimited rotating lines, each with its own color.
+- **Multiple Typing Lines:** Add unlimited rotating lines, each with its own color in most themes.
 - **Typing Controls:** Type Speed, Start Delay, Back Speed, Back Delay, Shuffle, Fade Out Effect, Fade Out Delay, Loop, Loop Count, Cursor, and a custom Cursor Character.
 - **Typography Controls:** Customize fonts for the prefix, typing, and suffix text.
 - **Color Controls:** Set prefix and suffix text colors.
@@ -49,7 +49,7 @@ The free plugin is fully functional on its own.
 
 1. Open any page or post in the WordPress block editor (Gutenberg).
 2. Click the **+ (Add Block)** button and search for **"Text Typing"** (or browse the **Text Typing** category).
-3. Add your prefix, one or more rotating typing lines (each with its own color), and suffix text.
+3. Add your prefix, one or more rotating typing lines (each with its own color in most themes), and suffix text.
 4. Adjust speed, delays, loop, cursor, typography, colors, and layout from the block sidebar.
 5. Preview on different devices, then publish.
 
@@ -132,6 +132,10 @@ As many times as you like. You can also save a typing text and reuse it anywhere
 = Does it respect reduced-motion settings? =
 
 Yes. If a visitor has reduced motion turned on in their device, the block shows the first typing line in its theme with no animation.
+
+= I have a second, older copy of the plugin. Can I delete it? =
+
+Yes, but first turn off **Delete data on uninstall** under **Text Typing > Help & Demos > Settings**. Version 2.2.6 and older do not check for another copy and would delete your saved typing texts.
 
 = Where can I get support? =
 
@@ -223,7 +227,9 @@ This plugin uses the following third-party libraries:
 - **Fix**: A second copy of the plugin in another folder no longer stops the site.
 - **Fix**: Star Flower: a long line wraps on small screens instead of running out of the block.
 - **Fix**: The Google font chosen for the Terminal heading loads when Google Fonts are on.
-- **Fix**: The account details an older version saved for its opt-in are removed when no other plugin uses them.
+- **Fix**: The account details saved by the small opt-in of 2.2.5, 2.2.6 and the versions up to 2.1.0 are removed when no other plugin uses them.
+- **Fix**: A formatting tag left open in a typing text, such as `<b>`, no longer changes the text after the block.
+- **Fix**: Deleting several plugins at once, or two copies of this plugin, no longer ends in an error or leaves data behind that you chose to delete.
 - **Fix**: The width set for tablet and mobile works in the Default and Neon Grid themes.
 - **Fix**: Theme styles apply only inside the typing block, so they cannot change other parts of the page.
 - **Fix**: Typing Text Color shows only in Star Flower, the one theme it applies to.
@@ -335,4 +341,4 @@ This plugin uses the following third-party libraries:
 == Upgrade Notice ==
 
 = 2.2.7 =
-Security and bug fixes. Google Fonts are now off until you turn them on under Text Typing > Help & Demos > Settings. The width you saved for tablet and mobile now also works in the Default and Neon Grid themes.
+Security and bug fixes. Google Fonts are now off until you turn them on under Text Typing > Help & Demos > Settings. The width you saved for tablet and mobile now also works in the Default and Neon Grid themes. Before you delete an older second copy, turn off "Delete data on uninstall".

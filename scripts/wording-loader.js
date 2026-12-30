@@ -14,10 +14,10 @@ const WORDING = {
 	"Yes - you can upgrade any time from your account. We prorate the difference automatically.": "Yes. You can upgrade any time from your account.",
 	"You only lose access to premium features, updates and premium support unless you renew.": "Updates and support stop unless you renew.",
 	// Deleting the plugin removes its own data only; what other plugins share stays.
-	"When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled.": "When enabled, your saved typing texts and the settings of %s are deleted from your database when the plugin is uninstalled.",
+	"When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled.": "When enabled, your saved typing texts and the settings of %s are deleted from your database when the plugin is uninstalled. They stay while the Pro plugin or another copy is installed.",
 	"All plugin data will be permanently removed if the plugin is uninstalled.": "Your saved typing texts and the plugin settings will be permanently removed if the plugin is uninstalled.",
 	"all data, configurations, and settings will be permanently removed from your database.": "your saved typing texts and the plugin settings will be permanently removed from your database.",
-	"Upgrade to Pro and get every feature, future updates, and priority support": "The Pro plugin adds the blocks marked Pro above, future updates, and priority support",
+	"Upgrade to Pro and get every feature, future updates, and priority support": "The Pro plugin adds the blocks marked Pro above and priority support",
 };
 
 const CODE = {

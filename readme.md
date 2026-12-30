@@ -9,7 +9,7 @@ Add animated typing effects to your headings and text directly in the WordPress 
 ## 🚀 Key Features – Free Version
 - **Animated Typing Text Block**: Add a clean, fully responsive typing animation anywhere in the block editor.
 - **Prefix & Suffix Text**: Add static text before and after the animated typing lines.
-- **Multiple Typing Lines**: Add unlimited rotating lines, each with its own color.
+- **Multiple Typing Lines**: Add unlimited rotating lines, each with its own color in most themes.
 - **Typing Controls**: Configure Type Speed, Start Delay, Back Speed, Back Delay, Shuffle, Fade Out Effect, Loop, and Cursor.
 - **Typography Controls**: Customize fonts for the prefix, typing, and suffix text.
 - **Colors & Background**: Text colors, gradients and background image.
