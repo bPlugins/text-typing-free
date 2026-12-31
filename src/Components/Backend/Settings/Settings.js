@@ -40,7 +40,7 @@ import {
 
 import { withSelect } from "@wordpress/data";
 import { produce } from "immer";
-import { themeSwitch } from "../../../utils/function";
+import { THEME_DEFAULTS, themeSwitch } from "../../../utils/function";
 import { decodeEntities } from "../../../utils/decodeEntities";
 import { knownTheme, pricingUrl } from "../../../utils/data";
 import { generalStyleTabs, themePresets } from "../../../utils/options";
@@ -681,7 +681,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                       label={__("Prefix Color:", "text-typing")}
                       value={prefixColor}
                       onChange={(val) => setAttributes({ prefixColor: val })}
-                      defaultColor="#333"
+                      defaultColor={THEME_DEFAULTS[theme].prefixColor}
                     />
 
                     <Typography
@@ -713,7 +713,7 @@ const Settings = ({ attributes, setAttributes, device }) => {
                           onChange={(val) =>
                             setAttributes({ suffixColor: val })
                           }
-                          defaultColor="#333"
+                          defaultColor={THEME_DEFAULTS[theme].suffixColor}
                         />
                       </>
                     )}

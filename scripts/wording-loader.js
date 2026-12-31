@@ -36,6 +36,12 @@ const FILES = {
 	"Admin/utils/icons.js": (source) => source.replace(/export const (?:lockIcon|keyIcon) = <svg[\s\S]*?<\/svg>;?/g, ""),
 	"Components/Device/Device.js": (source) =>
 		`import { deviceText } from ${DEVICE_TEXT};\n` + source.replace("aria-label={label}", "aria-label={deviceText(name)}").replace("title={label}", "title={deviceText(name)}"),
+	// The weight list read only its own field, so a weight from the block or a theme showed as 100.
+	// It shows the weight in use now, and "Default" when none is set.
+	"Components/Typography/Typography.js": (source) =>
+		source
+			.replace("value={getValue('fontVariant') || ''} onChange={val => {", "value={value?.fontVariant || value?.fontWeight || ''} onChange={val => { if (!val) { const { fontVariant, fontWeight, ...rest } = value; return onChange(rest); }")
+			.replace("options={fontWeights()}", "options={[{ label: __('Default'), value: '' }, ...fontWeights()]}"),
 	// Loads a file by address; nothing calls it.
 	"utils/common.js": (source) => source.replace(/\tasync sanitizeFile\(file\) \{[\s\S]*?\n\t\}\n/, ""),
 };

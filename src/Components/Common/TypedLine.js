@@ -17,7 +17,8 @@ const TypedLine = ({ attributes, color, cursorStyle, options, still, ...props })
 	useEffect(() => {
 		if (still) return undefined;
 
-		const typed = new window.Typed(ref.current, {
+		const line = ref.current;
+		const typed = new window.Typed(line, {
 			strings: typingContents.map(({ text }) => sanitizeTypedHtml(text)),
 			typeSpeed,
 			startDelay,
@@ -33,17 +34,22 @@ const TypedLine = ({ attributes, color, cursorStyle, options, still, ...props })
 			autoInsertCss: false,
 			contentType: 'html',
 			preStringTyped: (pos, self) => {
-				const line = typingContents[self?.sequence[pos]];
-				if (!line || !color) return;
-				self.el.style.color = line.color || color;
+				const content = typingContents[self?.sequence[pos]];
+				if (!content || !color) return;
+				self.el.style.color = content.color || color;
 				if (isCursor && self.cursor) {
-					Object.assign(self.cursor.style, { color: line.color || color }, cursorStyle);
+					Object.assign(self.cursor.style, { color: content.color || color }, cursorStyle);
 				}
 			},
 			...options,
 		});
 
-		return () => typed.destroy();
+		return () => {
+			typed.destroy();
+			// typed.js does not cancel a running fade out, which would go on typing into this line.
+			typed.replaceText = typed.typewrite = () => {};
+			line.classList.remove('typed-fade-out');
+		};
 	}, [still, color, typingContents, typeSpeed, startDelay, backSpeed, backDelay, isShuffle, isFadeOut, fadeOutDelay, isLoop, loopCount, isCursor, cursorChar]);
 
 	if (still) {

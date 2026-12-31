@@ -211,7 +211,10 @@ This plugin uses the following third-party libraries:
 - **New**: With reduced motion turned on in the visitor's device, the block shows its first line without the typing animation, in the chosen theme.
 - **Fix**: The text shows even when JavaScript is off or fails, and one broken block no longer stops the others.
 - **Fix**: The animation starts when a speed plugin loads the scripts late.
-- **Fix**: Changing the theme keeps your own prefix text, suffix text and icon.
+- **Fix**: Changing the theme keeps your own prefix text, suffix text, icon, back delay and prefix font weight.
+- **Fix**: Turning Fade Out off, or changing another typing setting while a line fades out, no longer hides the text or mixes two lines in the editor.
+- **Fix**: The Weight dropdown shows the weight in use instead of 100, and Default when none is set.
+- **Fix**: Resetting the prefix or suffix color goes back to the color of the chosen theme.
 - **Fix**: Star Flower: an empty line no longer stops the animation, every line is typed when Loop is off, and emoji and joined letters stay whole.
 - **Fix**: The block works in the Widgets editor, and the theme picker sits in a proper toolbar group.
 - **Fix**: A block without a known theme shows the Default theme instead of nothing.
