@@ -7,9 +7,8 @@
 const path = require("path");
 const { prefixNames } = require("./prefix-names");
 
-// The free plugin must not promise "locked" or "unlocked" features.
+// Texts that are not true for this plugin.
 const WORDING = {
-	"Remove barriers and unlock premium features.": "See what the Pro version adds.",
 	" Upgrade or downgrade any time.": "",
 	"Yes - you can upgrade any time from your account. We prorate the difference automatically.": "Yes. You can upgrade any time from your account.",
 	"You only lose access to premium features, updates and premium support unless you renew.": "Updates and support stop unless you renew.",
@@ -17,25 +16,17 @@ const WORDING = {
 	"When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled.": "When enabled, your saved typing texts and the settings of %s are deleted from your database when the plugin is uninstalled. They stay while the Pro plugin or another copy is installed.",
 	"All plugin data will be permanently removed if the plugin is uninstalled.": "Your saved typing texts and the plugin settings will be permanently removed if the plugin is uninstalled.",
 	"all data, configurations, and settings will be permanently removed from your database.": "your saved typing texts and the plugin settings will be permanently removed from your database.",
-	"Upgrade to Pro and get every feature, future updates, and priority support": "The Pro plugin adds the blocks marked Pro above and priority support",
+	"Upgrade to Pro for the features marked Pro and priority support, backed by a 14-day money-back guarantee.": "The Pro plugin adds the blocks marked Pro above and priority support.",
 };
 
 const CODE = {
-	// No crown beside the upgrade link; a crown reads as a locked feature.
-	"{crownIcon}": "",
-	// The same goes for a padlock beside "Secure checkout".
-	"icon: lockIcon": "icon: checkCircleIcon",
 	// A bare #pricing does not match a route of the hash router.
 	"href='#pricing'": "href='#/pricing'",
 };
 
-const DEVICE_TEXT = JSON.stringify(path.resolve(__dirname, "../src/utils/deviceText"));
-
 // Changes to one file only.
 const FILES = {
-	"Admin/utils/icons.js": (source) => source.replace(/export const (?:lockIcon|keyIcon) = <svg[\s\S]*?<\/svg>;?/g, ""),
-	"Components/Device/Device.js": (source) =>
-		`import { deviceText } from ${DEVICE_TEXT};\n` + source.replace("aria-label={label}", "aria-label={deviceText(name)}").replace("title={label}", "title={deviceText(name)}"),
+	"Admin/utils/icons.js": (source) => source.replace(/export const keyIcon = <svg[\s\S]*?<\/svg>;?/g, ""),
 	// The weight list read only its own field, so a weight from the block or a theme showed as 100.
 	// It shows the weight in use now, and "Default" when none is set.
 	"Components/Typography/Typography.js": (source) =>

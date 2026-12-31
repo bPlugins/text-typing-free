@@ -66,23 +66,12 @@ const dropUnusedBplStyles = {
   },
 };
 
-// The build leaves out the first icon of the upgrade link (scripts/wording-loader.js), so
-// the outlined arrow comes first and must not get that icon's filled look.
-const keepUpgradeArrowOutlined = {
-  postcssPlugin: "keep-upgrade-arrow-outlined",
-  Rule(rule) {
-    if (rule.selector.endsWith(".ghostBtn svg:first-child")) {
-      rule.walkDecls(/^(fill|stroke)$/, (decl) => decl.remove());
-    }
-  },
-};
-
 // The shared styles carry this plugin's names, see scripts/prefix-names.js.
 const prefixStyles = {
   postcssPlugin: "prefix-styles",
   OnceExit(root) {
     root.walkRules((rule) => {
-      rule.selector = prefixNames(rule.selector).replace(/(AdvertiseCard .*)\.badge\b/g, "$1.bpttb-badge");
+      rule.selector = prefixNames(rule.selector);
     });
     root.walkDecls((decl) => {
       decl.prop = prefixNames(decl.prop);
@@ -113,7 +102,7 @@ const withFontImportsDropped = (loader) => {
       ...loader.options,
       postcssOptions: {
         ...postcssOptions,
-        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, dropProOnlyStyles, dropUnusedBplStyles, keepUpgradeArrowOutlined, prefixStyles],
+        plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports, dropProOnlyStyles, dropUnusedBplStyles, prefixStyles],
       },
     },
   };

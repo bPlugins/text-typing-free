@@ -5,7 +5,7 @@ import { textTypingBanner } from "../assets/banner";
 const slug = "text-typing";
 
 // The step texts are printed as HTML, so a translation can bring these tags and nothing else.
-const STEP_TAGS = new Set(["STRONG", "CODE", "PRE"]);
+const STEP_TAGS = new Set(["STRONG", "CODE", "BR"]);
 const stepHtml = (text) => sanitizeTypedHtml(text, STEP_TAGS);
 
 export const dashboardInfo = (info) => {
@@ -180,7 +180,7 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 2,
             title: __("Copy PHP Function", "text-typing"),
-            body: stepHtml(__("Use the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[text-typing id=\"YOUR_ID\"]'); ?&gt;</code></pre>", "text-typing")),
+            body: stepHtml(__("Use the WordPress <code>do_shortcode</code> function: <br><code>&lt;?php echo do_shortcode('[text-typing id=\"YOUR_ID\"]'); ?&gt;</code>", "text-typing")),
           },
           {
             num: 3,
