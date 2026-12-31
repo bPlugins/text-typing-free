@@ -215,6 +215,8 @@ This plugin uses the following third-party libraries:
 - **Fix**: Turning Fade Out off, or changing another typing setting while a line fades out, no longer hides the text or mixes two lines in the editor.
 - **Fix**: The Weight dropdown shows the weight in use instead of 100, and Default when none is set.
 - **Fix**: Resetting the prefix or suffix color goes back to the color of the chosen theme.
+- **Fix**: Cyber Wave: the Icon Size setting now changes the height of the icon too, not only its width. A square icon no longer has extra space below it.
+- **Fix**: Terminal: the header reaches the edges of the box with any padding. Before, it left a gap or stuck out above the box.
 - **Fix**: Star Flower: an empty line no longer stops the animation, every line is typed when Loop is off, and emoji and joined letters stay whole.
 - **Fix**: The block works in the Widgets editor, and the theme picker sits in a proper toolbar group.
 - **Fix**: A block without a known theme shows the Default theme instead of nothing.

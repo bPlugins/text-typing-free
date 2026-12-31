@@ -45,7 +45,7 @@
 
 .bpttb-cyberWave-icon img {
   width: 70px;
-  height: 70px;
+  height: auto;
   object-fit: contain;
   margin-bottom: 15px;
   filter: drop-shadow(0 0 12px #0ff) drop-shadow(0 0 25px #ff00ff);
