@@ -39,7 +39,7 @@ The free plugin is fully functional on its own.
 - **Shortcode Generator:** Build a saved typing text and reuse it anywhere with a simple shortcode.
 - **Optimized Script Loading:** Scripts load only when the block is used, keeping pages fast.
 - **Clean Uninstall Option:** Optionally delete your saved typing texts and this plugin's settings when you delete the plugin.
-- **Translation Ready:** Fully compatible with multilingual websites.
+- **Translation Ready:** The plugin's own texts can be translated.
 
 ### Text Typing Pro
 
@@ -222,12 +222,13 @@ This plugin uses the following third-party libraries:
 - **Fix**: A block without a known theme shows the Default theme instead of nothing.
 - **Fix**: An emptied number field goes back to its default value.
 - **Fix**: A block saved with a wrong value type no longer stops the block from loading.
-- **Fix**: A background image address with "&" in it loads.
+- **Fix**: A background image or icon address with "&" in it loads.
 - **Fix**: Choosing a theme writes font sizes with their unit, so the new sizes take effect. Blocks you already saved keep their look.
 - **Fix**: Square brackets in your text show as typed instead of running as a shortcode.
 - **Fix**: The shortcode prints the typing blocks of its item only.
 - **Fix**: Two blocks with the same id are styled and animated separately.
-- **Fix**: The theme cards in the toolbar can be used with the keyboard.
+- **Fix**: The theme cards in the toolbar can be used with the keyboard, and the theme buttons keep the keyboard focus after Enter.
+- **Fix**: A typing line that starts with a formatting tag, such as `<b>`, or with the same words as the line before, gets its own color.
 - **Fix**: The plugin works again after the Pro plugin folder is deleted by hand.
 - **Fix**: A second copy of the plugin in another folder no longer stops the site.
 - **Fix**: Star Flower: a long line wraps on small screens instead of running out of the block.

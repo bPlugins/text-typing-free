@@ -17,25 +17,18 @@ const ThemeSwitcher = ({
   const handleSelect = (themeValue) => {
     onChange(themeValue);
   };
-  const ThemeButton = ({ theme }) => {
-    const isActive = value === theme?.value;
-
-    return (
-      <Tooltip text={isTooltip ? theme?.tooltip : null}>
-        <ToolbarButton
-          className={`bpttb_theme_picker-btn ${isActive ? "bpttb-active" : ""}`}
-          onClick={() => handleSelect(theme?.value)}>
-          <span>{theme?.label}</span>
-        </ToolbarButton>
-      </Tooltip>
-    );
-  };
 
   return (
     <div className="bpttb_theme_picker" style={{ display: "flex" }}>
       {visibleThemes?.length > 0 &&
         visibleThemes?.map((theme) => (
-          <ThemeButton key={theme?.value} theme={theme} />
+          <Tooltip key={theme?.value} text={isTooltip ? theme?.tooltip : null}>
+            <ToolbarButton
+              className={`bpttb_theme_picker-btn ${value === theme?.value ? "bpttb-active" : ""}`}
+              onClick={() => handleSelect(theme?.value)}>
+              <span>{theme?.label}</span>
+            </ToolbarButton>
+          </Tooltip>
         ))}
 
       {existingThemes?.length > 0 && (

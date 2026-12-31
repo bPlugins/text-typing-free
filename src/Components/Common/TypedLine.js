@@ -33,16 +33,22 @@ const TypedLine = ({ attributes, color, cursorStyle, options, still, ...props })
 			cursorChar: sanitizeTypedHtml(cursorChar),
 			autoInsertCss: false,
 			contentType: 'html',
-			preStringTyped: (pos, self) => {
-				const content = typingContents[self?.sequence[pos]];
-				if (!content || !color) return;
-				self.el.style.color = content.color || color;
-				if (isCursor && self.cursor) {
-					Object.assign(self.cursor.style, { color: content.color || color }, cursorStyle);
-				}
-			},
 			...options,
 		});
+
+		// typed.js skips preStringTyped for a line that starts with a tag, so the color is set here.
+		const { typewrite } = typed;
+		typed.typewrite = (text, pos) => {
+			// After a fade out of the last line, arrayPos is one past the end.
+			const content = typingContents[typed.sequence[typed.arrayPos % typingContents.length]];
+			if (content && color) {
+				line.style.color = content.color || color;
+				if (isCursor && typed.cursor) {
+					Object.assign(typed.cursor.style, { color: content.color || color }, cursorStyle);
+				}
+			}
+			typewrite.call(typed, text, pos);
+		};
 
 		return () => {
 			typed.destroy();

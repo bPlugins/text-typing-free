@@ -1,3 +1,5 @@
+import { decodeEntities } from "./decodeEntities";
+
 // Theme icons ship inline so the block loads no image from another site.
 // Graphics: Twemoji by Twitter/X and contributors, CC-BY 4.0 (https://github.com/jdecked/twemoji).
 // Percent-encoded so block attribute filtering keeps them intact.
@@ -32,7 +34,9 @@ const safeIconUrl = (url) => {
 };
 
 export const iconSrc = (saved) => {
-  const url = "string" === typeof saved ? saved : "";
+  const text = "string" === typeof saved ? saved : "";
+  // Image data stays as it is: "&amp;" can be part of an SVG.
+  const url = /^\s*data:/i.test(text) ? text : decodeEntities(text);
   const key = Object.keys(legacy).find((path) => url.endsWith(path));
   return key ? legacy[key] : safeIconUrl(url);
 };
