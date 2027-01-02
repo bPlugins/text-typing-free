@@ -2,7 +2,7 @@
 Contributors: abuhayat, bplugins, himur98
 Tags: block, typing text, typing effect, text animation, animated headline
 Tested up to: 7.2
-Stable tag: 2.2.7
+Stable tag: 2.2.8
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -147,7 +147,7 @@ Please report security bugs found in the source code of the Text Typing plugin t
 
 == Screenshots ==
 
-1. Gutenberg Setting
+1. Gutenberg Settings
 2. Terminal
 3. Star Flower
 4. Neon Grid
@@ -164,7 +164,7 @@ The plugin imports shared components from the bpl-tools repository (https://gith
 Releases up to 2.2.6 are not all tagged with their exact code; that code is in the WordPress.org SVN tags. From version 2.2.7 on, every release is tagged in the repository as vX.Y.Z, and the tag with the same number as the Stable tag is the source of that version.
 
 To build the plugin from source:
-1. Clone the plugin repository: https://github.com/bPlugins/text-typing-free and check out the tag of the version you want, for example `git checkout v2.2.7`
+1. Clone the plugin repository: https://github.com/bPlugins/text-typing-free and check out the tag of the version you want, for example `git checkout v2.2.8`
 2. Clone bpl-tools next to it, check out that commit with `git checkout 0d99103`, and run `npm install` in the `bpl-tools` folder
 3. In the plugin folder, install dependencies: `npm ci`
 4. Run the build command: `npm run build`
@@ -204,7 +204,16 @@ This plugin uses the following third-party libraries:
 
 == Changelog ==
 
-= 2.2.7 =
+= 2.2.8 =
+- **Fix**: Terminal: the header reaches the edges of the box with padding in px, em or rem, also when a padding field is empty. Before, it left a gap or stuck out above the box.
+- **Fix**: Terminal: the dots keep their distance from the title on right-to-left pages.
+- **Fix**: Cyber Wave: the Icon Size setting now changes the height of the icon too, not only its width. A square icon no longer has extra space below it.
+- **Fix**: A click on the theme button that is already active no longer resets your own design.
+- **Fix**: A typing line that starts with a formatting tag, such as `<b>`, or with the same words as the line before, gets its own color.
+- **Fix**: An icon address with "&" in it loads.
+- **Fix**: The theme buttons in the toolbar keep the keyboard focus after Enter.
+
+= 2.2.7 - 31 December 2026 =
 - **Security**: Text typed into block markup can no longer add its own CSS to the page.
 - **Security**: Block style settings are checked before they are written into the page style, so a value that is not a plain color, size or font cannot break out of its rule or remove the rules after it.
 - **Security**: A typing text item can be read over the REST API only by users who can write posts.
@@ -215,20 +224,17 @@ This plugin uses the following third-party libraries:
 - **Fix**: Turning Fade Out off, or changing another typing setting while a line fades out, no longer hides the text or mixes two lines in the editor.
 - **Fix**: The Weight dropdown shows the weight in use instead of 100, and Default when none is set.
 - **Fix**: Resetting the prefix or suffix color goes back to the color of the chosen theme.
-- **Fix**: Cyber Wave: the Icon Size setting now changes the height of the icon too, not only its width. A square icon no longer has extra space below it.
-- **Fix**: Terminal: the header reaches the edges of the box with any padding. Before, it left a gap or stuck out above the box.
 - **Fix**: Star Flower: an empty line no longer stops the animation, every line is typed when Loop is off, and emoji and joined letters stay whole.
 - **Fix**: The block works in the Widgets editor, and the theme picker sits in a proper toolbar group.
 - **Fix**: A block without a known theme shows the Default theme instead of nothing.
 - **Fix**: An emptied number field goes back to its default value.
 - **Fix**: A block saved with a wrong value type no longer stops the block from loading.
-- **Fix**: A background image or icon address with "&" in it loads.
+- **Fix**: A background image address with "&" in it loads.
 - **Fix**: Choosing a theme writes font sizes with their unit, so the new sizes take effect. Blocks you already saved keep their look.
 - **Fix**: Square brackets in your text show as typed instead of running as a shortcode.
 - **Fix**: The shortcode prints the typing blocks of its item only.
 - **Fix**: Two blocks with the same id are styled and animated separately.
-- **Fix**: The theme cards in the toolbar can be used with the keyboard, and the theme buttons keep the keyboard focus after Enter.
-- **Fix**: A typing line that starts with a formatting tag, such as `<b>`, or with the same words as the line before, gets its own color.
+- **Fix**: The theme cards in the toolbar can be used with the keyboard.
 - **Fix**: The plugin works again after the Pro plugin folder is deleted by hand.
 - **Fix**: A second copy of the plugin in another folder no longer stops the site.
 - **Fix**: Star Flower: a long line wraps on small screens instead of running out of the block.
@@ -345,6 +351,9 @@ This plugin uses the following third-party libraries:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 2.2.8 =
+Small fixes for the Terminal and Cyber Wave themes, line colors and icon links. Coming from 2.2.6 or older: security fixes, and Google Fonts are off until you turn them on under Text Typing > Help & Demos > Settings.
 
 = 2.2.7 =
 Security and bug fixes. Google Fonts are now off until you turn them on under Text Typing > Help & Demos > Settings. The width you saved for tablet and mobile now also works in the Default and Neon Grid themes. Before you delete an older second copy, turn off "Delete data on uninstall".

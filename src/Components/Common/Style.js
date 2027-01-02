@@ -20,11 +20,11 @@ import { isGoogleFontsOn } from '../../utils/googleFonts';
 const googleFontLink = (typo) =>
   isGoogleFontsOn() ? getTypoCSS("", typo)?.googleFontLink || "" : "";
 
-// The Terminal header reaches the edges of the box, whatever its padding.
+// The Terminal header reaches the edges of the box. It reads the printed padding,
+// because CSS fills an empty side from the others. calc() needs a unit, also for 0.
 const headerBleed = (padding) => {
-  const { side = 2, vertical, horizontal, top, right, left } = padding || {};
-  const sides = 2 === side ? [vertical, horizontal, horizontal] : [top, right, left];
-  const [t, r, l] = sides.map((value) => (value ? `calc(-1 * ${value})` : "0"));
+  const sides = getSpaceCSS(padding).split(/\s+(?![^(]*\))/).filter(Boolean);
+  const [t = "0", r = t, , l = r] = sides.map((value) => ("0" === value ? "0" : `calc(-1 * ${value})`));
   return `${t} ${r} 16px ${l}`;
 };
 

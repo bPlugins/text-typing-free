@@ -200,6 +200,19 @@ export const welcomeInfo = (adminUrl = "") => ({
   // Release notes, Changelog renders a colored badge from `type`.
   changelogs: [
     {
+      version: "2.2.8",
+      type: "fix",
+      list: [
+        "<strong>Fix:</strong> Terminal: the header reaches the edges of the box with padding in px, em or rem, also when a padding field is empty. Before, it left a gap or stuck out above the box.",
+        "<strong>Fix:</strong> Terminal: the dots keep their distance from the title on right-to-left pages.",
+        "<strong>Fix:</strong> Cyber Wave: the Icon Size setting now changes the height of the icon too, not only its width. A square icon no longer has extra space below it.",
+        "<strong>Fix:</strong> A click on the theme button that is already active no longer resets your own design.",
+        "<strong>Fix:</strong> A typing line that starts with a formatting tag, such as &lt;b&gt;, or with the same words as the line before, gets its own color.",
+        "<strong>Fix:</strong> An icon address with &quot;&amp;&quot; in it loads.",
+        "<strong>Fix:</strong> The theme buttons in the toolbar keep the keyboard focus after Enter.",
+      ],
+    },
+    {
       version: "2.2.7",
       type: "update",
       list: [
@@ -215,13 +228,12 @@ export const welcomeInfo = (adminUrl = "") => ({
         "<strong>Fix:</strong> A block without a known theme shows the Default theme instead of nothing.",
         "<strong>Fix:</strong> An emptied number field goes back to its default value.",
         "<strong>Fix:</strong> A block saved with a wrong value type no longer stops the block from loading.",
-        "<strong>Fix:</strong> A background image or icon address with &quot;&amp;&quot; in it loads.",
+        "<strong>Fix:</strong> A background image address with &quot;&amp;&quot; in it loads.",
         "<strong>Fix:</strong> Choosing a theme writes font sizes with their unit, so the new sizes take effect. Blocks you already saved keep their look.",
         "<strong>Fix:</strong> Square brackets in your text show as typed instead of running as a shortcode.",
         "<strong>Fix:</strong> The shortcode prints the typing blocks of its item only.",
         "<strong>Fix:</strong> Two blocks with the same id are styled and animated separately.",
-        "<strong>Fix:</strong> The theme cards in the toolbar can be used with the keyboard, and the theme buttons keep the keyboard focus after Enter.",
-        "<strong>Fix:</strong> A typing line that starts with a formatting tag, such as &lt;b&gt;, or with the same words as the line before, gets its own color.",
+        "<strong>Fix:</strong> The theme cards in the toolbar can be used with the keyboard.",
         "<strong>Fix:</strong> The plugin works again after the Pro plugin folder is deleted by hand.",
         "<strong>Fix:</strong> A second copy of the plugin in another folder no longer stops the site.",
         "<strong>Fix:</strong> Star Flower: a long line wraps on small screens instead of running out of the block.",

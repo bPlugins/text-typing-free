@@ -15,7 +15,8 @@ const ThemeSwitcher = ({
   const existingThemes = themes?.slice(visibleCount);
 
   const handleSelect = (themeValue) => {
-    onChange(themeValue);
+    // Choosing the active theme again would write its preset over the user's own design.
+    if (themeValue !== value) onChange(themeValue);
   };
 
   return (
