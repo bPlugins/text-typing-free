@@ -39,7 +39,13 @@ const TypedLine = ({ attributes, color, cursorStyle, options, still, ...props })
 		// typed.js skips preStringTyped for a line that starts with a tag, so the color is set here.
 		const { typewrite } = typed;
 		typed.typewrite = (text, pos) => {
-			// After a fade out of the last line, arrayPos is one past the end.
+			// After a fade out of the last line, arrayPos is one past the end and typed.js
+			// types the first line, not the first of the shuffled order. Start the round
+			// like a loop without Fade Out does. Without Shuffle this is the same line.
+			if (typed.arrayPos >= typed.strings.length) {
+				typed.shuffleStringsIfNeeded();
+				text = typed.strings[typed.sequence[0]];
+			}
 			const content = typingContents[typed.sequence[typed.arrayPos % typingContents.length]];
 			if (content && color) {
 				line.style.color = content.color || color;

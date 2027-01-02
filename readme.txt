@@ -212,6 +212,7 @@ This plugin uses the following third-party libraries:
 - **Fix**: A typing line that starts with a formatting tag, such as `<b>`, or with the same words as the line before, gets its own color.
 - **Fix**: An icon address with "&" in it loads.
 - **Fix**: The theme buttons in the toolbar keep the keyboard focus after Enter.
+- **Fix**: With Shuffle and Fade Out both on, each new round keeps the shuffled order and every line shows in its own color. Before, a round always started with the first line, in the color of another line.
 
 = 2.2.7 - 31 December 2026 =
 - **Security**: Text typed into block markup can no longer add its own CSS to the page.

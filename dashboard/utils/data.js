@@ -210,6 +210,7 @@ export const welcomeInfo = (adminUrl = "") => ({
         "<strong>Fix:</strong> A typing line that starts with a formatting tag, such as &lt;b&gt;, or with the same words as the line before, gets its own color.",
         "<strong>Fix:</strong> An icon address with &quot;&amp;&quot; in it loads.",
         "<strong>Fix:</strong> The theme buttons in the toolbar keep the keyboard focus after Enter.",
+        "<strong>Fix:</strong> With Shuffle and Fade Out both on, each new round keeps the shuffled order and every line shows in its own color. Before, a round always started with the first line, in the color of another line.",
       ],
     },
     {
