@@ -205,7 +205,7 @@ This plugin uses the following third-party libraries:
 == Changelog ==
 
 = 2.2.8 =
-- **Fix**: Terminal: the header reaches the edges of the box with padding in px, em or rem, also when a padding field is empty. Before, it left a gap or stuck out above the box.
+- **Fix**: Terminal: the header reaches the edges of the box with padding in px, em, rem or %, also when a padding field is empty. Before, it left a gap or stuck out above the box.
 - **Fix**: Terminal: the dots keep their distance from the title on right-to-left pages.
 - **Fix**: Cyber Wave: the Icon Size setting now changes the height of the icon too, not only its width. A square icon no longer has extra space below it.
 - **Fix**: A click on the theme button that is already active no longer resets your own design.
