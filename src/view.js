@@ -37,7 +37,9 @@ const start = () => {
 			return;
 		}
 
-		if (!typingEl.id || usedIds.has(typingEl.id)) {
+		// Only an id that render.php printed may scope the styles. An id typed into block markup
+		// could belong to another part of the page, and the styles would reach the blocks in there.
+		if (!/^ttbTextTyping-\d+$/.test(typingEl.id) || usedIds.has(typingEl.id)) {
 			typingEl.id = `ttbTextTyping-view-${usedIds.size + 1}`;
 		}
 		usedIds.add(typingEl.id);

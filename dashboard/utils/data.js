@@ -203,6 +203,7 @@ export const welcomeInfo = (adminUrl = "") => ({
       version: "2.2.8",
       type: "fix",
       list: [
+        "<strong>Security:</strong> Typing block markup written by hand can no longer change the style of other typing blocks on the page.",
         "<strong>Fix:</strong> Terminal: the header reaches the edges of the box with padding in px, em, rem or %, also when a padding field is empty. Before, it left a gap or stuck out above the box.",
         "<strong>Fix:</strong> Terminal: the dots keep their distance from the title on right-to-left pages.",
         "<strong>Fix:</strong> Cyber Wave: the Icon Size setting now changes the height of the icon too, not only its width. A square icon no longer has extra space below it.",
@@ -211,6 +212,7 @@ export const welcomeInfo = (adminUrl = "") => ({
         "<strong>Fix:</strong> An icon address with &quot;&amp;&quot; in it loads.",
         "<strong>Fix:</strong> The theme buttons in the toolbar keep the keyboard focus after Enter.",
         "<strong>Fix:</strong> With Shuffle and Fade Out both on, each new round keeps the shuffled order and every line shows in its own color. Before, a round always started with the first line, in the color of another line.",
+        "<strong>Fix:</strong> Square brackets in your text also show as typed when a theme or page builder runs the shortcodes of a page twice (WordPress 7.1 and newer).",
       ],
     },
     {
@@ -223,7 +225,10 @@ export const welcomeInfo = (adminUrl = "") => ({
         "<strong>New:</strong> With reduced motion turned on in the visitor's device, the block shows its first line without the typing animation, in the chosen theme.",
         "<strong>Fix:</strong> The text shows even when JavaScript is off or fails, and one broken block no longer stops the others.",
         "<strong>Fix:</strong> The animation starts when a speed plugin loads the scripts late.",
-        "<strong>Fix:</strong> Changing the theme keeps your own prefix text, suffix text and icon.",
+        "<strong>Fix:</strong> Changing the theme keeps your own prefix text, suffix text, icon, back delay and prefix font weight.",
+        "<strong>Fix:</strong> Turning Fade Out off, or changing another typing setting while a line fades out, no longer hides the text or mixes two lines in the editor.",
+        "<strong>Fix:</strong> The Weight dropdown shows the weight in use instead of 100, and Default when none is set.",
+        "<strong>Fix:</strong> Resetting the prefix or suffix color goes back to the color of the chosen theme.",
         "<strong>Fix:</strong> Star Flower: an empty line no longer stops the animation, every line is typed when Loop is off, and emoji and joined letters stay whole.",
         "<strong>Fix:</strong> The block works in the Widgets editor, and the theme picker sits in a proper toolbar group.",
         "<strong>Fix:</strong> A block without a known theme shows the Default theme instead of nothing.",

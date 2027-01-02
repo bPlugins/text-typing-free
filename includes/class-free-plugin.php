@@ -149,7 +149,16 @@ class BPTTB_Free_Plugin {
 				),
 			);
 
-			return wp_kses( $html, $allowed_html + bpttb_free_inline_tags() );
+			// Newer wp_kses() turns the bracket entities of render.php back into brackets or &#91;, and
+			// do_shortcode() turns &#91; into a bracket. Write them as render.php does, so a theme or page
+			// builder that runs shortcodes twice shows them as text.
+			$brackets = array(
+				'['     => '&#091;',
+				']'     => '&#093;',
+				'&#91;' => '&#091;',
+				'&#93;' => '&#093;',
+			);
+			return strtr( wp_kses( $html, $allowed_html + bpttb_free_inline_tags() ), $brackets );
 		}
 
 		// Custom Post Type function calls

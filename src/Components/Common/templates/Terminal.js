@@ -15,17 +15,24 @@ const useHeaderBleed = (padding) => {
 
   useEffect(() => {
     const header = ref.current;
-    if (!header || !pad.includes('%')) return undefined;
+    const box = header?.parentElement;
+    const view = box?.ownerDocument.defaultView;
+    // Without ResizeObserver the CSS margin of Style.js stays.
+    if (!pad.includes('%') || !view?.ResizeObserver) return undefined;
 
-    const box = header.parentElement;
-    const view = box.ownerDocument.defaultView;
+    // The new margin changes the box height, so it is set in the next frame, not while the observer reports.
+    let frame = 0;
     const observer = new view.ResizeObserver(() => {
-      const { paddingTop: t, paddingRight: r, paddingLeft: l } = view.getComputedStyle(box);
-      header.style.margin = `-${t} -${r} 16px -${l}`;
+      view.cancelAnimationFrame(frame);
+      frame = view.requestAnimationFrame(() => {
+        const { paddingTop: t, paddingRight: r, paddingLeft: l } = view.getComputedStyle(box);
+        header.style.margin = `-${t} -${r} 16px -${l}`;
+      });
     });
     observer.observe(box);
 
     return () => {
+      view.cancelAnimationFrame(frame);
       observer.disconnect();
       header.style.margin = '';
     };

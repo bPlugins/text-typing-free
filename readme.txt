@@ -205,6 +205,7 @@ This plugin uses the following third-party libraries:
 == Changelog ==
 
 = 2.2.8 =
+- **Security**: Typing block markup written by hand can no longer change the style of other typing blocks on the page.
 - **Fix**: Terminal: the header reaches the edges of the box with padding in px, em, rem or %, also when a padding field is empty. Before, it left a gap or stuck out above the box.
 - **Fix**: Terminal: the dots keep their distance from the title on right-to-left pages.
 - **Fix**: Cyber Wave: the Icon Size setting now changes the height of the icon too, not only its width. A square icon no longer has extra space below it.
@@ -213,6 +214,7 @@ This plugin uses the following third-party libraries:
 - **Fix**: An icon address with "&" in it loads.
 - **Fix**: The theme buttons in the toolbar keep the keyboard focus after Enter.
 - **Fix**: With Shuffle and Fade Out both on, each new round keeps the shuffled order and every line shows in its own color. Before, a round always started with the first line, in the color of another line.
+- **Fix**: Square brackets in your text also show as typed when a theme or page builder runs the shortcodes of a page twice (WordPress 7.1 and newer).
 
 = 2.2.7 - 31 December 2026 =
 - **Security**: Text typed into block markup can no longer add its own CSS to the page.
